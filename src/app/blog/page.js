@@ -15,6 +15,8 @@ export const metadata = {
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
+  const topicCategories = [...new Set(posts.map((post) => post.category).filter(Boolean))].sort();
+  const topicSlug = (category) => category.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const explorerPosts = posts.map(({ slug, title, excerpt, category, primaryKeyword, seoKeywords }) => ({
     slug, title, excerpt, category, primaryKeyword, seoKeywords
   }));
@@ -40,6 +42,13 @@ export default async function BlogPage() {
         </Link>.
       </div>
 
+      <nav aria-label="Browse blog topics" className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2">
+        {topicCategories.map((category) => (
+          <Link key={category} href={"/blog/topic/" + topicSlug(category)} className="rounded-full border border-silver px-3 py-2 text-xs font-semibold text-navy transition hover:border-gold hover:bg-silver-light">
+            {category}
+          </Link>
+        ))}
+      </nav>
       <BlogExplorer posts={explorerPosts} />
     </section>
   );
