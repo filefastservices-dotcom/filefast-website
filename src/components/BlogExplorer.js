@@ -34,7 +34,7 @@ export default function BlogExplorer({ posts }) {
     const term = query.trim().toLowerCase();
     return posts.filter((post) => {
       const matchesCategory = category === "All topics" || post.category === category;
-      const searchable = [post.title, post.excerpt, post.category, post.content]
+      const searchable = [post.title, post.excerpt, post.category, post.primaryKeyword, ...(Array.isArray(post.seoKeywords) ? post.seoKeywords : [])]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
