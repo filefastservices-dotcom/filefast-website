@@ -17,7 +17,8 @@ const MEDIA = [
 
 const VIDEOS = [
   { title: "How to file ITR-1", publisher: "Income Tax Department", id: "S7V2HkkknbM", url: "https://www.youtube.com/watch?v=S7V2HkkknbM" },
-  { title: "How to file ITR in offline mode", publisher: "Income Tax Department", id: "naIvEN0I1WY", url: "https://www.youtube.com/watch?v=naIvEN0I1WY" }
+  { title: "How to file ITR in offline mode", publisher: "Income Tax Department", id: "naIvEN0I1WY", url: "https://www.youtube.com/watch?v=naIvEN0I1WY" },
+  { title: "How to file ITR-4", publisher: "Income Tax Department", id: "kemaNkvJ_HU", url: "https://www.youtube.com/watch?v=kemaNkvJ_HU" }
 ];
 
 function PanelLink({ href, title, description, label = "Open workspace" }) {
