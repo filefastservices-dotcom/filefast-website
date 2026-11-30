@@ -10,8 +10,8 @@ function hash(value) {
 }
 
 function hashE164Phone(value) {
-  const normalized = String(value || "").trim().replace(/[\\s().-]/g, "");
-  if (!/^\\+[1-9]\\d{7,14}$/.test(normalized)) return "";
+  const normalized = String(value || "").trim().replace(/[\s().-]/g, "");
+  if (!/^\+[1-9]\d{7,14}$/.test(normalized)) return "";
   return createHash("sha256").update(normalized, "utf8").digest("hex");
 }
 
