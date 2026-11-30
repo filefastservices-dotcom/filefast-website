@@ -1,7 +1,7 @@
 // Phase five: focused, source-led guides for distinct business questions.
 export const phaseFiveEditorialPosts = [
   {
-    "slug": "gst-ims-invoice-review-monthly-itc-workflow",
+    "slug": "gst-ims-buyer-invoice-review-itc-monthly-process",
     "category": "GST Reconciliation",
     "title": "GST Invoice Management System (IMS): A Monthly Review Workflow for Buyers",
     "excerpt": "A practical buyer-side process for reviewing supplier invoices in IMS, matching purchase records and checking ITC before return preparation.",
@@ -13,7 +13,7 @@ export const phaseFiveEditorialPosts = [
     "reviewStatus": "needs-official-source-and-professional-review"
   },
   {
-    "slug": "nri-india-tax-residency-travel-records-checklist",
+    "slug": "nri-tax-residency-travel-day-recordkeeping-guide",
     "category": "NRI Taxation",
     "title": "NRI India Tax Residency: Travel-Day and Income Records to Organise",
     "excerpt": "A recordkeeping guide for Indians working overseas who need to review Indian tax residency, Indian-source income and return-filing questions.",
@@ -49,7 +49,7 @@ export const phaseFiveEditorialPosts = [
     "reviewStatus": "needs-official-source-and-professional-review"
   },
   {
-    "slug": "small-business-month-end-books-bank-reconciliation-checklist",
+    "slug": "small-business-month-end-bookkeeping-close-controls",
     "category": "Accounting",
     "title": "Small Business Month-End Close: Books, Bank and Tax Reconciliation Checklist",
     "excerpt": "A repeatable month-end close routine for small businesses covering sales, purchases, bank accounts, marketplace settlements, payroll and GST records.",
