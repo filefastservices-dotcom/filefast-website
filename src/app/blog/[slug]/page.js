@@ -158,7 +158,8 @@ export default async function BlogPostPage({ params }) {
   const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
   const allPosts = await getBlogPosts();
-  const relatedPosts = allPosts.filter((item) => item.slug !== post.slug && item.category === post.category).slice(0, 3);\n  const topicSlug = String(post.category || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const relatedPosts = allPosts.filter((item) => item.slug !== post.slug && item.category === post.category).slice(0, 3);
+  const topicSlug = String(post.category || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const officialReferences = String(post.sourceReferences || "")
     .split(/\\r?\\n/)
     .map((value) => value.trim())
