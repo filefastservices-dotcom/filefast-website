@@ -53,6 +53,13 @@ export default function AdminDashboardPage() {
         </Link>
       </div>
 
+      <div className="mt-6 rounded-xl border border-silver/70 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold-dark">Site experience</p><h2 className="mt-1 font-display text-xl font-semibold text-navy">Homepage & Media Control</h2><p className="mt-1 text-sm text-navy/60">Review homepage sections, reference photography, official videos and connected content workspaces.</p></div>
+          <Link href="/admin/homepage" className="btn-gold text-xs">Open homepage control →</Link>
+        </div>
+      </div>
+
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Link href="/admin/editorial-studio" className="group rounded-xl border border-gold/35 bg-[#fffaf0] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
           <p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold-dark">Content operations</p>
