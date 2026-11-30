@@ -164,7 +164,9 @@ export async function GET(req) {
         keywordTargets: keywordCount,
         phases: phases.length,
         blogLibrary: { total: blogRecords.length, published: blogRecords.filter((post) => post.isPublished).length, drafts: blogRecords.filter((post) => !post.isPublished).length, ...blogQuality },
-        duplicatePrimaryKeywordGroups: duplicateKeywords.length,\n        duplicateMetaTitleGroups: duplicateMetaTitles.length,\n        duplicateMetaDescriptionGroups: duplicateMetaDescriptions.length,\n        duplicateMetaTitles: duplicateMetaTitles.slice(0, 10),\n        duplicateMetaDescriptions: duplicateMetaDescriptions.slice(0, 10),
+        duplicatePrimaryKeywordGroups: duplicateKeywords.length,
+        duplicateMetaTitleGroups: duplicateMetaTitles.length,
+        duplicateMetaDescriptionGroups: duplicateMetaDescriptions.length,\n        duplicateMetaTitles: duplicateMetaTitles.slice(0, 10),\n        duplicateMetaDescriptions: duplicateMetaDescriptions.slice(0, 10),
         duplicateKeywords,
         articlesNeedingAttention
       },
