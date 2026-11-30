@@ -53,6 +53,21 @@ export default function AdminDashboardPage() {
         </Link>
       </div>
 
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <Link href="/admin/editorial-studio" className="group rounded-xl border border-gold/35 bg-[#fffaf0] p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+          <p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold-dark">Content operations</p>
+          <h2 className="mt-2 font-display text-xl font-semibold text-navy">Editorial Studio</h2>
+          <p className="mt-2 text-sm leading-6 text-navy/65">Review long-form assignments, search topics, track article word counts and start private drafts.</p>
+          <span className="mt-4 inline-flex text-xs font-bold text-gold-dark">Open editorial queue →</span>
+        </Link>
+        <Link href="/admin/seo" className="group rounded-xl border border-silver/70 bg-white p-5 transition hover:-translate-y-0.5 hover:border-gold hover:shadow-md">
+          <p className="text-[10px] font-bold uppercase tracking-[.16em] text-navy/45">Organic search</p>
+          <h2 className="mt-2 font-display text-xl font-semibold text-navy">SEO & Google Visibility</h2>
+          <p className="mt-2 text-sm leading-6 text-navy/65">Review Search Console clicks, impressions, search queries and landing-page performance.</p>
+          <span className="mt-4 inline-flex text-xs font-bold text-gold-dark">Open SEO dashboard →</span>
+        </Link>
+      </div>
+
       <div className="mt-6 rounded-sm border border-silver/70 bg-white p-6">
         <p className="font-semibold text-navy">Quick Actions</p>
         <div className="mt-3 flex flex-wrap gap-3">
