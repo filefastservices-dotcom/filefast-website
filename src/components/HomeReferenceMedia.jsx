@@ -32,10 +32,10 @@ const VIDEOS = [
     source: "https://www.youtube.com/watch?v=S7V2HkkknbM"
   },
   {
-    title: "First-time ITR filing: quick-start guide",
+    title: "How to file ITR in offline mode",
     publisher: "Income Tax Department, Government of India",
-    videoId: "47WDDjm9Byo",
-    source: "https://www.youtube.com/watch?v=47WDDjm9Byo"
+    videoId: "naIvEN0I1WY",
+    source: "https://www.youtube.com/watch?v=naIvEN0I1WY"
   }
 ];
 
@@ -80,7 +80,7 @@ export default function HomeReferenceMedia() {
                 These videos are published by the Income Tax Department. Use them as general portal guidance and always check the current year's forms and instructions.
               </p>
             </div>
-            <Link href="https://www.incometax.gov.in/iec/foportal/newdownloads/itr/itr-UM" target="_blank" className="text-sm font-semibold text-gold-dark underline underline-offset-4">
+            <Link href="https://www.incometax.gov.in/iec/foportal/help/how-to-file-itr1-form-sahaj" target="_blank" className="text-sm font-semibold text-gold-dark underline underline-offset-4">
               Official ITR-1 user manual ↗
             </Link>
           </div>
