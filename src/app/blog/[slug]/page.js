@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   return {
     title: pageTitle,
     description: post.metaDescription || post.excerpt,
-    keywords: [post.primaryKeyword, post.category, "FileFast Global"].filter(Boolean),
+    keywords: [...new Set([post.primaryKeyword, post.category, "FileFast Global", ...(Array.isArray(post.seoKeywords) ? post.seoKeywords : [])].filter(Boolean))],
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }) {
   const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
   const allPosts = await getBlogPosts();
-  const relatedPosts = allPosts.filter((item) => item.slug !== post.slug && item.category === post.category).slice(0, 3);
+  const relatedPosts = allPosts.filter((item) => item.slug !== post.slug && item.category === post.category).slice(0, 3);\n  const topicSlug = String(post.category || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const officialReferences = String(post.sourceReferences || "")
     .split(/\\r?\\n/)
     .map((value) => value.trim())
@@ -182,7 +182,7 @@ export default async function BlogPostPage({ params }) {
         headline: post.title,
         description: post.metaDescription || post.excerpt,
         articleSection: post.category,
-        keywords: [post.primaryKeyword, post.title, post.category, "FileFast Global", "tax compliance"].filter(Boolean),
+        keywords: [...new Set([post.primaryKeyword, post.title, post.category, "FileFast Global", "tax compliance", ...(Array.isArray(post.seoKeywords) ? post.seoKeywords : [])].filter(Boolean))],
         wordCount: (post.content || "").trim().split(/\s+/).filter(Boolean).length,
         isAccessibleForFree: true,
         mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
@@ -229,7 +229,7 @@ export default async function BlogPostPage({ params }) {
         <span aria-hidden="true"> / </span>
         <Link href="/blog" className="hover:text-gold-dark">Blog</Link>
         <span aria-hidden="true"> / </span>
-        <span aria-current="page" className="text-navy/80">{post.title}</span>
+        <Link href={"/blog/topic/" + topicSlug} className="hover:text-gold-dark">{post.category}</Link>\n        <span aria-hidden="true"> / </span>\n        <span aria-current="page" className="text-navy/80">{post.title}</span>
       </nav>
       <p className="eyebrow">{post.category}</p>
 
@@ -264,7 +264,7 @@ export default async function BlogPostPage({ params }) {
         </section>
       ) : null}
 
-      {relatedPosts.length > 0 ? (
+      <div className="mt-8 text-sm text-navy/65">Explore more in <Link href={"/blog/topic/" + topicSlug} className="font-semibold text-blue-700 underline underline-offset-4">{post.category} guides</Link>.</div>\n\n      {relatedPosts.length > 0 ? (
         <section className="mt-12 border-t border-silver/70 pt-8" aria-labelledby="related-guides">
           <p className="eyebrow">Continue learning</p>
           <h2 id="related-guides" className="mt-2 font-display text-2xl font-semibold text-navy">Related guides</h2>
