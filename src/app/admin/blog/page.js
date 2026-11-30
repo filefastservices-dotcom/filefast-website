@@ -74,7 +74,9 @@ export default function AdminBlogPage() {
         </div>
       </div>
 
-      {notice && <p role="status" className="mt-4 rounded-sm bg-silver-light p-3 text-sm text-navy">{notice}</p>}\n\n      {loading ? (
+      {notice && <p role="status" className="mt-4 rounded-sm bg-silver-light p-3 text-sm text-navy">{notice}</p>}
+
+      {loading ? (
         <p className="mt-6 text-sm text-navy/60">Loading...</p>
       ) : (
         <div className="mt-6 overflow-x-auto rounded-sm border border-silver/70 bg-white">
