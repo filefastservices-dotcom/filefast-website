@@ -12,6 +12,7 @@ export async function generateMetadata({ params }) {
   return {
     title: pageTitle,
     description: post.metaDescription || post.excerpt,
+    keywords: [post.primaryKeyword, post.category, "FileFast Global"].filter(Boolean),
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
@@ -158,6 +159,18 @@ export default async function BlogPostPage({ params }) {
   if (!post) notFound();
   const allPosts = await getBlogPosts();
   const relatedPosts = allPosts.filter((item) => item.slug !== post.slug && item.category === post.category).slice(0, 3);
+  const officialReferences = String(post.sourceReferences || "")
+    .split(/\\r?\\n/)
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .flatMap((value) => {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? [{ href: url.toString(), label: url.hostname.replace(/^www\\./, "") }] : [];
+      } catch {
+        return [];
+      }
+    });
 
   const postUrl = "https://www.filefastglobal.com/blog/" + post.slug;
   const articleSchema = {
@@ -169,7 +182,7 @@ export default async function BlogPostPage({ params }) {
         headline: post.title,
         description: post.metaDescription || post.excerpt,
         articleSection: post.category,
-        keywords: [post.title, post.category, "FileFast Global", "tax compliance"],
+        keywords: [post.primaryKeyword, post.title, post.category, "FileFast Global", "tax compliance"].filter(Boolean),
         wordCount: (post.content || "").trim().split(/\\s+/).filter(Boolean).length,
         isAccessibleForFree: true,
         mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
@@ -233,6 +246,23 @@ export default async function BlogPostPage({ params }) {
       <div className="mt-8">
         {renderContent(post.content)}
       </div>
+
+      {officialReferences.length > 0 ? (
+        <section className="mt-10 rounded-xl border border-silver/70 bg-silver-light/45 p-5 sm:p-6" aria-labelledby="official-references">
+          <p className="eyebrow">Source transparency</p>
+          <h2 id="official-references" className="mt-2 font-display text-xl font-semibold text-navy">Official references and further reading</h2>
+          <p className="mt-2 text-xs leading-5 text-navy/55">Source links supplied with this article. Check the authority page and the rules applicable to your jurisdiction and period.</p>
+          <ul className="mt-4 space-y-2">
+            {officialReferences.map((reference) => (
+              <li key={reference.href}>
+                <a href={reference.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 underline underline-offset-2">
+                  {reference.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {relatedPosts.length > 0 ? (
         <section className="mt-12 border-t border-silver/70 pt-8" aria-labelledby="related-guides">
