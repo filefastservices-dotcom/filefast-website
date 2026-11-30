@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(process.cwd(), "content");
 const backlogDir = path.join(root, "editorial-backlog");
-const postFiles = fs.readdirSync(backlogDir).filter((name) => /^phase-\\d+\\.json$/.test(name)).sort();
+const postFiles = fs.readdirSync(backlogDir).filter((name) => /^phase-\d+\.json$/.test(name)).sort();
 const posts = postFiles.flatMap((name) => JSON.parse(fs.readFileSync(path.join(backlogDir, name), "utf8")));
 const keywords = JSON.parse(fs.readFileSync(path.join(root, "seo", "keyword-research-targets.json"), "utf8"));
 const failures = [];
