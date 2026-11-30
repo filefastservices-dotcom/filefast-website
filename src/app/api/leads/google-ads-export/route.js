@@ -10,9 +10,9 @@ function hash(value) {
 }
 
 function hashE164Phone(value) {
-  const raw = String(value || "").trim();
-  if (!/^\\+[1-9]\\d{7,14}$/.test(raw)) return "";
-  return createHash("sha256").update(raw, "utf8").digest("hex");
+  const normalized = String(value || "").trim().replace(/[\\s().-]/g, "");
+  if (!/^\\+[1-9]\\d{7,14}$/.test(normalized)) return "";
+  return createHash("sha256").update(normalized, "utf8").digest("hex");
 }
 
 function cell(value) {
