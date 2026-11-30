@@ -52,7 +52,7 @@ let failed = false;
 const seen = new Set();
 for (const file of sourceRoots.flatMap(walk)) {
   const content = fs.readFileSync(file, "utf8");
-  for (const match of content.matchAll(/\bhref\s*=\s*(?:{\s*)?["'](\/[^"']*)["']/g)) {
+  for (const match of content.matchAll(/\bhref\s*(?:=|:)\s*(?:{\s*)?["'](\/[^"']*)["']/g)) {
     const route = match[1];
     if (route.includes("${") || route.startsWith("//")) continue;
     const key = file + "::" + route;
