@@ -29,7 +29,7 @@ export async function GET(req) {
       const normalizedKeyword = primaryKeyword.toLocaleLowerCase().replace(/\\s+/g, " ");
       if (normalizedKeyword) {
         const owners = keywordOwners.get(normalizedKeyword) || [];
-        owners.push({ title: post.title, slug: post.slug, isPublished: post.isPublished === true });
+        owners.push({ id: String(post._id), title: post.title, slug: post.slug, isPublished: post.isPublished === true });
         keywordOwners.set(normalizedKeyword, owners);
       }
       const issues = [];
@@ -38,7 +38,7 @@ export async function GET(req) {
       if (!primaryKeyword) issues.push("Assign a primary keyword");
       if (!String(post.sourceReferences || "").split(/\\r?\\n/).some((value) => { try { return new URL(value.trim()).protocol === "https:"; } catch { return false; } })) issues.push("Add an HTTPS source");
       if (words < 1000) issues.push(`Expand article by ${1000 - words} words`);
-      return { title: post.title, slug: post.slug, isPublished: post.isPublished === true, wordCount: words, issues };
+      return { id: String(post._id), title: post.title, slug: post.slug, isPublished: post.isPublished === true, wordCount: words, issues };
     });
     const duplicateKeywords = [...keywordOwners.entries()]
       .filter(([, owners]) => owners.length > 1)
