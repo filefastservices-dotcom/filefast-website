@@ -27,7 +27,7 @@ export async function GET(req) {
     const articleAudit = blogRecords.map((post) => {
       const words = countWords(post.content || "");
       const primaryKeyword = String(post.primaryKeyword || "").trim();
-      const normalizedKeyword = primaryKeyword.toLocaleLowerCase().replace(/\\s+/g, " ");
+      const normalizedKeyword = primaryKeyword.toLocaleLowerCase().replace(/\s+/g, " ");
       if (normalizedKeyword) {
         const owners = keywordOwners.get(normalizedKeyword) || [];
         owners.push({ id: String(post._id), title: post.title, slug: post.slug, isPublished: post.isPublished === true });
@@ -59,6 +59,8 @@ export async function GET(req) {
       if (metaTitle && (metaTitle.length < 30 || metaTitle.length > 60)) audit.issues.push("Review meta title length (aim for 30–60 characters)");
       if (metaDescription && (metaDescription.length < 120 || metaDescription.length > 160)) audit.issues.push("Review meta description length (aim for 120–160 characters)");
       if (keyword && metaTitle && !metaTitle.toLocaleLowerCase().includes(keyword)) audit.issues.push("Include the primary keyword naturally in the meta title");
+      const openingText = String(post?.content || "").replace(/[#*_`>\[\]()]/g, " ").slice(0, 1200).toLocaleLowerCase();
+      if (keyword && !openingText.includes(keyword)) audit.issues.push("Mention the primary keyword naturally near the article opening");
     }
     const duplicateKeywords = [...keywordOwners.entries()]
       .filter(([, owners]) => owners.length > 1)
