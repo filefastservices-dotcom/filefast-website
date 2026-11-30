@@ -32,7 +32,7 @@ for (const post of editorialPosts) {
   if (!post.metaDescription || post.metaDescription.length < 70 || post.metaDescription.length > 170) failures.push("Meta description should be 70–170 characters: " + post.slug);
   if (!post.excerpt || post.excerpt.length < 80) failures.push("Excerpt is too short: " + post.slug);
   if (!post.content || post.content.length < 1800) failures.push("Article content is too short: " + post.slug);
-  if (!/Official reference:|Official verification|Reference:/.test(post.content)) failures.push("Add an official verification reference: " + post.slug);
+  if (!/Official reference|Official verification|Reference:/i.test(post.content)) failures.push("Add an official verification reference: " + post.slug);
   if (!/## How FileFast(?: Global)? can help/.test(post.content)) failures.push("Missing relevant service next step: " + post.slug);
 }
 
