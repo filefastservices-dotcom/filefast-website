@@ -8,7 +8,9 @@ const FIELD_LIMITS = {
   content: MAX_CONTENT_LENGTH,
   featuredImageUrl: 2048,
   metaTitle: 60,
-  metaDescription: 160
+  metaDescription: 160,
+  primaryKeyword: 160,
+  sourceReferences: 5000
 };
 
 const ALLOWED_FIELDS = new Set([...Object.keys(FIELD_LIMITS), "isPublished"]);
@@ -68,4 +70,32 @@ export function validateBlogPayload(input, { partial = false } = {}) {
 
   if (!partial && !("isPublished" in payload)) payload.isPublished = false;
   return { payload };
+}
+
+
+export function validateBlogPublication(post = {}) {
+  const content = typeof post.content === "string" ? post.content : "";
+  const wordCount = content.trim().split(/\\s+/).filter(Boolean).length;
+  if (wordCount < 1000) {
+    return `A blog needs at least 1,000 words before publication. Current draft: ${wordCount} words.`;
+  }
+
+  const references = String(post.sourceReferences || "")
+    .split(/\\r?\\n/)
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  const hasHttpsReference = references.some((reference) => {
+    try {
+      return new URL(reference).protocol === "https:";
+    } catch {
+      return false;
+    }
+  });
+
+  if (!hasHttpsReference) {
+    return "Add at least one HTTPS official reference URL before publishing.";
+  }
+
+  return null;
 }
