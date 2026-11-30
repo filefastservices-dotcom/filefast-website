@@ -96,6 +96,22 @@ export default function GlobalTaxPage() {
         </div>
       </section>
 
+      <section className="container-page py-14">
+        <div className="max-w-3xl">
+          <p className="eyebrow">Country-specific guides</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-navy">Explore tax guidance for your target market.</h2>
+          <p className="mt-4 text-sm leading-7 text-navy/70">Each guide explains the records to prepare, common cross-border questions and where local professional review may be required.</p>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["UK VAT for Indian businesses", "/global/uk-vat-for-indian-businesses"],
+            ["EU VAT, OSS & IOSS for Indian sellers", "/global/eu-vat-for-indian-sellers"],
+            ["UAE VAT for Indian businesses", "/global/uae-vat-for-indian-businesses"],
+            ["US sales tax for Indian sellers", "/global/us-sales-tax-for-indian-sellers"]
+          ].map(([label, href]) => <Link key={href} href={href} className="rounded-sm border border-silver/70 bg-white p-5 text-sm font-semibold text-navy hover:border-gold/70 hover:text-gold-dark">{label} <span aria-hidden="true">→</span></Link>)}
+        </div>
+      </section>
+
       <section className="border-y border-silver/70 bg-silver-light py-16">
         <div className="container-page grid gap-8 md:grid-cols-3">
           <div><h2 className="font-display text-xl font-semibold text-navy">1. Assess</h2><p className="mt-2 text-sm text-navy/70">Clarify your business model, target countries and deadlines.</p></div>
