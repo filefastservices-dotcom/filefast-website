@@ -1,6 +1,7 @@
 import { seoEditorialExpansion } from "@/lib/seoEditorialExpansion";
 import { phaseTwoEditorialPosts } from "@/lib/phaseTwoEditorialPosts";
 import { phaseThreeEditorialPosts } from "@/lib/phaseThreeEditorialPosts";
+import { phaseFourEditorialPosts } from "@/lib/phaseFourEditorialPosts";
 // Public fallback content. It keeps the website useful before MongoDB is configured
 // or while the admin collection is empty. Database records take precedence.
 const baseService = (data) => ({
@@ -1688,7 +1689,7 @@ const starterBlogPostsBase = [
 
 // Publish the curated starter library and both editorial expansions together.
 // The combined catalogue is deduplicated by slug before it is exposed to the site.
-const combinedEditorialPosts = [...starterBlogPostsBase, ...seoEditorialExpansion, ...phaseTwoEditorialPosts, ...phaseThreeEditorialPosts];
+const combinedEditorialPosts = [...starterBlogPostsBase, ...seoEditorialExpansion, ...phaseTwoEditorialPosts, ...phaseThreeEditorialPosts, ...phaseFourEditorialPosts];
 export const starterBlogPosts = Array.from(new Map(combinedEditorialPosts.map((post) => [post.slug, post])).values());
 
 
