@@ -256,9 +256,10 @@ const starterServicesData = [
     ],
     pricingInfo: "Fees depend on the country-specific scope, transaction volume and whether local professional representation or filing is required. Request a case-specific quote before work begins; government or adviser fees may be separate.",
     faqs: [
-      { question: "Does every overseas seller need UK VAT registration?", answer: "No single answer applies to every seller. The position can depend on where goods are located, how sales are made, the seller's establishment and the type of supply. Get the facts reviewed before deciding." },
-      { question: "Can FileFast help with UK VAT returns?", answer: "We can help organise transaction data and coordinate preparation or local professional review. The precise filing and representation scope will be confirmed for your case." },
-      { question: "What records should an online seller prepare?", answer: "Prepare order-level sales, refunds, marketplace fees, customer and delivery locations, import information, inventory location and any prior VAT records." }
+      { question: "Does a UK VAT threshold automatically apply to an Indian seller?", answer: "Do not assume the UK domestic registration threshold protects an overseas seller. A non-established business making taxable UK supplies may have to register from the first taxable sale. The treatment depends on the supply, where goods are located and whether a marketplace is involved. Check the current HMRC rules for your exact model." },
+      { question: "What changes if I sell through a UK marketplace?", answer: "Marketplace rules can make the platform responsible for VAT on certain transactions, especially where goods are in the UK at the point of sale. Direct sales, business-customer sales and other transactions may have a different treatment. Keep marketplace and direct-sale records separate." },
+      { question: "What is the difference between UK VAT registration and a UK company?", answer: "VAT registration is a tax registration based on taxable activities. Incorporating a UK company is a separate legal and corporate decision. One does not automatically require or create the other." },
+      { question: "What should an Indian seller prepare for a UK VAT review?", answer: "Prepare the legal entity and ownership details, order-level sales, customer locations, stock and fulfilment locations, import records, marketplace statements, direct-sale invoices, refunds and existing VAT registrations." }
     ],
     relatedServiceSlugs: ["eu-vat-oss-ioss", "us-tax-sales-tax"],
     metaTitle: "UK VAT Registration & Returns Support",
@@ -282,9 +283,11 @@ const starterServicesData = [
     ],
     pricingInfo: "Pricing depends on the number of countries, registrations, transaction volume, reporting frequency and local adviser involvement. Request a tailored quote after the business model is reviewed.",
     faqs: [
-      { question: "What is the difference between OSS and IOSS?", answer: "They are different EU VAT schemes designed for particular types of supplies. Eligibility and reporting depend on the transaction and seller circumstances, so confirm the correct scheme before using it." },
-      { question: "Does an OSS registration replace every local VAT registration?", answer: "No. OSS does not automatically remove all domestic or other country-specific registration obligations, for example where goods are stored or other transactions occur." },
-      { question: "What records should an EU e-commerce seller keep?", answer: "Keep order-level transactions, customer country, goods dispatch and destination, refunds, marketplace reports, import records and relevant VAT registration details." }
+      { question: "Can a non-EU business use the OSS non-Union scheme?", answer: "The non-Union scheme is generally for taxable persons not established in the EU who supply qualifying services to non-taxable customers in the EU. It is not a universal scheme for every sale of goods. The Union and import schemes cover different transaction types." },
+      { question: "When is IOSS relevant to an overseas seller?", answer: "IOSS is designed for qualifying distance sales of imported goods to EU consumers. The scheme and intermediary requirements depend on the seller's establishment and transaction flow. Check current EU guidance before choosing a registration route." },
+      { question: "Does one OSS registration remove all EU VAT registrations?", answer: "No. OSS can simplify reporting for covered supplies, but it does not remove every local VAT registration obligation, such as obligations that may arise from holding stock or making other domestic transactions in a Member State." },
+      { question: "Is the EU IOSS low-value consignment rule changing?", answer: "The EU has announced a future change to remove the EUR 150 IOSS threshold, with the new rules planned to apply from 1 July 2028 when the relevant customs data hub is operational. This is a future change, not the rule to apply automatically to transactions in 2026. Recheck official EU guidance before launch." },
+      { question: "What records should an Indian e-commerce seller prepare?", answer: "Prepare order-level sales and refunds, customer country, dispatch and destination details, goods location, import and customs data, marketplace statements, payment processor reports and existing EU VAT registrations." }
     ],
     relatedServiceSlugs: ["uk-vat-compliance", "uae-vat-compliance"],
     metaTitle: "EU VAT, OSS & IOSS Compliance Support",
@@ -308,9 +311,10 @@ const starterServicesData = [
     ],
     pricingInfo: "Fees depend on registration or return scope, record volume and local professional involvement. Request a tailored quote; any government charges or third-party adviser fees will be clarified separately.",
     faqs: [
-      { question: "Can any business register for UAE VAT?", answer: "Eligibility and whether registration is mandatory or voluntary depend on the business facts and current UAE rules. Confirm the position with a qualified UAE professional." },
-      { question: "What records are useful for a UAE VAT return?", answer: "Typically, sales and purchase invoices, credit notes, import/export records, accounting summaries and prior return information are relevant. The final checklist depends on the business." },
-      { question: "Can an overseas business have UAE VAT obligations?", answer: "Some overseas businesses may have UAE VAT considerations depending on the supplies and circumstances. A fact-specific review is important before assuming that registration is or is not required." }
+      { question: "What is the UAE VAT mandatory registration threshold for a UAE-resident business?", answer: "The Federal Tax Authority states a mandatory threshold of AED 375,000 based on taxable supplies and imports over the previous 12 months or expected in the next 30 days. A voluntary threshold of AED 187,500 may apply to eligible resident businesses." },
+      { question: "Does the AED 375,000 threshold apply to a non-resident business?", answer: "The FTA states that a non-resident business making taxable supplies in the UAE may have to register regardless of value where no other person is responsible for accounting for the VAT. Do not apply the resident threshold to an overseas business without reviewing its facts." },
+      { question: "Can an Indian company register for UAE VAT without setting up a UAE company?", answer: "A foreign business may have UAE VAT obligations depending on the taxable supplies and whether another party accounts for the tax. VAT registration and forming a UAE legal entity are separate questions; obtain a fact-specific review." },
+      { question: "What documents should I prepare for a UAE VAT assessment?", answer: "Prepare incorporation and ownership records, trade licence where applicable, authorised signatory details, sales and purchase invoices, contracts, import/export records, revenue summaries, bank records and any existing TRN or FTA correspondence." }
     ],
     relatedServiceSlugs: ["uk-vat-compliance", "eu-vat-oss-ioss"],
     metaTitle: "UAE VAT Registration & Returns Support",
@@ -334,9 +338,10 @@ const starterServicesData = [
     ],
     pricingInfo: "Pricing depends on entity structure, number of states, return types, transaction volume and the local professional scope. Request a tailored quote after an initial review; government and third-party fees may be separate.",
     faqs: [
-      { question: "Is US sales tax the same in every state?", answer: "No. Rules, rates, thresholds and filing requirements vary by state and sometimes by locality. The business facts and current state rules need to be reviewed." },
-      { question: "Do marketplaces collect all sales tax for a seller?", answer: "Marketplace collection rules can cover some transactions, but they do not automatically resolve every seller obligation or every tax type. Keep marketplace and direct-sale records separate for review." },
-      { question: "Can FileFast file US tax returns directly?", answer: "We help organise records and coordinate with an appropriately qualified US tax professional where local advice or filing is required. The scope and responsible filer must be confirmed for each case." }
+      { question: "Is there one US sales-tax registration for all states?", answer: "No. Sales tax is administered at state and sometimes local level. Registration, economic nexus thresholds, taxable products and filing frequency vary by jurisdiction. A state-by-state review is needed." },
+      { question: "What is economic nexus?", answer: "Economic nexus is a connection created by a seller's level of sales or transactions into a state, under that state's rules. Thresholds and measurement periods differ, so assess each state separately." },
+      { question: "If a marketplace collects sales tax, do I have no other obligations?", answer: "Not necessarily. Marketplace facilitator rules may shift collection and remittance for covered transactions, but a seller may still have registration, reporting, income-tax or other obligations. Reconcile marketplace sales with direct sales and state notices." },
+      { question: "What records should an Indian seller prepare for a US sales-tax review?", answer: "Prepare sales by state, product descriptions, order and refund data, marketplace facilitator reports, direct website sales, inventory and fulfilment locations, prior registrations, returns and state notices." }
     ],
     relatedServiceSlugs: ["uk-vat-compliance", "eu-vat-oss-ioss"],
     metaTitle: "US Tax & Sales Tax Compliance Support",
@@ -545,27 +550,11 @@ const starterServicesData = [
   ],
   pricingInfo: "Fees depend on countries involved, entities, transaction complexity and local adviser requirements. Scope and quote are agreed after an initial review.",
   faqs: [
-    {
-      question: "Can an Indian company sell internationally without setting up a foreign company?",
-      answer: "It depends on the market, product, sales model and local rules. Cross-border selling and establishing locally are different questions."
-    },
-    {
-      question: "Which countries can you help coordinate?",
-      answer: "The website covers UK, EU, UAE and US tax/VAT workstreams alongside India compliance. Local professional involvement may be needed."
-    },
-    {
-      question: "What should I prepare before expanding?",
-      answer: "Prepare company documents, product details, target markets, expected sales, invoices, marketplace reports and inventory/fulfilment information."
-    },
-    {
-      question: "Do tax rules work the same in every country?",
-      answer: "No. Registration, thresholds and reporting rules differ by jurisdiction and can change."
-    },
-    {
-      question: "Is the initial discussion a formal tax opinion?",
-      answer: "No. It helps scope the facts and next steps. Formal jurisdiction-specific advice must be agreed with an appropriately qualified professional."
-    }
-  ],
+      { question: "Which facts determine overseas tax and VAT obligations?", answer: "Key facts include the contracting entity, customer type and location, product or service, goods location, import route, inventory or fulfilment locations, sales channels and whether a marketplace is involved." },
+      { question: "Can FileFast provide tax representation in every country?", answer: "No. FileFast can organise records and coordinate international workflows. Country-specific advice, regulated filings or representation may require an appropriately qualified local professional. The responsible adviser and scope are confirmed before engagement." },
+      { question: "Should I form a foreign company before registering for VAT or sales tax?", answer: "Not automatically. Entity formation and indirect-tax registration are separate decisions. The correct sequence depends on the market, operating model, liability, banking, tax and legal considerations." },
+      { question: "What should I send for an international compliance assessment?", answer: "Send the Indian entity details, target countries, planned launch date, product or service description, expected turnover, customer types, sample invoices, marketplace reports, fulfilment locations and existing registrations." }
+    ],
   relatedServiceSlugs: [
     "uk-vat-compliance",
     "eu-vat-oss-ioss",
