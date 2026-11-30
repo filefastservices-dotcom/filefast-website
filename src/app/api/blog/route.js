@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Blog from "@/models/Blog";
 import { requireAdmin } from "@/lib/requireAdmin";
-import { validateBlogPayload } from "@/lib/blogValidation";
+import { validateBlogPayload, validateBlogPublication } from "@/lib/blogValidation";
 
 // Public: list published blog posts
 export async function GET(req) {
@@ -36,6 +36,11 @@ export async function POST(req) {
   const validation = validateBlogPayload(body);
   if (validation.error) {
     return NextResponse.json({ error: validation.error }, { status: 400 });
+  }
+
+  if (validation.payload.isPublished) {
+    const publicationError = validateBlogPublication(validation.payload);
+    if (publicationError) return NextResponse.json({ error: publicationError }, { status: 400 });
   }
 
   try {
