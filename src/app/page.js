@@ -80,10 +80,10 @@ export default async function HomePage() {
   ]);
 
   const featuredArticleSlugs = [
-    "nri-income-tax-return-india-checklist",
-    "gst-on-imported-services-reverse-charge-checklist",
-    "gst-for-saas-exporters-india-lut-invoice-records",
-    "restaurant-cloud-kitchen-gst-fssai-compliance-tamil-nadu"
+    "gstr9-annual-return-reconciliation-checklist",
+    "gst-ims-invoice-review-monthly-itc-workflow",
+    "nri-india-tax-residency-travel-records-checklist",
+    "small-business-month-end-books-bank-reconciliation-checklist"
   ];
   const articleBySlug = new Map(allBlogPosts.map((post) => [post.slug, post]));
   const blogPosts = featuredArticleSlugs
