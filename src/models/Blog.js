@@ -10,6 +10,8 @@ const BlogSchema = new mongoose.Schema(
     featuredImageUrl: { type: String, default: "" },
     metaTitle: { type: String, default: "" },
     metaDescription: { type: String, default: "" },
+    primaryKeyword: { type: String, default: "" },
+    sourceReferences: { type: String, default: "" },
     isPublished: { type: Boolean, default: true }
   },
   { timestamps: true }
