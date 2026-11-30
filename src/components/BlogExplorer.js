@@ -23,6 +23,7 @@ import Link from "next/link";
 export default function BlogExplorer({ posts }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All topics");
+  const [visibleCount, setVisibleCount] = useState(12);
 
   const categories = useMemo(
     () => ["All topics", ...new Set(posts.map((post) => post.category).filter(Boolean).sort())],
@@ -41,6 +42,9 @@ export default function BlogExplorer({ posts }) {
     });
   }, [posts, query, category]);
 
+  const visiblePosts = filteredPosts.slice(0, visibleCount);
+  const hasMorePosts = visibleCount < filteredPosts.length;
+
   return (
     <div className="mt-10">
       <div className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-[1fr_auto]">
@@ -49,7 +53,7 @@ export default function BlogExplorer({ posts }) {
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => { setQuery(event.target.value); setVisibleCount(12); }}
             placeholder="Search GST, income tax, VAT, TDS..."
             className="w-full rounded-sm border border-silver bg-white px-4 py-3 text-sm text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20"
           />
@@ -58,7 +62,7 @@ export default function BlogExplorer({ posts }) {
           <span className="sr-only">Filter articles by topic</span>
           <select
             value={category}
-            onChange={(event) => setCategory(event.target.value)}
+            onChange={(event) => { setCategory(event.target.value); setVisibleCount(12); }}
             className="w-full rounded-sm border border-silver bg-white px-4 py-3 text-sm text-navy outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20 sm:min-w-52"
           >
             {categories.map((item) => <option key={item} value={item}>{item}</option>)}
@@ -67,12 +71,12 @@ export default function BlogExplorer({ posts }) {
       </div>
 
       <p className="mt-5 text-center text-sm text-navy/60" aria-live="polite">
-        Showing {filteredPosts.length} {filteredPosts.length === 1 ? "guide" : "guides"}
+        Showing {visiblePosts.length} of {filteredPosts.length} {filteredPosts.length === 1 ? "guide" : "guides"}
       </p>
 
       {filteredPosts.length > 0 ? (
         <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredPosts.map((post) => (
+          {visiblePosts.map((post) => (
             <article key={post.slug} className="flex h-full flex-col rounded-sm border border-silver/70 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-md">
               <p className="eyebrow">{post.category || "Tax & Compliance"}</p>
               <h2 className="mt-2 font-display text-lg font-semibold leading-snug text-navy">{getCardTitle(post)}</h2>
@@ -89,13 +93,24 @@ export default function BlogExplorer({ posts }) {
           <p className="mt-2 text-sm text-navy/70">Try another keyword or choose a different topic.</p>
           <button
             type="button"
-            onClick={() => { setQuery(""); setCategory("All topics"); }}
+            onClick={() => { setQuery(""); setCategory("All topics"); setVisibleCount(12); }}
             className="mt-5 text-sm font-semibold text-blue-700 underline underline-offset-4"
           >
             Clear filters
           </button>
         </div>
       )}
+      {hasMorePosts ? (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((count) => Math.min(count + 12, filteredPosts.length))}
+            className="rounded-sm border border-navy px-6 py-3 text-sm font-semibold text-navy transition hover:border-gold hover:bg-navy hover:text-white"
+          >
+            Load 12 more guides
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
