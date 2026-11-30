@@ -21,6 +21,7 @@ const MARKETS = {
       ["What should an Indian seller prepare first?","Prepare entity details, product or service descriptions, sales by channel, customer and delivery locations, inventory locations, import records, marketplace statements, refunds and prior HMRC records."]
     ],
     service: ["/services/uk-vat-compliance","UK VAT registration and returns support"],
+    article: ["/blog/uk-vat-marketplace-vs-direct-sales-indian-sellers","UK VAT: marketplace vs direct sales"],
     official: [{label:"HMRC: Who should register for VAT",url:"https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"},{label:"HMRC: When to register for VAT",url:"https://www.gov.uk/register-for-vat"}],
     note:"This page is general business information, not a UK tax opinion. Registration liability, effective dates, marketplace treatment and filing requirements must be confirmed against current HMRC rules and the actual transactions."
   },
@@ -41,6 +42,7 @@ const MARKETS = {
       ["What records should I prepare?","Keep order-level sales, customer country, dispatch and destination, refunds, marketplace statements, import data, customs evidence, stock locations and existing VAT registrations."]
     ],
     service: ["/services/eu-vat-oss-ioss","EU VAT, OSS and IOSS compliance support"],
+    article: ["/blog/eu-oss-ioss-indian-ecommerce-seller-records","EU OSS and IOSS: scheme and records"],
     official: [{label:"European Commission: VAT One Stop Shop guides",url:"https://vat-one-stop-shop.ec.europa.eu/guides_en"},{label:"European Commission: VAT One Stop Shop",url:"https://vat-one-stop-shop.ec.europa.eu/index_en"}],
     note:"EU VAT and customs rules change over time and may differ by Member State. This page is a preparation guide, not a determination of OSS/IOSS eligibility or local tax liability."
   },
@@ -61,6 +63,7 @@ const MARKETS = {
       ["How is UAE VAT registration submitted?","The FTA directs applicants to create or access an EmaraTax account, create a taxable-person profile and apply for VAT registration through the account. Eligibility and documents should be checked before submission."]
     ],
     service: ["/services/uae-vat-compliance","UAE VAT registration and returns support"],
+    article: ["/blog/uae-vat-registration-indian-nonresident-business-checklist","UAE VAT: non-resident checklist"],
     official: [{label:"UAE Federal Tax Authority: VAT registration",url:"https://www.tax.gov.ae/en/services/vat.registration.aspx"},{label:"UAE Federal Tax Authority: VAT registration guidance",url:"https://tax.gov.ae/en/content/registration.for.vat.aspx"}],
     note:"Thresholds and registration tests must be checked against current FTA rules and the facts of the business. This page is general information and is not a UAE tax opinion."
   },
@@ -81,6 +84,7 @@ const MARKETS = {
       ["What records should an Indian seller prepare?","Prepare sales by state, product descriptions, refunds, marketplace and direct-sale reports, inventory locations, exemption records, existing registrations and state notices."]
     ],
     service: ["/services/us-tax-sales-tax","US tax and sales-tax compliance coordination"],
+    article: ["/blog/us-sales-tax-marketplace-direct-sales-indian-sellers","US sales tax: marketplace vs direct sales"],
     official: [{label:"Federation of Tax Administrators: State tax agency links",url:"https://taxadmin.org/state-tax-agencies/"},{label:"Streamlined Sales Tax: State resources",url:"https://www.streamlinedsalestax.org/for-businesses"}],
     note:"This page is not a determination of nexus or taxability. US state and local rules vary. Registration and filing decisions should be confirmed with a qualified professional for each relevant state."
   }
@@ -152,6 +156,7 @@ export default async function InternationalMarketPage({ params }) {
       </div>
       <aside className="space-y-5">
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#9b762f]">Related FileFast service</p><Link href={page.service[0]} className="mt-3 block font-display text-xl font-semibold text-navy hover:text-[#8b682b]">{page.service[1]} →</Link><p className="mt-3 text-sm leading-6 text-slate-600">Review the service scope and prepare your records before requesting a case-specific quotation.</p><Link href="/global-tax-quote" className="mt-5 inline-flex w-full justify-center rounded-md bg-[#081b35] px-4 py-3 text-sm font-bold text-white">Get a tailored quote</Link></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-6"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#9b762f]">Read the guide</p><Link href={page.article[0]} className="mt-3 block font-display text-lg font-semibold text-navy hover:text-[#8b682b]">{page.article[1]} →</Link><p className="mt-2 text-sm leading-6 text-slate-600">Explore the records and practical issues behind this market's compliance workflow.</p></div>
         <div className="rounded-xl bg-slate-50 p-6"><h2 className="font-display text-lg font-semibold text-navy">Serving businesses from India</h2><p className="mt-2 text-sm leading-6 text-slate-600">FileFast Global is based in Chennai, India. We help organise India-side records and coordinate cross-border compliance workflows with local professionals where needed.</p><a href="mailto:filefast.services@gmail.com" className="mt-4 block text-sm font-semibold text-[#8b682b]">filefast.services@gmail.com</a><a href="tel:+919444614182" className="mt-2 block text-sm font-semibold text-[#8b682b]">+91 94446 14182</a></div>
       </aside>
     </main>
