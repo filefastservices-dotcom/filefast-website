@@ -15,6 +15,9 @@ export const metadata = {
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
+  const explorerPosts = posts.map(({ slug, title, excerpt, category, primaryKeyword, seoKeywords }) => ({
+    slug, title, excerpt, category, primaryKeyword, seoKeywords
+  }));
 
   return (
     <section className="container-page py-14 sm:py-20">
@@ -37,7 +40,7 @@ export default async function BlogPage() {
         </Link>.
       </div>
 
-      <BlogExplorer posts={posts} />
+      <BlogExplorer posts={explorerPosts} />
     </section>
   );
 }
