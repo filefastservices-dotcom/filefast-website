@@ -1582,6 +1582,7 @@ const starterBlogPostsBase = [
     pricingInfo: "Introductory payroll processing from ₹1,499 per month for up to 5 employees, limited to one monthly payroll run and payslip preparation. EPF/ESI/PT/TDS calculations and statutory filing, additional employees, multi-state payroll, onboarding, full-and-final, arrears and corrections are quoted separately.",
     metaTitle: "Payroll Processing Services India from ₹1,499 | FileFast Global",
     metaDescription: "Outsource payroll processing from ₹1,499/month for up to 5 employees. Salary calculations, payslips and optional EPF, ESI, TDS and Professional Tax compliance support."
+    seoKeywords: "payroll processing services India, payroll outsourcing for small business, salary processing Chennai, payslip generation, payroll compliance, EPF ESI PT TDS payroll support",
   }),
   baseService({
     name: "ROC Annual Compliance Support",
