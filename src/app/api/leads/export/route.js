@@ -19,17 +19,56 @@ function toCSV(leads) {
   return [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
 }
 
+function buildLeadQuery(params) {
+  const query = {};
+  const search = (params.get("search") || "").slice(0, 100);
+  const service = (params.get("service") || "").slice(0, 120);
+  const status = (params.get("status") || "").slice(0, 20);
+  const priority = (params.get("priority") || "").slice(0, 20);
+  const campaign = (params.get("campaign") || "").slice(0, 160);
+
+  if (service) query.serviceInterested = service;
+  if (["new", "contacted", "qualified", "converted", "lost"].includes(status)) query.status = status;
+  if (["high", "standard"].includes(priority)) query.leadPriority = priority;
+
+  const clauses = [];
+  if (campaign) {
+    const safeCampaign = campaign.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    clauses.push({ $or: [
+      { utmCampaign: { $regex: safeCampaign, $options: "i" } },
+      { utmSource: { $regex: safeCampaign, $options: "i" } }
+    ] });
+  }
+  if (search) {
+    const safeSearch = search.replace(/[^a-zA-Z0-9 @+._-]/g, "").replace(/[.+]/g, "\\$&");
+    clauses.push({ $or: [
+      { name: { $regex: safeSearch, $options: "i" } },
+      { mobile: { $regex: safeSearch, $options: "i" } },
+      { email: { $regex: safeSearch, $options: "i" } }
+    ] });
+  }
+  if (clauses.length === 1) Object.assign(query, clauses[0]);
+  if (clauses.length > 1) query.$and = clauses;
+  return query;
+}
+
 export async function GET(req) {
   const unauthorized = await requireAdmin(req);
   if (unauthorized) return unauthorized;
   try {
     await connectDB();
-    const leads = await Lead.find({}).sort({ createdAt: -1 }).limit(5000).lean();
+    const { searchParams } = new URL(req.url);
+    const query = buildLeadQuery(searchParams);
+    const total = await Lead.countDocuments(query);
+    const leads = await Lead.find(query).sort({ createdAt: -1 }).limit(5000).lean();
     const csv = toCSV(leads);
     return new NextResponse(csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="filefast-leads-${Date.now()}.csv"`
+        "Content-Disposition": `attachment; filename="filefast-leads-${Date.now()}.csv"`,
+        "X-Export-Count": String(leads.length),
+        "X-Export-Total": String(total),
+        "X-Export-Limit-Reached": total > leads.length ? "true" : "false"
       }
     });
   } catch (error) {
