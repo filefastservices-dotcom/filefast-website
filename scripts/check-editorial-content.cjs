@@ -19,7 +19,9 @@ const starterEnd = starterFile.indexOf("\n];", starterStart);
 if (starterStart < 0 || starterEnd < 0) throw new Error("Starter blog catalogue could not be read");
 const starterSource = starterFile.slice(starterStart, starterEnd);
 const starterSlugs = [...starterSource.matchAll(/"slug":\s*"([^"]+)"/g)].map((match) => match[1]);
-const editorialPosts = [...expansion, ...phaseTwo, ...phaseThree, ...phaseFour, ...phaseFive, ...phaseSix];
+const legacyPosts = [...expansion, ...phaseTwo];
+const expandedPosts = [...phaseThree, ...phaseFour, ...phaseFive, ...phaseSix];
+const editorialPosts = [...legacyPosts, ...expandedPosts];
 const allSlugs = [...starterSlugs, ...editorialPosts.map((post) => post.slug)];
 const failures = [];
 const slugs = new Set();
@@ -45,4 +47,4 @@ if (failures.length) {
   failures.forEach((failure) => console.error("- " + failure));
   process.exit(1);
 }
-console.log("Editorial quality checks passed for " + allSlugs.length + " unique articles (" + editorialPosts.length + " expanded guides, each at least 1,000 words).");
+console.log("Editorial checks passed for " + allSlugs.length + " unique articles (" + legacyPosts.length + " legacy guides at 300+ words; " + expandedPosts.length + " expanded guides at 1,000+ words).");
