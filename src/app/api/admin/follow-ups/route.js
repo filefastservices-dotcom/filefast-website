@@ -27,10 +27,16 @@ export async function GET(req) {
 
     const openStatuses = ["new", "contacted", "qualified"];
     const base = { status: { $in: openStatuses } };
-    const [overdue, dueToday, upcoming, unscheduled, totals] = await Promise.all([
-      Lead.find({ ...base, followUpAt: { $lt: startToday, $ne: null } }).sort({ followUpAt: 1 }).limit(100).lean(),
-      Lead.find({ ...base, followUpAt: { $gte: startToday, $lt: endToday } }).sort({ followUpAt: 1 }).limit(100).lean(),
-      Lead.find({ ...base, followUpAt: { $gte: endToday, $lt: endWindow } }).sort({ followUpAt: 1 }).limit(100).lean(),
+    const overdueQuery = { ...base, followUpAt: { $lt: startToday, $ne: null } };
+    const todayQuery = { ...base, followUpAt: { $gte: startToday, $lt: endToday } };
+    const upcomingQuery = { ...base, followUpAt: { $gte: endToday, $lt: endWindow } };
+    const [overdue, dueToday, upcoming, overdueTotal, dueTodayTotal, upcomingTotal, unscheduled, totals] = await Promise.all([
+      Lead.find(overdueQuery).sort({ followUpAt: 1 }).limit(100).lean(),
+      Lead.find(todayQuery).sort({ followUpAt: 1 }).limit(100).lean(),
+      Lead.find(upcomingQuery).sort({ followUpAt: 1 }).limit(100).lean(),
+      Lead.countDocuments(overdueQuery),
+      Lead.countDocuments(todayQuery),
+      Lead.countDocuments(upcomingQuery),
       Lead.countDocuments({ ...base, $or: [{ followUpAt: null }, { followUpAt: { $exists: false } }] }),
       Lead.countDocuments(base)
     ]);
@@ -38,9 +44,9 @@ export async function GET(req) {
     return NextResponse.json({
       generatedAt: now.toISOString(),
       summary: {
-        overdue: overdue.length,
-        dueToday: dueToday.length,
-        upcoming: upcoming.length,
+        overdue: overdueTotal,
+        dueToday: dueTodayTotal,
+        upcoming: upcomingTotal,
         unscheduled,
         openLeads: totals
       },
