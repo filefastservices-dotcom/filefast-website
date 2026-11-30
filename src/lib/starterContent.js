@@ -1625,7 +1625,7 @@ const starterBlogPostsBase = [
     benefits: ["Seller document checklist", "GST and bank detail review", "Product and catalogue data organisation", "Application follow-up support within agreed scope"],
     requiredDocuments: ["PAN and business constitution", "GSTIN where applicable", "Bank proof and cancelled cheque", "Brand authorisation where applicable", "Product catalogue, images and category details"],
     pricingInfo: "Custom quote based on platform, product count, catalogue readiness and onboarding scope.",
-    metaTitle: "Quick Commerce Seller Onboarding & Marketplace Listing Support | FileFast",
+    metaTitle: "Quick Commerce Seller Onboarding Support | FileFast",
     metaDescription: "Prepare seller onboarding documents, catalogue information and compliance records for eligible quick-commerce and online marketplace applications.",
     seoKeywords: "quick commerce seller onboarding, Blinkit seller registration, Swiggy Instamart onboarding, Zepto seller onboarding, marketplace listing"
   }),
