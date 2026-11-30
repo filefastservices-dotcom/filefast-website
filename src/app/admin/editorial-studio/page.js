@@ -81,6 +81,31 @@ export default function EditorialStudioPage() {
       <section className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
+            <p className="eyebrow">Live database audit</p>
+            <h2 className="mt-1 font-display text-xl font-semibold text-navy">Blog SEO coverage</h2>
+            <p className="mt-1 text-xs text-navy/55">Metrics below are calculated from saved blog records, not editorial backlog briefs.</p>
+          </div>
+          <a href="/admin/blog" className="btn-navy-outline text-xs">Manage blog records</a>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Metric label="Saved articles" value={summary.blogLibrary?.total} note={`${summary.blogLibrary?.published || 0} published · ${summary.blogLibrary?.drafts || 0} drafts`} />
+          <Metric label="Publishing-ready" value={summary.blogLibrary?.ready} note="1,000+ words, meta title, description, primary keyword and HTTPS source" />
+          <Metric label="Missing meta descriptions" value={summary.blogLibrary?.missingMetaDescription} note="Add a unique, accurate search summary" />
+          <Metric label="Under 1,000 words" value={summary.blogLibrary?.underLength} note="Review depth before publishing" />
+        </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Missing meta titles", summary.blogLibrary?.missingMetaTitle],
+            ["Missing primary keywords", summary.blogLibrary?.missingPrimaryKeyword],
+            ["Missing secondary keywords", summary.blogLibrary?.missingSecondaryKeywords],
+            ["Missing HTTPS sources", summary.blogLibrary?.missingSource]
+          ].map(([label, value]) => <div key={label} className="rounded-lg bg-silver-light/70 px-4 py-3"><p className="text-[11px] text-navy/55">{label}</p><strong className="mt-1 block text-lg text-navy">{Number(value || 0).toLocaleString("en-IN")}</strong></div>)}
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
             <h2 className="font-display text-xl font-semibold text-navy">Article pipeline</h2>
             <p className="mt-1 text-xs text-navy/55">{Number(summary.phases || 0)} backlog phases · {Number(summary.totalAssignments || 0).toLocaleString("en-IN")} total assignments</p>
           </div>
