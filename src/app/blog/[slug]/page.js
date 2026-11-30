@@ -80,8 +80,7 @@ const INTERNAL_LINKS = [
   { phrase: "GST registration document checklist by business type", href: "/blog/gst-registration-documents-checklist-by-business-type" },
   { phrase: "GST address proof for rented premises", href: "/blog/gst-registration-address-proof-owned-rented-consent-premises" },
   { phrase: "GST documents for partnership and LLP", href: "/blog/gst-registration-documents-proprietorship-partnership-llp-company" },
-  { phrase: "GST registration documents for private limited company", href: "/blog/gst-registration-documents-proprietorship-partnership-llp-company" }
-
+  { phrase: "GST registration documents for private limited company", href: "/blog/gst-registration-documents-proprietorship-partnership-llp-company" },
   { phrase: "NRI income tax return filing", href: "/blog/nri-income-tax-return-india-checklist" },
   { phrase: "NRI ITR filing checklist", href: "/blog/nri-income-tax-return-india-checklist" },
   { phrase: "non-resident income tax return", href: "/blog/nri-income-tax-return-india-checklist" },
