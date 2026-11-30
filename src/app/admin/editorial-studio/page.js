@@ -103,6 +103,30 @@ export default function EditorialStudioPage() {
         </div>
       </section>
 
+      <section className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
+        <h2 className="font-display text-lg font-semibold text-navy">Metadata uniqueness checks</h2>
+        <p className="mt-1 text-xs text-navy/55">Exact duplicate meta text can make pages harder to distinguish in search results.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Metric label="Duplicate meta-title groups" value={summary.duplicateMetaTitleGroups} note="Review titles and make each page distinct" />
+          <Metric label="Duplicate meta-description groups" value={summary.duplicateMetaDescriptionGroups} note="Write a page-specific search summary" />
+        </div>
+        {(summary.duplicateMetaTitles?.length || summary.duplicateMetaDescriptions?.length) ? (
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {[["Repeated meta titles", summary.duplicateMetaTitles], ["Repeated meta descriptions", summary.duplicateMetaDescriptions]].map(([heading, groups]) => (
+              <div key={heading}>
+                <h3 className="text-sm font-semibold text-navy">{heading}</h3>
+                <ul className="mt-2 space-y-2">
+                  {groups.map((group) => <li key={group.articles.map((article) => article.id).join("-")} className="rounded-lg bg-silver-light/60 p-3">
+                    <p className="text-xs leading-5 text-navy/70">{group.value}</p>
+                    <p className="mt-1 text-[11px] text-navy/50">{group.articles.map((article) => article.title).join(" · ")}</p>
+                  </li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : <p className="mt-3 text-sm text-emerald-700">No exact duplicate meta titles or descriptions detected.</p>}
+      </section>
+
       <section className="grid gap-4 xl:grid-cols-2">
         <div className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
@@ -133,7 +157,7 @@ export default function EditorialStudioPage() {
               {summary.articlesNeedingAttention.map((article) => (
                 <div key={article.slug} className="border-b border-silver/60 pb-3 last:border-0">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <a className="text-sm font-semibold text-gold-dark underline underline-offset-2" href={`/admin/blog?search=${encodeURIComponent(article.slug)}`}>{article.title}</a>
+                    <a className="text-sm font-semibold text-gold-dark underline underline-offset-2" href={`/admin/blog/${article.id}/edit`}>{article.title}</a>
                     <span className="text-[10px] text-navy/45">{article.isPublished ? "Published" : "Draft"} · {article.wordCount.toLocaleString("en-IN")} words</span>
                   </div>
                   <p className="mt-1 text-xs leading-5 text-navy/65">{article.issues.join(" · ")}</p>
