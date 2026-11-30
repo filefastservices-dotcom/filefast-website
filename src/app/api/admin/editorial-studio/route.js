@@ -28,7 +28,7 @@ export async function GET(req) {
       const hasMetaDescription = Boolean(String(post.metaDescription || "").trim());
       const hasPrimaryKeyword = Boolean(String(post.primaryKeyword || "").trim());
       const hasSecondaryKeywords = Array.isArray(post.seoKeywords) && post.seoKeywords.length > 0;
-      const hasSource = String(post.sourceReferences || "").split(/\\r?\\n/).some((value) => { try { return new URL(value.trim()).protocol === "https:"; } catch { return false; } });
+      const hasSource = String(post.sourceReferences || "").split(/\r?\n/).some((value) => { try { return new URL(value.trim()).protocol === "https:"; } catch { return false; } });
       if (!hasMetaTitle) stats.missingMetaTitle += 1;
       if (!hasMetaDescription) stats.missingMetaDescription += 1;
       if (!hasPrimaryKeyword) stats.missingPrimaryKeyword += 1;
