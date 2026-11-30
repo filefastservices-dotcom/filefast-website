@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { requireAdmin } from "@/lib/requireAdmin";
+import { connectDB } from "@/lib/mongodb";
+import Blog from "@/models/Blog";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -18,6 +20,25 @@ export async function GET(req) {
   if (denied) return denied;
 
   try {
+    await connectDB();
+    const blogRecords = await Blog.find({}, "title slug category content metaTitle metaDescription primaryKeyword seoKeywords sourceReferences isPublished").lean();
+    const blogQuality = blogRecords.reduce((stats, post) => {
+      const words = countWords(post.content || "");
+      const hasMetaTitle = Boolean(String(post.metaTitle || "").trim());
+      const hasMetaDescription = Boolean(String(post.metaDescription || "").trim());
+      const hasPrimaryKeyword = Boolean(String(post.primaryKeyword || "").trim());
+      const hasSecondaryKeywords = Array.isArray(post.seoKeywords) && post.seoKeywords.length > 0;
+      const hasSource = String(post.sourceReferences || "").split(/\\r?\\n/).some((value) => { try { return new URL(value.trim()).protocol === "https:"; } catch { return false; } });
+      if (!hasMetaTitle) stats.missingMetaTitle += 1;
+      if (!hasMetaDescription) stats.missingMetaDescription += 1;
+      if (!hasPrimaryKeyword) stats.missingPrimaryKeyword += 1;
+      if (!hasSecondaryKeywords) stats.missingSecondaryKeywords += 1;
+      if (!hasSource) stats.missingSource += 1;
+      if (words < 1000) stats.underLength += 1;
+      if (hasMetaTitle && hasMetaDescription && hasPrimaryKeyword && hasSource && words >= 1000) stats.ready += 1;
+      stats.totalWords += words;
+      return stats;
+    }, { missingMetaTitle: 0, missingMetaDescription: 0, missingPrimaryKeyword: 0, missingSecondaryKeywords: 0, missingSource: 0, underLength: 0, ready: 0, totalWords: 0 });
     const files = (await readdir(ROOT))
       .filter((name) => /^phase-\d+\.json$/.test(name))
       .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
