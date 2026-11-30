@@ -133,10 +133,18 @@ export default function EditorialStudioPage() {
                 <div className="min-w-0">
                   <h3 className="font-semibold leading-5 text-navy">{item.title}</h3>
                   <p className="mt-1 break-words text-xs text-navy/55">Primary keyword: {item.primaryKeyword || "Not assigned"}</p>
-                  {item.sourceAuthority ? <a href={item.sourceAuthority} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] font-medium text-gold-dark underline underline-offset-2">Official source to verify ↗</a> : <p className="mt-1 text-[11px] text-amber-700">Official source to be assigned</p>}
+                  {item.sourceAuthorities?.length ? (
+                    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                      {item.sourceAuthorities.map((source) => (
+                        <a key={source} href={source} target="_blank" rel="noopener noreferrer" className="inline-block text-[11px] font-medium text-gold-dark underline underline-offset-2">
+                          {new URL(source).hostname.replace(/^www\\./, "")} ↗
+                        </a>
+                      ))}
+                    </div>
+                  ) : <p className="mt-1 text-[11px] text-amber-700">Official source to be assigned</p>}
                   <p className="mt-1 text-[10px] text-navy/40">Phase {item.phase} · {item.slug}</p>
                   <a
-                    href={`/admin/blog/new?title=${encodeURIComponent(item.title)}&slug=${encodeURIComponent(item.slug)}&category=${encodeURIComponent(item.category)}&keyword=${encodeURIComponent(item.primaryKeyword || "")}&source=${encodeURIComponent(item.sourceAuthority || "")}`}
+                    href={`/admin/blog/new?title=${encodeURIComponent(item.title)}&slug=${encodeURIComponent(item.slug)}&category=${encodeURIComponent(item.category)}&keyword=${encodeURIComponent(item.primaryKeyword || "")}&sources=${encodeURIComponent((item.sourceAuthorities || (item.sourceAuthority ? [item.sourceAuthority] : [])).join("\\n"))}`}
                     className="mt-3 inline-flex items-center rounded-lg border border-gold/50 bg-[#fffaf0] px-3 py-2 text-[11px] font-bold text-[#805a12] transition hover:bg-[#f7edda]"
                   >
                     Create draft in editor ↗
