@@ -113,7 +113,8 @@ export async function GET(req) {
         targetWordsForBriefs: briefs.reduce((sum, item) => sum + item.targetWordCount, 0),
         completedWordsInBacklog: items.reduce((sum, item) => sum + item.currentWordCount, 0),
         keywordTargets: keywordCount,
-        phases: phases.length
+        phases: phases.length,
+        blogLibrary: { total: blogRecords.length, published: blogRecords.filter((post) => post.isPublished).length, drafts: blogRecords.filter((post) => !post.isPublished).length, ...blogQuality }
       },
       categories,
       phases,
