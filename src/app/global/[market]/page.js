@@ -109,25 +109,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export async function generateMetadata({ params }) {
-  const { market } = await params;
-  const page = MARKETS[market];
-  if (!page) return {};
-
-  return {
-    title: page.title,
-    description: page.description,
-    alternates: {
-      canonical: `/global/${market}`,
-    },
-    openGraph: {
-      type: "website",
-      url: `${SITE}/global/${market}`,
-      title: page.title,
-      description: page.description,
-    },
-  };
-}
 
 function Section({ eyebrow, title, children }) {
   return <section className="border-t border-slate-200 py-9 first:border-t-0 first:pt-0">
