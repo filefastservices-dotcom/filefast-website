@@ -42,6 +42,7 @@ export async function GET(req) {
           targetWordCount: Number(item.targetWordCount) || 1100,
           needsOfficialSourceReview: item.needsOfficialSourceReview !== false && item.sourceReviewRequired !== false,
           sourceAuthority: item.sourceAuthority || null,
+          sourceAuthorities: Array.isArray(item.sourceAuthorities) ? item.sourceAuthorities : (item.sourceAuthority ? [item.sourceAuthority] : []),
           phase: file.replace(/\D/g, ""),
           outline: Array.isArray(item.outline) ? item.outline : []
         });
