@@ -6,7 +6,7 @@ const checks = [
   ["src/components/LeadForm.jsx", ["utm_source", "utm_medium", "utm_campaign", "landingPage: window.location.pathname", "referrerHost", "required checked={form.consent}", "adsMeasurementConsent: form.adsMeasurementConsent", "consent: form.consent"]],
   ["src/app/api/leads/route.js", ["utmSource", "utmMedium", "utmCampaign", "startsWith(\"//\")", "referrerHost", "body?.consent !== true", "adsMeasurementConsent", "adsMeasurementConsentAt", "consentAt: new Date()", "consentVersion"]],
   ["src/models/Lead.js", ["utmSource", "utmMedium", "utmCampaign", "utmContent", "utmTerm", "gclid", "gbraid", "wbraid", "msclkid", "adsMeasurementConsent", "adsMeasurementConsentAt", "landingPage", "referrerHost", "consent", "consentAt", "consentVersion"]],
-  ["src/app/admin/leads/page.js", ["Campaign", "Landing page", "l.utmCampaign", "l.landingPage"]],
+  ["src/app/admin/leads/page.js", ["Campaign", "Landing page", "lead.utmCampaign", "lead.landingPage"]],
   ["src/app/api/admin/analytics/route.js", ["await requireAdmin(req)", "byCampaign", "byLandingPage", "utmCampaign", "landingPage"]],
   ["src/app/admin/analytics/page.js", ["fetch(\"/api/admin/analytics\")", "Enquiries by campaign", "Top landing pages"]],
   ["src/app/api/leads/export/route.js", ["UTM Source", "UTM Campaign", "Landing Page", "Referrer Host", "l.utmCampaign", "Enquiry Consent", "Consent Recorded At", "l.consentVersion"]]
@@ -28,7 +28,7 @@ if (!serviceSelect || /\brequired\b/.test(serviceSelect[0])) {
   failures.push("Standard enquiry service selector should remain optional.");
 }
 const adminLeads = read("src/app/admin/leads/page.js");
-for (const token of ["Enquiry consent", "l.consentAt", "l.consent === true"]) {
+for (const token of ["Enquiry consent", "lead.consentAt", "lead.consent === true"]) {
   if (!adminLeads.includes(token)) failures.push("Admin leads page is missing consent audit display: " + token);
 }
 
@@ -56,6 +56,8 @@ for (const token of ['export async function PATCH(req)', 'await requireAdmin(req
   if (!leadRoute.includes(token)) failures.push("Lead pipeline API is missing safeguard or update: " + token);
 }
 const leadAdmin = read("src/app/admin/leads/page.js");
+for (const token of ["filters.status", "filters.priority", "filters.service", "filters.campaign", "pagination.total", "Previous", "Next"]) if (!leadAdmin.includes(token)) failures.push("Admin leads database is missing filter/pagination feature: " + token);
+for (const token of ["const reference = `FF-", "reference }, { status: 201 }", "Lead.countDocuments(query)", ".skip((currentPage - 1) * limit)", ".limit(limit)"]) if (!leadRoute.includes(token)) failures.push("Lead API is missing public reference or safe pagination: " + token);
 for (const token of ["Priority / score", "First response", "leadScore", "leadPriority"]) if (!leadAdmin.includes(token)) failures.push("Admin leads view is missing prioritisation/response data: " + token);
 const analyticsMetrics = read("src/app/admin/analytics/page.js");
 for (const token of ["Average first response", "High-priority leads", "Lead priority"]) if (!analyticsMetrics.includes(token)) failures.push("Analytics page is missing response/priority metric: " + token);
@@ -72,6 +74,9 @@ if (!analyticsRoute.includes("byStatus") || !analyticsPage.includes("Lead pipeli
 const exportRoute = read("src/app/api/leads/export/route.js");
 for (const token of ['"Lead Status"', '"Follow-up Date"', '"Internal Note"', 'l.status || "new"', 'l.internalNote']) {
   if (!exportRoute.includes(token)) failures.push("Lead CSV export is missing pipeline data: " + token);
+}
+for (const token of ["buildLeadQuery", "params.get(\"status\")", "params.get(\"priority\")", "params.get(\"service\")", "params.get(\"campaign\")", "params.get(\"search\")", "\"X-Export-Total\"", "\"X-Export-Limit-Reached\"", ".limit(5000)"]) {
+  if (!exportRoute.includes(token)) failures.push("Filtered lead CSV export is missing filter/limit safeguards: " + token);
 }
 
 

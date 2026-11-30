@@ -34,13 +34,13 @@ export async function GET(req) {
 
     const headers = [
       "conversion_action", "conversion_date_time", "conversion_value", "currency_code",
-      "order_id", "gclid", "gbraid", "wbraid", "user_email_sha256", "user_phone_sha256",
+      "order_id", "transaction_id", "gclid", "gbraid", "wbraid", "user_email_sha256", "user_phone_sha256",
       "lead_status", "service_category"
     ];
     const rows = leads.map((lead) => [
       lead.status === "converted" ? "Converted Lead" : "Qualified Lead",
       new Date(lead.statusUpdatedAt).toISOString().replace("T", " ").replace("Z", "+00:00"),
-      "", "INR", String(lead._id), lead.gclid || "", lead.gbraid || "", lead.wbraid || "",
+      "", "INR", String(lead._id), String(lead._id), lead.gclid || "", lead.gbraid || "", lead.wbraid || "",
       hash(lead.email), hashE164Phone(lead.mobile), lead.status, lead.serviceInterested || ""
     ]);
     const csv = [headers, ...rows].map((row) => row.map(cell).join(",")).join("\n");

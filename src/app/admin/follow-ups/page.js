@@ -21,9 +21,17 @@ function TaskGroup({ title, description, leads, tone }) {
                 <p className="mt-1 text-xs text-navy/55">{lead.serviceInterested || "Service not specified"} · {lead.status || "new"}</p>
                 {lead.internalNote ? <p className="mt-2 max-w-2xl text-xs leading-5 text-navy/60">Note: {lead.internalNote}</p> : null}
               </div>
-              <div className="flex shrink-0 items-center gap-3">
-                <span className="text-xs font-medium text-navy/60">{lead.followUpAt ? new Date(lead.followUpAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : ""}</span>
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <span className="mr-1 text-xs font-medium text-navy/60">{lead.followUpAt ? new Date(lead.followUpAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : ""}</span>
                 <a href={`tel:${lead.mobile}`} className="rounded bg-navy px-3 py-2 text-xs font-semibold text-white">Call</a>
+                <a
+                  href={`https://wa.me/${String(lead.mobile || "").replace(/\D/g, "").length === 10 ? "91" : ""}${String(lead.mobile || "").replace(/\D/g, "")}?text=${encodeURIComponent("Hello " + lead.name + ", this is FileFast – Global Tax Compliance. We are following up on your " + (lead.serviceInterested || "service") + " enquiry. Please let us know a convenient time to assist you.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800"
+                >
+                  WhatsApp
+                </a>
                 <Link href="/admin/leads" className="rounded border border-silver-dark/40 px-3 py-2 text-xs font-semibold text-navy">Update</Link>
               </div>
             </article>
