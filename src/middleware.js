@@ -5,7 +5,9 @@ export async function middleware(req) {
   const { pathname } = req.nextUrl;
 
   if (pathname === "/admin/login" || pathname === "/admin/login/") {
-    return NextResponse.next();
+    const response = NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return response;
   }
 
   const token = req.cookies.get("ff_admin_token")?.value;
@@ -13,10 +15,14 @@ export async function middleware(req) {
 
   if (!payload || payload.role !== "admin") {
     const loginUrl = new URL("/admin/login", req.url);
-    return NextResponse.redirect(loginUrl);
+    const response = NextResponse.redirect(loginUrl);
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return response;
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  return response;
 }
 
 export const config = {
