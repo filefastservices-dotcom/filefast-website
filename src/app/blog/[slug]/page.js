@@ -164,6 +164,10 @@ export default async function BlogPostPage({ params }) {
         "@id": postUrl + "#article",
         headline: post.title,
         description: post.metaDescription || post.excerpt,
+        articleSection: post.category,
+        keywords: [post.title, post.category, "FileFast Global", "tax compliance"],
+        wordCount: (post.content || "").trim().split(/\\s+/).filter(Boolean).length,
+        isAccessibleForFree: true,
         mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
         image: "https://www.filefastglobal.com/og-image.png",
         author: {
