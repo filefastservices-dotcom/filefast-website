@@ -169,6 +169,11 @@ export default function BlogForm({ initialBlog, blogId }) {
         <h2 className="mt-1 font-display text-xl font-semibold text-navy">SEO metadata</h2>
         <div className="mt-4 grid gap-4">
           <div>
+            <label className={label}>Secondary SEO keywords (comma-separated)</label>
+            <textarea rows={2} value={form.seoKeywords} onChange={(e) => update("seoKeywords", e.target.value)} className={field} placeholder="GST filing online, GST return checklist, input tax credit" />
+            <p className="mt-1 text-[10px] text-navy/45">Add relevant variations only; avoid repetitive keyword stuffing.</p>
+          </div>
+          <div>
             <label className={label}>Meta title</label>
             <input maxLength={60} value={form.metaTitle} onChange={(e) => update("metaTitle", e.target.value)} className={field} placeholder="Clear title, ideally around 50–60 characters" />
             <p className="mt-1 text-right text-[10px] text-navy/45">{form.metaTitle.length}/60</p>
