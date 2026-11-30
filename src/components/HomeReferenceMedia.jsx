@@ -37,6 +37,12 @@ const VIDEOS = [
     publisher: "Income Tax Department, Government of India",
     videoId: "naIvEN0I1WY",
     source: "https://www.youtube.com/watch?v=naIvEN0I1WY"
+  },
+  {
+    title: "How to file ITR-4",
+    publisher: "Income Tax Department, Government of India",
+    videoId: "kemaNkvJ_HU",
+    source: "https://www.youtube.com/watch?v=kemaNkvJ_HU"
   }
 ];
 
@@ -116,6 +122,18 @@ export default function HomeReferenceMedia() {
                 </div>
               </article>
             ))}
+          </div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <a href="https://tutorial.gst.gov.in/userguide/returns/index.htm#t=Creation_of_Outward_Supplies_Return_in_GSTR-1.htm" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-silver/70 bg-slate-50 p-4 transition hover:border-gold hover:bg-white">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-gold-dark">Official GST Portal Manual</span>
+              <span className="mt-2 block font-semibold text-navy">GSTR-1 return preparation</span>
+              <span className="mt-1 block text-xs leading-5 text-navy/60">Portal guidance for outward supply reporting and filing.</span>
+            </a>
+            <a href="https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-silver/70 bg-slate-50 p-4 transition hover:border-gold hover:bg-white">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-gold-dark">Official GST Portal Manual</span>
+              <span className="mt-2 block font-semibold text-navy">GSTR-3B filing guide</span>
+              <span className="mt-1 block text-xs leading-5 text-navy/60">Steps to create, save, pay and submit the return.</span>
+            </a>
           </div>
           <p className="mt-4 text-xs leading-5 text-navy/45">
             Videos are embedded from the publisher's public YouTube channel. FileFast is not the publisher and does not control third-party video availability.
