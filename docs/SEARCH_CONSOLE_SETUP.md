@@ -45,8 +45,8 @@ The sync requests final web-search data for a recent 28-day window, ending three
 ## 5. Understand the report
 
 - Clicks and impressions shown on the dashboard are totals from the top 100 stored page rows returned by the reporting endpoint.
-- CTR and average position are unweighted averages across those returned rows, not site-wide weighted metrics.
-- The query table lists the top stored queries.
+- CTR is calculated as total clicks divided by total impressions across the returned page rows. Average position is impression-weighted across those returned rows; neither metric represents a complete site-wide total when the API response is limited.
+- The query table lists the top stored queries. Query-table CTR and position are the row-level Search Console values, not a combined site-wide query metric.
 - Search Console can omit anonymised queries and may not expose every low-volume result.
 - This dashboard does not claim rankings are real-time.
 
