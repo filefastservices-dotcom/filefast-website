@@ -5,8 +5,8 @@ import BlogExplorer from "@/components/BlogExplorer";
 export const metadata = {
   openGraph: {
     url: "https://www.filefastglobal.com/blog",
-    title: "GST, IMS, ITC, ITR & Business Tax Guides | FileFast Global",
-    description: "Practical guides on GST registration and returns, IMS, ITC reconciliation, exporter refunds, marketplace TCS, ITR, TDS, accounting and international VAT compliance.",
+    title: "GST, NRI ITR, SaaS Export & Business Tax Guides | FileFast Global",
+    description: "Research-led guides on Indian GST returns, NRI income-tax filing, imported services and reverse charge, SaaS exports, cloud-kitchen compliance, marketplace reconciliation, accounting and international VAT.",
   },
   alternates: { canonical: "/blog" },
   title: "GST, NRI ITR, SaaS Export & Business Tax Guides | FileFast",
@@ -23,10 +23,21 @@ export default async function BlogPage() {
         Tax, GST &amp; Business Compliance Guides
       </h1>
       <p className="mx-auto mt-4 max-w-3xl text-center leading-relaxed text-navy/70">
-        Practical checklists and explainers for GST returns, IMS and ITC reconciliation, exporter refunds, marketplace settlements, income-tax return preparation, TDS/TCS and cross-border expansion. Use each guide to organise your records and identify questions to verify against current official requirements.
+        Practical checklists and explainers for GST returns, IMS and ITC reconciliation,
+        exporter refunds, marketplace settlements, income-tax return preparation, NRI
+        tax records, imported services, SaaS exports, TDS/TCS, food-business compliance
+        and cross-border expansion. Use each guide to organise records and identify
+        questions to verify against current official requirements.
       </p>
 
-      <div className="mx-auto mt-6 max-w-3xl text-center text-sm text-navy/60">\n        Learn how our guides are researched, sourced and corrected in our <Link href="/editorial-policy" className="font-semibold text-gold-dark underline underline-offset-4">Editorial Standards</Link>.\n      </div>\n\n      <BlogExplorer posts={posts} />
+      <div className="mx-auto mt-6 max-w-3xl text-center text-sm text-navy/60">
+        Learn how our guides are researched, sourced and corrected in our{" "}
+        <Link href="/editorial-policy" className="font-semibold text-gold-dark underline underline-offset-4">
+          Editorial Standards
+        </Link>.
+      </div>
+
+      <BlogExplorer posts={posts} />
     </section>
   );
 }
