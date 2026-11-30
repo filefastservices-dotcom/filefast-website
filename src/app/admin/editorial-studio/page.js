@@ -103,6 +103,47 @@ export default function EditorialStudioPage() {
         </div>
       </section>
 
+      <section className="grid gap-4 xl:grid-cols-2">
+        <div className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-navy">Duplicate primary keywords</h2>
+              <p className="mt-1 text-xs text-navy/55">Same primary phrase assigned to multiple saved articles.</p>
+            </div>
+            <strong className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-800">{Number(summary.duplicatePrimaryKeywordGroups || 0)}</strong>
+          </div>
+          {summary.duplicateKeywords?.length ? (
+            <div className="mt-4 space-y-3">
+              {summary.duplicateKeywords.map((group) => (
+                <div key={group.keyword} className="border-b border-silver/60 pb-3 last:border-0">
+                  <p className="text-sm font-semibold text-navy">{group.keyword} <span className="ml-1 text-xs font-normal text-navy/50">· {group.count} articles</span></p>
+                  <ul className="mt-2 space-y-1">
+                    {group.articles.map((article) => <li key={article.slug} className="text-xs text-navy/65"><a className="font-medium text-gold-dark underline underline-offset-2" href={`/admin/blog?search=${encodeURIComponent(article.slug)}`}>{article.title}</a> <span className="text-navy/40">({article.isPublished ? "published" : "draft"})</span></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : <p className="mt-4 text-sm text-emerald-700">No duplicate primary keywords detected.</p>}
+        </div>
+        <div className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
+          <h2 className="font-display text-lg font-semibold text-navy">Articles needing attention</h2>
+          <p className="mt-1 text-xs text-navy/55">Prioritised by number of missing SEO and content requirements.</p>
+          {summary.articlesNeedingAttention?.length ? (
+            <div className="mt-4 space-y-3">
+              {summary.articlesNeedingAttention.map((article) => (
+                <div key={article.slug} className="border-b border-silver/60 pb-3 last:border-0">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <a className="text-sm font-semibold text-gold-dark underline underline-offset-2" href={`/admin/blog?search=${encodeURIComponent(article.slug)}`}>{article.title}</a>
+                    <span className="text-[10px] text-navy/45">{article.isPublished ? "Published" : "Draft"} · {article.wordCount.toLocaleString("en-IN")} words</span>
+                  </div>
+                  <p className="mt-1 text-xs leading-5 text-navy/65">{article.issues.join(" · ")}</p>
+                </div>
+              ))}
+            </div>
+          ) : <p className="mt-4 text-sm text-emerald-700">No article-level SEO issues detected.</p>}
+        </div>
+      </section>
+
       <section className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
