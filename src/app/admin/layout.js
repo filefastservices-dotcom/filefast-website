@@ -23,19 +23,20 @@ const GROUPS = [
   {
     title: "Website content",
     links: [
-      { href: "/admin/services", label: "Services", mark: "05" },
-      { href: "/admin/blog", label: "Blog & Articles", mark: "06" },
-      { href: "/admin/editorial-studio", label: "Editorial Studio", mark: "07" },
-      { href: "/admin/testimonials", label: "Testimonials", mark: "08" }
+      { href: "/admin/homepage", label: "Homepage Sections", mark: "05" },
+      { href: "/admin/services", label: "Services", mark: "06" },
+      { href: "/admin/blog", label: "Blog & Articles", mark: "07" },
+      { href: "/admin/editorial-studio", label: "Editorial Studio", mark: "08" },
+      { href: "/admin/testimonials", label: "Testimonials", mark: "09" }
     ]
   },
   {
     title: "Business operations",
     links: [
-      { href: "/admin/leads", label: "Leads", mark: "09" },
-      { href: "/admin/follow-ups", label: "Follow-ups", mark: "10" },
-      { href: "/admin/appointments", label: "Appointments", mark: "11" },
-      { href: "/admin/payments", label: "Payments", mark: "12" }
+      { href: "/admin/leads", label: "Leads", mark: "10" },
+      { href: "/admin/follow-ups", label: "Follow-ups", mark: "11" },
+      { href: "/admin/appointments", label: "Appointments", mark: "12" },
+      { href: "/admin/payments", label: "Payments", mark: "13" }
     ]
   }
 ];
