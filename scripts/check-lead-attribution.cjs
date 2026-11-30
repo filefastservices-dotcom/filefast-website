@@ -72,6 +72,7 @@ if (!analyticsRoute.includes("byStatus") || !analyticsPage.includes("Lead pipeli
   failures.push("Admin analytics must report lead pipeline stages.");
 }
 const exportRoute = read("src/app/api/leads/export/route.js");
+for (const token of ['"Lead Status"', '"Follow-up Date"', '"Internal Note"', 'l.status || "new"', 'l.internalNote']) {
 for (const token of ["buildLeadQuery", "params.get(\"status\")", "params.get(\"priority\")", "params.get(\"service\")", "params.get(\"campaign\")", "params.get(\"search\")", "\"X-Export-Total\"", "\"X-Export-Limit-Reached\"", ".limit(5000)"]) if (!exportRoute.includes(token)) failures.push("Filtered lead CSV export is missing filter/limit safeguards: " + token);
   if (!exportRoute.includes(token)) failures.push("Lead CSV export is missing pipeline data: " + token);
 }
