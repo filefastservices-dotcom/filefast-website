@@ -118,7 +118,7 @@ export default function EditorialStudioPage() {
                 <div key={group.keyword} className="border-b border-silver/60 pb-3 last:border-0">
                   <p className="text-sm font-semibold text-navy">{group.keyword} <span className="ml-1 text-xs font-normal text-navy/50">· {group.count} articles</span></p>
                   <ul className="mt-2 space-y-1">
-                    {group.articles.map((article) => <li key={article.slug} className="text-xs text-navy/65"><a className="font-medium text-gold-dark underline underline-offset-2" href={`/admin/blog?search=${encodeURIComponent(article.slug)}`}>{article.title}</a> <span className="text-navy/40">({article.isPublished ? "published" : "draft"})</span></li>)}
+                    {group.articles.map((article) => <li key={article.slug} className="text-xs text-navy/65"><a className="font-medium text-gold-dark underline underline-offset-2" href={`/admin/blog/${article.id}/edit`}>{article.title}</a> <span className="text-navy/40">({article.isPublished ? "published" : "draft"})</span></li>)}
                   </ul>
                 </div>
               ))}
