@@ -17,10 +17,10 @@ const services = [
   { title: "GST ITC reconciliation", description: "Compare purchase records with available GST data and identify exceptions.", href: "/blog/gst-input-tax-credit-checklist" },
   { title: "Income tax return filing", description: "ITR preparation support based on income sources and available records.", href: "/services/itr-filing" },
   { title: "TDS return filing", description: "TDS working, return preparation and reconciliation support.", href: "/services/tds-return-filing" },
-  { title: "Income-tax notice support", description: "Organise notices, deadlines and supporting documents for review.", href: "/services/income-tax-notice-response" },
+  { title: "Income-tax notice support", description: "Organise notices, deadlines and supporting documents for review.", href: "/services/compliance-services" },
   { title: "Bookkeeping and accounting", description: "Regular transaction recording, bank reconciliation and accounting reports.", href: "/services/accounting-bookkeeping" },
-  { title: "Virtual CFO and MIS", description: "Management reporting, cash-flow visibility and budgeting support.", href: "/services/virtual-cfo-mis-reporting" },
-  { title: "Payroll and statutory compliance", description: "Payroll records and EPF/ESI compliance coordination where applicable.", href: "/services/epf-esi-payroll-compliance" },
+  { title: "Virtual CFO and MIS", description: "Management reporting, cash-flow visibility and budgeting support.", href: "/services/accounting-bookkeeping" },
+  { title: "Payroll and statutory compliance", description: "Payroll records and EPF/ESI compliance coordination where applicable.", href: "/services/compliance-services" },
   { title: "Business registrations and licences", description: "Guidance on registrations and licence requirements based on business activity.", href: "/services" }
 ];
 
