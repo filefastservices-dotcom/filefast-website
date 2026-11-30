@@ -3,6 +3,17 @@
 import { useState } from "react";
 import { trackLeadGenerated } from "@/components/AnalyticsConsent";
 
+const SERVICE_OPTIONS = [
+  "GST registration or return filing",
+  "Income tax / ITR filing",
+  "Business registration or licence",
+  "Accounting & compliance",
+  "Online seller / marketplace support",
+  "Global VAT / international tax",
+  "TDS / TCS compliance",
+  "Other / not sure"
+];
+
 export default function LeadForm({ defaultService = "" }) {
   const [form, setForm] = useState({
     name: "",
@@ -13,22 +24,24 @@ export default function LeadForm({ defaultService = "" }) {
     consent: false,
     adsMeasurementConsent: false
   });
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [status, setStatus] = useState("idle");
   const [submitError, setSubmitError] = useState("");
+  const [reference, setReference] = useState("");
   const contactMessage = encodeURIComponent(
     `Hello FileFast, I would like a consultation.\n\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email || "Not provided"}\nService: ${form.serviceInterested || "Not specified"}\nMessage: ${form.message || "Not specified"}`
   );
 
   function update(field, value) {
-    setForm((f) => ({ ...f, [field]: value }));
+    setForm((current) => ({ ...current, [field]: value }));
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
     setSubmitError("");
     setStatus("sending");
+
     try {
-      const honeypot = new FormData(e.currentTarget).get("website") || "";
+      const honeypot = new FormData(event.currentTarget).get("website") || "";
       const params = new URLSearchParams(window.location.search);
       const campaign = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
         .map((key) => [key, params.get(key)])
@@ -36,6 +49,7 @@ export default function LeadForm({ defaultService = "" }) {
         .map(([key, value]) => `${key}=${value}`);
       let source = campaign.length ? campaign.join(" | ") : "direct / website";
       let referrerHost = "";
+
       if (document.referrer) {
         try {
           const referrerUrl = new URL(document.referrer);
@@ -43,6 +57,7 @@ export default function LeadForm({ defaultService = "" }) {
           if (!campaign.length) source = referrerHost || source;
         } catch {}
       }
+
       const attribution = {
         utmSource: params.get("utm_source") || "",
         utmMedium: params.get("utm_medium") || "",
@@ -56,15 +71,16 @@ export default function LeadForm({ defaultService = "" }) {
         landingPage: window.location.pathname,
         referrerHost
       };
-      const res = await fetch("/api/leads", {
+
+      const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, ...attribution, website: honeypot, source, consent: form.consent, adsMeasurementConsent: form.adsMeasurementConsent })
       });
-      if (!res.ok) {
-        const result = await res.json().catch(() => ({}));
-        throw new Error(result.error || "We could not send your request.");
-      }
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "We could not send your request.");
+
+      setReference(result.reference || "");
       trackLeadGenerated(form.serviceInterested);
       setStatus("success");
     } catch (error) {
@@ -75,13 +91,11 @@ export default function LeadForm({ defaultService = "" }) {
 
   if (status === "success") {
     return (
-      <div className="rounded-sm border border-gold/40 bg-gold/10 p-6 text-center">
+      <div className="rounded-sm border border-gold/40 bg-gold/10 p-6 text-center" role="status" aria-live="polite">
         <p className="font-display text-lg font-semibold text-navy">Thank you, {form.name || "there"}!</p>
-        <p className="mt-1 text-sm text-navy/70">
-          We've received your request. For the fastest response, send the same details directly to our team.
-        </p>
+        <p className="mt-1 text-sm text-navy/70">Your enquiry has been received{reference ? ` (reference ${reference})` : ""}. Our team will review the requirement and respond using the contact details you supplied.</p>
         <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
-          <a className="btn-gold" href={`https://wa.me/919444614182?text=${contactMessage}`}>Send on WhatsApp</a>
+          <a className="btn-gold" href={`https://wa.me/919444614182?text=${contactMessage}`} target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>
           <a className="btn-outline" href={`mailto:filefast.services@gmail.com?subject=${encodeURIComponent("FileFast consultation request")}&body=${contactMessage}`}>Send by email</a>
         </div>
       </div>
@@ -95,79 +109,30 @@ export default function LeadForm({ defaultService = "" }) {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <input
-          required
-          placeholder="Your Name"
-          aria-label="Your name"
-          autoComplete="name"
-          value={form.name}
-          onChange={(e) => update("name", e.target.value)}
-          className="rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none"
-        />
-        <input
-          required
-          placeholder="Mobile Number"
-          aria-label="Mobile number"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          value={form.mobile}
-          onChange={(e) => update("mobile", e.target.value)}
-          className="rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none"
-        />
+        <label className="block text-xs font-semibold text-navy/75">Your name
+          <input required placeholder="Full name" aria-label="Your name" autoComplete="name" value={form.name} onChange={(event) => update("name", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+        </label>
+        <label className="block text-xs font-semibold text-navy/75">Mobile number
+          <input required placeholder="+91 98765 43210" aria-label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" value={form.mobile} onChange={(event) => update("mobile", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+        </label>
       </div>
-      <input
-        type="email"
-        placeholder="Email Address (optional)"
-        aria-label="Email address (optional)"
-        autoComplete="email"
-        value={form.email}
-        onChange={(e) => update("email", e.target.value)}
-        className="w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none"
-      />
-      <select
-        aria-label="Service you need"
-        value={form.serviceInterested}
-        onChange={(e) => update("serviceInterested", e.target.value)}
-        className="w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none"
-      >
-        <option value="">Select a service (optional)</option>
-        {form.serviceInterested &&
-          ![
-            "GST registration or return filing",
-            "Income tax / ITR filing",
-            "Business registration or licence",
-            "Accounting & compliance",
-            "Global tax coordination",
-            "Other / not sure"
-          ].includes(form.serviceInterested) && (
-            <option value={form.serviceInterested}>{form.serviceInterested}</option>
-          )}
-        <option>GST registration or return filing</option>
-        <option>Income tax / ITR filing</option>
-        <option>Business registration or licence</option>
-        <option>Accounting & compliance</option>
-        <option>Global tax coordination</option>
-        <option>Other / not sure</option>
-      </select>
-      <textarea
-        placeholder="Message"
-        aria-label="Message"
-        rows={4}
-        value={form.message}
-        onChange={(e) => update("message", e.target.value)}
-        className="w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none"
-      />
-      <label className="flex items-start gap-3 text-xs leading-5 text-navy/65"><input type="checkbox" required checked={form.consent} onChange={(e) => update("consent", e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#b68a36]" /><span>I agree that FileFast Global may use the details I submit to review and respond to this enquiry. This is not consent to unrelated marketing. See the <a className="underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>. Do not send passwords, OTPs or sensitive account credentials.</span></label>
-      <label className="flex items-start gap-3 text-xs leading-5 text-navy/65"><input type="checkbox" checked={form.adsMeasurementConsent} onChange={(e) => update("adsMeasurementConsent", e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#b68a36]" /><span>Optional: I agree that FileFast may use my email address or phone number in a privacy-protective, hashed form and relevant ad-click identifiers to measure whether advertising leads become qualified customers. This is optional and does not affect my enquiry. I can still request a consultation if I leave this unchecked. See the <a className="underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>.</span></label>
-      <button type="submit" disabled={status === "sending"} className="btn-gold w-full sm:w-auto">
-        {status === "sending" ? "Sending..." : "Request a consultation"}
-      </button>
-      {status === "error" && (
-        <div className="text-sm text-red-600">
-          {submitError || "Something went wrong."} <a className="font-semibold underline" href={`https://wa.me/919444614182?text=${contactMessage}`}>Send your request on WhatsApp instead.</a>
-        </div>
-      )}
+      <label className="block text-xs font-semibold text-navy/75">Email address <span className="font-normal text-navy/50">(optional)</span>
+        <input type="email" placeholder="you@company.com" aria-label="Email address (optional)" autoComplete="email" value={form.email} onChange={(event) => update("email", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+      </label>
+      <label className="block text-xs font-semibold text-navy/75">What do you need help with?
+        <select aria-label="Service you need" value={form.serviceInterested} onChange={(event) => update("serviceInterested", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+          <option value="">Select a service (optional)</option>
+          {SERVICE_OPTIONS.map((service) => <option key={service} value={service}>{service}</option>)}
+        </select>
+      </label>
+      <label className="block text-xs font-semibold text-navy/75">Your requirement <span className="font-normal text-navy/50">(optional)</span>
+        <textarea placeholder="Briefly describe your business and requirement. Do not include passwords or OTPs." aria-label="Your requirement" rows={4} maxLength={2000} value={form.message} onChange={(event) => update("message", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+      </label>
+      <label className="flex items-start gap-3 text-xs leading-5 text-navy/65"><input type="checkbox" required checked={form.consent} onChange={(event) => update("consent", event.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#b68a36]" /><span>I agree that FileFast Global may use the details I submit to review and respond to this enquiry. This is not consent to unrelated marketing. See the <a className="underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>. Do not send passwords, OTPs or sensitive account credentials.</span></label>
+      <label className="flex items-start gap-3 text-xs leading-5 text-navy/65"><input type="checkbox" checked={form.adsMeasurementConsent} onChange={(event) => update("adsMeasurementConsent", event.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#b68a36]" /><span>Optional: I agree that FileFast may use my email address or phone number in a privacy-protective, hashed form and relevant ad-click identifiers to measure whether advertising leads become qualified customers. This is optional and does not affect my enquiry. See the <a className="underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>.</span></label>
+      <button type="submit" disabled={status === "sending"} className="btn-gold w-full sm:w-auto" aria-live="polite">{status === "sending" ? "Sending enquiry..." : "Request my consultation"}</button>
+      {status === "error" ? <div className="text-sm text-red-600" role="alert">{submitError || "Something went wrong."} <a className="font-semibold underline" href={`https://wa.me/919444614182?text=${contactMessage}`} target="_blank" rel="noopener noreferrer">Contact us on WhatsApp instead.</a></div> : null}
+      <p className="text-[11px] leading-5 text-navy/45">No obligation to proceed. We will confirm scope and fees before starting any paid work.</p>
     </form>
   );
 }

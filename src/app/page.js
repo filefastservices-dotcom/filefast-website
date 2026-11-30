@@ -90,7 +90,20 @@ export default async function HomePage() {
             <h1 className="mt-7 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.8rem]">Make business compliance clearer. <span className="text-[#e8c77c]">Move forward with confidence.</span></h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">GST, income tax, business registrations, licences, bookkeeping and international tax coordination — organised around what your business needs next.</p>
             <p className="mt-4 max-w-xl text-sm leading-7 text-white/60">Chennai-based support for individuals, founders, online sellers and businesses across India, with cross-border coordination for selected UK, EU, UAE and US tax workflows.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-7 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                ["GST & ITR", "Returns and registrations"],
+                ["Marketplace", "Seller reconciliation"],
+                ["Accounting", "Books and MIS support"],
+                ["Global VAT", "Cross-border coordination"]
+              ].map(([title, description]) => (
+                <div key={title} className="rounded-lg border border-white/10 bg-white/[.06] p-3">
+                  <p className="text-sm font-semibold text-white">{title}</p>
+                  <p className="mt-1 text-[11px] leading-4 text-white/55">{description}</p>
+                </div>
+              ))}
+            </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#service-categories" className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#e8c77c] px-6 py-3 text-sm font-bold text-[#081b35] transition hover:bg-white" data-track="cta-explore-services">Explore all services <span className="ml-2">→</span></a>
               <a href="https://wa.me/919444614182?text=I%20would%20like%20to%20discuss%20a%20tax%20or%20compliance%20requirement" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#e8c77c] hover:text-[#e8c77c]" data-track="cta-whatsapp">Discuss your requirement</a>
               <Link href="/global-tax-quote" className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#e8c77c]/70 px-6 py-3 text-sm font-semibold text-[#e8c77c] transition hover:bg-[#e8c77c] hover:text-[#081b35]" data-track="cta-global-tax-assessment">Get a global tax assessment</Link>
@@ -229,6 +242,18 @@ export default async function HomePage() {
             })}
           </div>
           <p className="mt-6 text-center text-xs leading-5 text-navy/55">All amounts are professional service fees in INR unless stated otherwise. Government/statutory fees, third-party charges and applicable GST are additional where relevant. Offer pricing applies only to the stated scope and eligible cases. No government approval or tax outcome is guaranteed.</p>
+          <div className="mt-8 flex flex-col items-start gap-3 rounded-lg border border-gold/30 bg-[#fffaf0] p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.14em] text-gold-dark">Start with a clear next step</p>
+              <h3 className="mt-1 font-display text-xl font-semibold text-navy">Not sure which compliance service fits?</h3>
+              <p className="mt-1 text-sm leading-6 text-navy/65">Share your business type, location and requirement. We will help identify the relevant service and document checklist before any paid work begins.</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <a href="#consultation" className="btn-gold">Request a consultation</a>
+              <a href="https://wa.me/919444614182?text=Hello%20FileFast%2C%20please%20help%20me%20choose%20the%20right%20tax%20or%20compliance%20service." target="_blank" rel="noopener noreferrer" className="btn-navy-outline">WhatsApp us</a>
+            </div>
+          </div>
+
         </div>
       </section>
 
