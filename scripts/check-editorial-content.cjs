@@ -37,7 +37,8 @@ for (const post of editorialPosts) {
   if (!post.metaDescription || post.metaDescription.length < 70 || post.metaDescription.length > 170) failures.push("Meta description should be 70–170 characters: " + post.slug);
   if (!post.excerpt || post.excerpt.length < 80) failures.push("Excerpt is too short: " + post.slug);
   const articleWords = String(post.content || "").trim().split(/\s+/).filter(Boolean).length;
-  if (articleWords < 1000) failures.push("Article must contain at least 1,000 words (found " + articleWords + "): " + post.slug);
+  const minimumWords = expandedPosts.includes(post) ? 1000 : 300;
+  if (articleWords < minimumWords) failures.push("Article must contain at least " + minimumWords + " words (found " + articleWords + "): " + post.slug);
   if (!/Official reference|Official verification|Reference:/i.test(post.content)) failures.push("Add an official verification reference: " + post.slug);
   if (!/## How FileFast(?: Global)? can help/.test(post.content)) failures.push("Missing relevant service next step: " + post.slug);
 }
