@@ -49,6 +49,31 @@ export default async function ServiceDetailPage({ params }) {
 
   const whatsappMsg = `Hi FileFast, I'm interested in ${service.name}`;
   const serviceUrl = "https://www.filefastglobal.com/services/" + service.slug;
+  const relatedGuidesByService = {
+    "gst-registration": [["GST registration documents by business type", "gst-registration-documents-proprietorship-partnership-llp-company"], ["GST registration address-proof checklist", "gst-registration-address-proof-owned-rented-consent-premises"]],
+    "gstr-1-filing": [["GST return filing guide for Indian businesses", "gst-return-filing-guide-india-businesses"], ["Documents required for GST returns", "documents-required-for-gst-return-filing"]],
+    "gstr-3b-filing": [["GSTR-2B and purchase-register reconciliation", "gst-2b-vs-purchase-register-reconciliation"], ["GST return reconciliation checklist", "gst-return-reconciliation-month-end-checklist"]],
+    "itr-filing": [["Individual and business ITR document checklist", "income-tax-return-documents-individual-business-checklist"], ["NRI income-tax return checklist", "nri-income-tax-return-india-checklist"]],
+    "msme-registration": [["Udyam MSME registration documents and benefits", "udyam-msme-registration-documents-benefits-and-process"]],
+    "fssai-registration": [["Food-business registration and licence selection", "fssai-food-business-registration-license-selection-checklist"], ["Restaurant and cloud-kitchen compliance", "restaurant-cloud-kitchen-gst-fssai-compliance-tamil-nadu"]],
+    "tds-return-filing": [["Quarterly TDS return filing checklist", "tds-return-filing-quarterly-checklist-form-24q-26q-27q"]],
+    "iec-registration": [["IEC application checklist for importers and exporters", "iec-import-export-code-application-checklist"], ["GST export documentation and LUT", "gst-lut-export-without-payment-of-igst-guide"]],
+    "gst-lut-filing": [["GST LUT filing for exports without payment of IGST", "gst-lut-export-without-payment-of-igst-guide"], ["GST for SaaS exporters", "gst-for-saas-exporters-india-lut-invoice-records"]],
+    "gst-reconciliation-itc-review": [["GSTR-2B and purchase-register reconciliation", "gst-2b-vs-purchase-register-reconciliation"], ["Monthly GST ITC review checklist", "gst-itc-monthly-review-checklist-business"]],
+    "gst-ims-itc-reconciliation": [["GSTR-2B and purchase-register reconciliation", "gst-2b-vs-purchase-register-reconciliation"], ["Monthly GST ITC review checklist", "gst-itc-monthly-review-checklist-business"]],
+    "accounting-bookkeeping": [["Monthly bookkeeping checklist for small businesses", "monthly-bookkeeping-checklist-small-business-india"], ["Small-business month-end accounting checklist", "small-business-month-end-accounting-checklist-india"]],
+    "marketplace-settlement-tcs-reconciliation": [["Marketplace settlement reconciliation guide", "gst-marketplace-settlement-reconciliation-guide"], ["E-commerce GST and seller invoicing", "ecommerce-marketplace-gst-compliance-seller-invoicing-tcs-reconciliation"]],
+    "tiktok-shop-settlement-reconciliation": [["TikTok Shop settlement report reconciliation", "tiktok-shop-settlement-report-reconciliation-guide"]],
+    "uk-vat-compliance": [["UK VAT registration for Indian businesses", "uk-vat-registration-indian-businesses-threshold-nonresident"], ["UK VAT return data reconciliation", "uk-vat-return-data-reconciliation"]],
+    "eu-vat-oss-ioss": [["EU OSS and IOSS for e-commerce sellers", "eu-oss-ioss-vat-registration-returns-indian-sellers-guide"]],
+    "gst-notice-reply": [["GST notice response document checklist", "gst-notice-response-document-checklist"], ["GST ITC mismatch notice review", "gst-notice-itc-mismatch-reconciliation"]],
+    "qrmp-scheme-support": [["GST return filing frequency and QRMP", "gst-return-filing-frequency-monthly-quarterly-qrmp"], ["Changing from monthly to quarterly GST returns", "gst-qrmp-scheme-change-monthly-quarterly-returns-guide"]],
+    "gst-registration-cancellation": [["GST cancellation and GSTR-10 final return guide", "gst-registration-cancellation-gstr-10-final-return-guide"], ["GST registration cancellation exit checklist", "gst-registration-cancellation-exit-checklist"]],
+    "gstr-10-final-return": [["GST cancellation and GSTR-10 final return guide", "gst-registration-cancellation-gstr-10-final-return-guide"]],
+    "gst-refund-documentation-support": [["GST refund documentation for exporters", "gst-refund-exporter-document-pack"], ["GST refund checklist for exporters", "gst-refund-exporters-documentation-checklist"]],
+    "quick-commerce-seller-onboarding": [["E-commerce GST and marketplace seller compliance", "ecommerce-marketplace-gst-compliance-seller-invoicing-tcs-reconciliation"], ["Marketplace settlement reconciliation", "marketplace-settlement-gst-tcs-reconciliation-online-sellers"]]
+  };
+  const relatedGuides = (relatedGuidesByService[service.slug] || []).map(([title, slug]) => ({ title, slug }));
   const internationalService = service.category === "Global Tax & VAT";
   const marketByServiceSlug = {
     "uk-vat-compliance": { "@type": "Country", name: "United Kingdom" },
@@ -243,6 +268,23 @@ export default async function ServiceDetailPage({ params }) {
                     </summary>
                     <p className="mt-2 text-sm text-navy/70">{f.answer}</p>
                   </details>
+                ))}
+              </div>
+            </Section>
+          )}
+
+          {relatedGuides.length > 0 && (
+            <Section eyebrow="Further reading" title="Helpful Guides & Checklists">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/blog/${guide.slug}`}
+                    className="group rounded-lg border border-silver/70 bg-white p-4 transition hover:border-gold/60 hover:bg-slate-50"
+                  >
+                    <span className="text-sm font-semibold text-navy group-hover:text-gold-dark">{guide.title}</span>
+                    <span className="mt-2 block text-xs text-navy/55">Read the guide →</span>
+                  </Link>
                 ))}
               </div>
             </Section>
