@@ -38,7 +38,7 @@ export default function BlogForm({ initialBlog, blogId }) {
     featuredImageUrl: initialBlog?.featuredImageUrl || "",
     metaTitle: initialBlog?.metaTitle || "",
     metaDescription: initialBlog?.metaDescription || "",
-    primaryKeyword: initialBlog?.primaryKeyword || "",
+    primaryKeyword: initialBlog?.primaryKeyword || "",\n    seoKeywords: Array.isArray(initialBlog?.seoKeywords) ? initialBlog.seoKeywords.join(", ") : "",
     sourceReferences: initialBlog?.sourceReferences || "",
     isPublished: initialBlog?.isPublished ?? false
   });
@@ -63,7 +63,7 @@ export default function BlogForm({ initialBlog, blogId }) {
     event.preventDefault();
     setError("");
 
-    const payload = { ...form, slug: form.slug || toSlug(form.title) };
+    const payload = { ...form, seoKeywords: form.seoKeywords.split(",").map((value) => value.trim()).filter(Boolean), slug: form.slug || toSlug(form.title) };
     if (payload.isPublished && !publicationReady) {
       setError(
         wordCount < 1000
