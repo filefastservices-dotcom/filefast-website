@@ -56,7 +56,6 @@ function LeadPipelineEditor({ lead, onSaved }) {
 
 export default function AdminLeadsPage() {
   const [leads, setLeads] = useState([]);
-  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({ search: "", status: "", priority: "", service: "", campaign: "" });
@@ -102,8 +101,8 @@ export default function AdminLeadsPage() {
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-navy">Lead pipeline</h1>
-          <p className="mt-1 text-sm text-navy/60">Track every enquiry from first contact to conversion, with private notes and follow-up dates.</p>
+          <h1 className="font-display text-2xl font-semibold text-navy">Lead database & pipeline</h1>
+          <p className="mt-1 text-sm text-navy/60">Track enquiries across the full database with search, campaign filters, status, priority, private notes and follow-up dates.</p>
         </div>
         <div className="flex flex-wrap gap-2"><a href="/api/leads/export" className="btn-navy-outline text-xs">Export leads CSV</a><a href="/api/leads/google-ads-export" className="btn-gold text-xs">Export opted-in ad conversions</a></div>
       </div>
