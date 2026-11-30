@@ -4,9 +4,9 @@ const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 
 const source = readFileSync("src/lib/blogValidation.js", "utf8")
-  .replace("export function validateBlogPayload", "function validateBlogPayload");
+  .replaceAll("export function ", "function ");
 const sandbox = { module: { exports: {} }, URL, Set, Object, RegExp };
-vm.runInNewContext(source + "\nmodule.exports = { validateBlogPayload };", sandbox);
+vm.runInNewContext(source + "\nmodule.exports = { validateBlogPayload, validateBlogPublication };", sandbox);
 const { validateBlogPayload } = sandbox.module.exports;
 
 const validPost = {
@@ -63,4 +63,30 @@ test("allows a valid partial update", () => {
 
 test("rejects fields exceeding configured limits", () => {
   assert.ok(validateBlogPayload({ ...validPost, title: "x".repeat(121) }).error);
+});
+
+
+test("publication quality gate rejects articles below 1,000 words", () => {
+  const content = Array.from({ length: 999 }, () => "word").join(" ");
+  assert.match(validateBlogPublication({ content, sourceReferences: "https://www.gst.gov.in/" }), /at least 1,000 words/);
+});
+
+test("publication quality gate accepts 1,000 words with an HTTPS source", () => {
+  const content = Array.from({ length: 1000 }, () => "word").join(" ");
+  assert.equal(validateBlogPublication({ content, sourceReferences: "https://www.gst.gov.in/" }), null);
+});
+
+test("publication quality gate requires an HTTPS source reference", () => {
+  const content = Array.from({ length: 1000 }, () => "word").join(" ");
+  assert.match(validateBlogPublication({ content, sourceReferences: "http://example.com/source" }), /HTTPS official reference/);
+});
+
+test("blog payload accepts primary keyword and source references", () => {
+  const result = validateBlogPayload({
+    ...validPost,
+    primaryKeyword: "GST return filing India",
+    sourceReferences: "https://www.gst.gov.in/"
+  });
+  assert.equal(result.error, undefined);
+  assert.equal(result.payload.primaryKeyword, "GST return filing India");
 });
