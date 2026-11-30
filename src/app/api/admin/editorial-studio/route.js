@@ -23,6 +23,7 @@ export async function GET(req) {
     await connectDB();
     const blogRecords = await Blog.find({}, "title slug category content metaTitle metaDescription primaryKeyword seoKeywords sourceReferences isPublished").lean();
     const keywordOwners = new Map();
+    const recordsById = new Map(blogRecords.map((post) => [String(post._id), post]));
     const articleAudit = blogRecords.map((post) => {
       const words = countWords(post.content || "");
       const primaryKeyword = String(post.primaryKeyword || "").trim();
@@ -51,7 +52,7 @@ export async function GET(req) {
     const duplicateMetaTitles = [...titleOwners.entries()].filter(([, owners]) => owners.length > 1).map(([value, articles]) => ({ value, articles }));
     const duplicateMetaDescriptions = [...descriptionOwners.entries()].filter(([, owners]) => owners.length > 1).map(([value, articles]) => ({ value, articles }));
     for (const audit of articleAudit) {
-      const post = blogRecords.find((record) => String(record._id) === audit.id);
+      const post = recordsById.get(audit.id);
       const metaTitle = String(post?.metaTitle || "").trim();
       const metaDescription = String(post?.metaDescription || "").trim();
       const keyword = String(post?.primaryKeyword || "").trim().toLocaleLowerCase();
