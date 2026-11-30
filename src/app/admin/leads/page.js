@@ -101,13 +101,14 @@ export default function AdminLeadsPage() {
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-navy">Lead database & pipeline</h1>
+          <h1 className="font-display text-2xl font-semibold text-navy">Lead pipeline & database</h1>
           <p className="mt-1 text-sm text-navy/60">Track enquiries across the full database with search, campaign filters, status, priority, private notes and follow-up dates.</p>
         </div>
         <div className="flex flex-wrap gap-2"><a href="/api/leads/export" className="btn-navy-outline text-xs">Export leads CSV</a><a href="/api/leads/google-ads-export" className="btn-gold text-xs">Export opted-in ad conversions</a></div>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <p className="mt-4 text-xs text-navy/50">Status totals below reflect the currently loaded page; use filters and pagination to review the full database.</p>
+      <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {counts.map((item) => <div key={item.value} className="rounded border border-silver/70 bg-white p-3"><p className="text-[10px] font-bold uppercase tracking-wide text-navy/50">{item.label}</p><p className="mt-1 font-display text-2xl font-semibold text-navy">{item.count}</p></div>)}
       </div>
 
