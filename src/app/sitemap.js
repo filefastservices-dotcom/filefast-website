@@ -26,7 +26,8 @@ export default async function sitemap() {
     "/global-tax-quote",
     "/business-compliance-review",
     "/privacy-policy",
-    "/editorial-policy"
+    "/editorial-policy",
+    "/faq"
   ].map((path) => ({ url: `${SITE_URL}${path}` }));
 
   const serviceRoutes = services.map((service) => ({
