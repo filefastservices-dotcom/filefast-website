@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const PHOTOS = [
   {
@@ -60,7 +61,16 @@ export default function HomeReferenceMedia() {
           <div className="home-photo-grid" aria-label="Reference photography showing modern business and finance workspaces">
             {PHOTOS.map((photo) => (
               <figure key={photo.title} className={`home-photo-card ${photo.className}`}>
-                <div role="img" aria-label={photo.title} className="home-photo-image" style={{ backgroundImage: `linear-gradient(180deg, transparent 55%, rgba(5, 18, 36, .72)), url("${photo.src}")` }}>
+                <div className="home-photo-image">
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    width={1400}
+                    height={1000}
+                    sizes={photo.className === "media-photo--wide" ? "(max-width: 639px) 100vw, 45vw" : "(max-width: 639px) 50vw, 28vw"}
+                    className="home-photo-image__img"
+                    loading="lazy"
+                  />
                   <figcaption>
                     <span>{photo.title}</span>
                     <a href={photo.href} target="_blank" rel="noopener noreferrer">{photo.credit} ↗</a>
