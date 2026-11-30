@@ -15,7 +15,7 @@ const serviceSlugs = new Set([...serviceSection.matchAll(/\bslug:\s*["']([^"']+)
 const blogSlugs = new Set([...blogSection.matchAll(/\bslug:\s*["']([^"']+)["']/g)].map((m) => m[1]));
 const editorialExpansion = fs.readFileSync(path.join(root, "src", "lib", "seoEditorialExpansion.js"), "utf8");
 for (const match of editorialExpansion.matchAll(/"slug":\s*"([^"]+)"/g)) blogSlugs.add(match[1]);
-for (const fileName of ["phaseTwoEditorialPosts.js", "phaseThreeEditorialPosts.js", "phaseFourEditorialPosts.js"]) {
+for (const fileName of ["phaseTwoEditorialPosts.js", "phaseThreeEditorialPosts.js", "phaseFourEditorialPosts.js", "phaseFiveEditorialPosts.js", "phaseSixEditorialPosts.js"]) {
   const editorialFile = fs.readFileSync(path.join(root, "src", "lib", fileName), "utf8");
   for (const match of editorialFile.matchAll(/"slug":\s*"([^"]+)"/g)) blogSlugs.add(match[1]);
 }
