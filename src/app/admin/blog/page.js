@@ -38,12 +38,19 @@ export default function AdminBlogPage() {
   }
 
   async function togglePublish(post) {
-    await fetch(`/api/blog/${post._id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isPublished: !post.isPublished })
-    });
-    load();
+    setNotice("");
+    try {
+      const response = await fetch(`/api/blog/${post._id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isPublished: !post.isPublished })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not update publication status.");
+      await load();
+    } catch (error) {
+      setNotice(error.message || "Could not update publication status.");
+    }
   }
 
   async function deletePost(post) {
@@ -58,8 +65,9 @@ export default function AdminBlogPage() {
         <h1 className="font-display text-2xl font-semibold text-navy">Blog Posts</h1>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={importEditorialPosts} disabled={importing} className="btn-navy-outline text-xs disabled:opacity-60">
-            {importing ? "Importing guides..." : "Import 13 Editorial Guides"}
+            {importing ? "Importing guides..." : "Import Core Guides"}
           </button>
+          <Link href="/admin/editorial-studio" className="btn-navy-outline text-xs">Editorial Studio</Link>
           <Link href="/admin/blog/new" className="btn-gold text-xs">
             + Write New Post
           </Link>
