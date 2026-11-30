@@ -3,9 +3,9 @@ const path = require("node:path");
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const checks = [
-  ["src/components/LeadForm.jsx", ["utm_source", "utm_medium", "utm_campaign", "landingPage: window.location.pathname", "referrerHost", "required checked={form.consent}", "consent: form.consent"]],
-  ["src/app/api/leads/route.js", ["utmSource", "utmMedium", "utmCampaign", "startsWith(\"//\")", "referrerHost", "body?.consent !== true", "consentAt: new Date()", "consentVersion"]],
-  ["src/models/Lead.js", ["utmSource", "utmMedium", "utmCampaign", "utmContent", "utmTerm", "landingPage", "referrerHost", "consent", "consentAt", "consentVersion"]],
+  ["src/components/LeadForm.jsx", ["utm_source", "utm_medium", "utm_campaign", "landingPage: window.location.pathname", "referrerHost", "required checked={form.consent}", "adsMeasurementConsent: form.adsMeasurementConsent", "consent: form.consent"]],
+  ["src/app/api/leads/route.js", ["utmSource", "utmMedium", "utmCampaign", "startsWith(\"//\")", "referrerHost", "body?.consent !== true", "adsMeasurementConsent", "adsMeasurementConsentAt", "consentAt: new Date()", "consentVersion"]],
+  ["src/models/Lead.js", ["utmSource", "utmMedium", "utmCampaign", "utmContent", "utmTerm", "gclid", "gbraid", "wbraid", "msclkid", "adsMeasurementConsent", "adsMeasurementConsentAt", "landingPage", "referrerHost", "consent", "consentAt", "consentVersion"]],
   ["src/app/admin/leads/page.js", ["Campaign", "Landing page", "l.utmCampaign", "l.landingPage"]],
   ["src/app/api/admin/analytics/route.js", ["await requireAdmin(req)", "byCampaign", "byLandingPage", "utmCampaign", "landingPage"]],
   ["src/app/admin/analytics/page.js", ["fetch(\"/api/admin/analytics\")", "Enquiries by campaign", "Top landing pages"]],
@@ -48,9 +48,84 @@ for (const [file, content, tokens] of [
   }
 }
 const leadRoute = read("src/app/api/leads/route.js");
+const leadModel = read("src/models/Lead.js");
+for (const token of ['status: { type: String', 'internalNote:', 'followUpAt:', 'statusUpdatedAt:']) {
+  if (!leadModel.includes(token)) failures.push("Lead model is missing pipeline field: " + token);
+}
+for (const token of ['export async function PATCH(req)', 'await requireAdmin(req)', 'allowedStatuses', 'findByIdAndUpdate', 'update.status', 'update.followUpAt']) {
+  if (!leadRoute.includes(token)) failures.push("Lead pipeline API is missing safeguard or update: " + token);
+}
+const leadAdmin = read("src/app/admin/leads/page.js");
+for (const token of ["Priority / score", "First response", "leadScore", "leadPriority"]) if (!leadAdmin.includes(token)) failures.push("Admin leads view is missing prioritisation/response data: " + token);
+const analyticsMetrics = read("src/app/admin/analytics/page.js");
+for (const token of ["Average first response", "High-priority leads", "Lead priority"]) if (!analyticsMetrics.includes(token)) failures.push("Analytics page is missing response/priority metric: " + token);
+const analyticsApi = read("src/app/api/admin/analytics/route.js");
+for (const token of ["priorityStats", "responseStats", "averageMinutes", "byPriority"]) if (!analyticsApi.includes(token)) failures.push("Analytics API is missing response/priority metric: " + token);
+for (const token of ['Lead pipeline', 'Qualified', 'Converted', 'Private team note', 'Save update', 'followUpAt']) {
+  if (!leadAdmin.includes(token)) failures.push("Admin lead pipeline is missing feature: " + token);
+}
+const analyticsRoute = read("src/app/api/admin/analytics/route.js");
+const analyticsPage = read("src/app/admin/analytics/page.js");
+if (!analyticsRoute.includes("byStatus") || !analyticsPage.includes("Lead pipeline status")) {
+  failures.push("Admin analytics must report lead pipeline stages.");
+}
+const exportRoute = read("src/app/api/leads/export/route.js");
+for (const token of ['"Lead Status"', '"Follow-up Date"', '"Internal Note"', 'l.status || "new"', 'l.internalNote']) {
+  if (!exportRoute.includes(token)) failures.push("Lead CSV export is missing pipeline data: " + token);
+}
+
+
 if (/document\.referrer|req\.headers\.get\(["']referer/i.test(leadRoute)) {
   failures.push("Server route must not store a full referrer URL.");
 }
+
+const analyticsConsent = read("src/components/AnalyticsConsent.jsx");
+for (const token of ["analytics_storage: granted ? \"granted\" : \"denied\"", "window.localStorage.getItem(CONSENT_KEY) !== \"accepted\"", "generate_lead", "Reject analytics", "Accept analytics"]) {
+  if (!analyticsConsent.includes(token)) failures.push("Analytics consent component is missing safeguard or event: " + token);
+}
+const rootLayout = read("src/app/layout.js");
+for (const token of ["NEXT_PUBLIC_GA_MEASUREMENT_ID", "filefast-google-consent-default", "ad_storage: \"denied\"", "AnalyticsConsent", "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"]) {
+  if (!rootLayout.includes(token)) failures.push("Root layout is missing analytics or Search Console configuration: " + token);
+}
+const privacyPolicy = read("src/app/privacy-policy/page.js");
+if (!privacyPolicy.includes("Optional website analytics") || !privacyPolicy.includes("not required to submit an enquiry")) {
+  failures.push("Privacy policy must explain optional analytics separately from enquiry consent.");
+}
+
+const followUpsApi = read("src/app/api/admin/follow-ups/route.js");
+for (const token of ["await requireAdmin(req)", "followUpAt: { $lt: startToday", "dueToday", "unscheduled", "limit(100)"]) {
+  if (!followUpsApi.includes(token)) failures.push("Follow-up API is missing access control or task grouping: " + token);
+}
+const followUpsPage = read("src/app/admin/follow-ups/page.js");
+for (const token of ["Daily follow-up desk", "Overdue follow-ups", "Due today", "Coming up", "No follow-up date", "does not send messages"]) {
+  if (!followUpsPage.includes(token)) failures.push("Follow-up dashboard is missing expected feature or limitation: " + token);
+}
+const adminNav = read("src/app/admin/layout.js");
+if (!adminNav.includes('href:"/admin/follow-ups"')) failures.push("Admin navigation must include the follow-up desk.");
+const leadTracking = read("src/components/AnalyticsConsent.jsx");
+for (const token of ['contacted: "working_lead"', 'qualified: "qualify_lead"', 'converted: "close_convert_lead"', 'lost: "disqualify_lead"']) {
+  if (!leadTracking.includes(token)) failures.push("GA4 lead-stage event mapping is missing: " + token);
+}
+
+
+const googleAdsExport = read("src/app/api/leads/google-ads-export/route.js");
+for (const token of ["await requireAdmin(req)", "adsMeasurementConsent: true", "createHash(\"sha256\")", "gclid", "gbraid", "wbraid", "conversion_action", "transaction_id"]) if (!googleAdsExport.includes(token)) failures.push("Google Ads export is missing privacy/security or mapping: " + token);
+const analyticsSource = read("src/app/api/admin/analytics/route.js");
+for (const token of ['import Payment from "@/models/Payment"', 'status: "success"', 'revenueByService', 'revenueMonthly', 'successfulPayments']) {
+  if (!analyticsSource.includes(token)) failures.push("Payment/revenue analytics missing: " + token);
+}
+const analyticsUI = read("src/app/admin/analytics/page.js");
+for (const token of ["Recorded revenue", "Revenue by service", "Monthly recorded revenue", "successful payment records"]) {
+  if (!analyticsUI.includes(token)) failures.push("Revenue analytics UI missing: " + token);
+}
+const commandCentre = read("src/app/admin/command-centre/page.js");
+for (const token of ["Marketing & sales command centre", "Campaign enquiry performance", "Revenue by service", "Campaign ROI is not calculated"]) {
+  if (!commandCentre.includes(token)) failures.push("Command centre missing feature or metric limitation: " + token);
+}
+if (!read("src/app/admin/layout.js").includes('href:"/admin/command-centre"')) failures.push("Admin navigation is missing the command centre.");
+
+
+
 if (failures.length) {
   console.error("Lead attribution checks failed:");
   failures.forEach((failure) => console.error("- " + failure));

@@ -38,6 +38,11 @@ export async function POST(req) {
   const utmCampaign = cleanText(body?.utmCampaign, 160);
   const utmContent = cleanText(body?.utmContent, 160);
   const utmTerm = cleanText(body?.utmTerm, 160);
+  const gclid = cleanText(body?.gclid, 200);
+  const gbraid = cleanText(body?.gbraid, 200);
+  const wbraid = cleanText(body?.wbraid, 200);
+  const msclkid = cleanText(body?.msclkid, 200);
+  const adsMeasurementConsent = body?.adsMeasurementConsent === true;
   const landingPageRaw = cleanText(body?.landingPage, 300);
   const landingPage = landingPageRaw.startsWith("/") && !landingPageRaw.startsWith("//") ? landingPageRaw.split(/[?#]/)[0] : "";
   const referrerHost = cleanText(body?.referrerHost, 120).replace(/[^a-zA-Z0-9.-]/g, "");
@@ -48,9 +53,14 @@ export async function POST(req) {
   if (body?.consent !== true) return NextResponse.json({ error: "Please confirm that FileFast may use your details to respond to this enquiry." }, { status: 400 });
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Please enter a valid email address or leave it blank." }, { status: 400 });
 
+  const intentText = (serviceInterested + " " + message).toLowerCase();
+  const highIntent = /urgent|notice|suspended|cancelled|registration|monthly|regular filing|consultation|quotation|quote|deadline|penalty|appeal|refund/.test(intentText);
+  const leadScore = Math.min(100, (serviceInterested ? 35 : 0) + (message.length >= 50 ? 20 : message.length >= 15 ? 10 : 0) + (email ? 10 : 0) + (highIntent ? 35 : 0));
+  const leadPriority = leadScore >= 65 ? "high" : "standard";
+
   try {
     await connectDB();
-    await Lead.create({ name, mobile, email, serviceInterested, message, source, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, landingPage, referrerHost, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
+    await Lead.create({ name, mobile, email, serviceInterested, message, source, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, gclid, gbraid, wbraid, msclkid, adsMeasurementConsent, adsMeasurementConsentAt: adsMeasurementConsent ? new Date() : null, landingPage, referrerHost, leadScore, leadPriority, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {
     console.error("Lead submission failed:", error?.message || "Unknown error");
@@ -82,5 +92,70 @@ export async function GET(req) {
   } catch (error) {
     console.error("Lead list failed:", error?.message || "Unknown error");
     return NextResponse.json({ error: "Unable to load leads." }, { status: 503 });
+  }
+}
+
+
+// Admin only: update a lead's pipeline status and internal follow-up details.
+export async function PATCH(req) {
+  const unauthorized = await requireAdmin(req);
+  if (unauthorized) return unauthorized;
+
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Please submit a valid update." }, { status: 400 });
+  }
+
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "Please submit a valid update." }, { status: 400 });
+  }
+
+  const id = cleanText(body.id, 40);
+  if (!/^[a-f\d]{24}$/i.test(id)) {
+    return NextResponse.json({ error: "Invalid lead reference." }, { status: 400 });
+  }
+
+  const allowedStatuses = ["new", "contacted", "qualified", "converted", "lost"];
+  const update = {};
+  if (Object.prototype.hasOwnProperty.call(body, "status")) {
+    if (!allowedStatuses.includes(body.status)) {
+      return NextResponse.json({ error: "Choose a valid lead status." }, { status: 400 });
+    }
+    update.status = body.status;
+    update.statusUpdatedAt = new Date();
+  }
+  if (Object.prototype.hasOwnProperty.call(body, "internalNote")) {
+    update.internalNote = cleanText(body.internalNote, 1200);
+  }
+  if (Object.prototype.hasOwnProperty.call(body, "followUpAt")) {
+    if (body.followUpAt === null || body.followUpAt === "") {
+      update.followUpAt = null;
+    } else if (typeof body.followUpAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.followUpAt)) {
+      const parsed = new Date(body.followUpAt + "T00:00:00.000Z");
+      if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== body.followUpAt) {
+        return NextResponse.json({ error: "Enter a valid follow-up date." }, { status: 400 });
+      }
+      update.followUpAt = parsed;
+    } else {
+      return NextResponse.json({ error: "Enter a valid follow-up date." }, { status: 400 });
+    }
+  }
+  if (!Object.keys(update).length) {
+    return NextResponse.json({ error: "No changes were provided." }, { status: 400 });
+  }
+
+  try {
+    await connectDB();
+    const currentLead = await Lead.findById(id).select("firstResponseAt").lean();
+    if (!currentLead) return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+    if (body.status === "contacted" && !currentLead.firstResponseAt) update.firstResponseAt = new Date();
+    const lead = await Lead.findByIdAndUpdate(id, { $set: update }, { new: true, runValidators: true }).lean();
+    if (!lead) return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+    return NextResponse.json({ success: true, lead });
+  } catch (error) {
+    console.error("Lead update failed:", error?.message || "Unknown error");
+    return NextResponse.json({ error: "Unable to update this lead." }, { status: 503 });
   }
 }
