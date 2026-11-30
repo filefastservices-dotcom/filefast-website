@@ -10,8 +10,9 @@ export default async function NewBlogPage({ searchParams }) {
   const slug = typeof params?.slug === "string" ? makeSlug(params.slug) : makeSlug(title);
   const category = typeof params?.category === "string" ? params.category.slice(0, 80) : "GST";
   const primaryKeyword = typeof params?.keyword === "string" ? params.keyword.slice(0, 160) : "";
+  const sourceList = typeof params?.sources === "string" ? params.sources.split(/\\r?\\n/).filter((value) => value.startsWith("https://")) : [];
   const source = typeof params?.source === "string" && params.source.startsWith("https://") ? params.source : "";
-  const sourceReferences = source || "";
+  const sourceReferences = sourceList.length ? sourceList.join("\\n") : source;
   const outline = [
     "# Introduction and reader outcome",
     "",
