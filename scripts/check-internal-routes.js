@@ -15,6 +15,10 @@ const serviceSlugs = new Set([...serviceSection.matchAll(/\bslug:\s*["']([^"']+)
 const blogSlugs = new Set([...blogSection.matchAll(/\bslug:\s*["']([^"']+)["']/g)].map((m) => m[1]));
 const editorialExpansion = fs.readFileSync(path.join(root, "src", "lib", "seoEditorialExpansion.js"), "utf8");
 for (const match of editorialExpansion.matchAll(/"slug":\s*"([^"]+)"/g)) blogSlugs.add(match[1]);
+for (const fileName of ["phaseTwoEditorialPosts.js", "phaseThreeEditorialPosts.js"]) {
+  const editorialFile = fs.readFileSync(path.join(root, "src", "lib", fileName), "utf8");
+  for (const match of editorialFile.matchAll(/"slug":\s*"([^"]+)"/g)) blogSlugs.add(match[1]);
+}
 
 function walk(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -48,7 +52,7 @@ let failed = false;
 const seen = new Set();
 for (const file of sourceRoots.flatMap(walk)) {
   const content = fs.readFileSync(file, "utf8");
-  for (const match of content.matchAll(/\bhref="(\/[^"]*)"/g)) {
+  for (const match of content.matchAll(/\bhref\s*=\s*(?:{\s*)?["'](\/[^"']*)["']/g)) {
     const route = match[1];
     if (route.includes("${") || route.startsWith("//")) continue;
     const key = file + "::" + route;
