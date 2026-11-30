@@ -11,13 +11,14 @@ const expansion = readEditorial("src/lib/seoEditorialExpansion.js", "seoEditoria
 const phaseTwo = readEditorial("src/lib/phaseTwoEditorialPosts.js", "phaseTwoEditorialPosts");
 const phaseThree = readEditorial("src/lib/phaseThreeEditorialPosts.js", "phaseThreeEditorialPosts");
 const phaseFour = readEditorial("src/lib/phaseFourEditorialPosts.js", "phaseFourEditorialPosts");
+const phaseFive = readEditorial("src/lib/phaseFiveEditorialPosts.js", "phaseFiveEditorialPosts");
 const starterFile = fs.readFileSync("src/lib/starterContent.js", "utf8");
 const starterStart = starterFile.indexOf("const starterBlogPostsBase = [");
 const starterEnd = starterFile.indexOf("\n];", starterStart);
 if (starterStart < 0 || starterEnd < 0) throw new Error("Starter blog catalogue could not be read");
 const starterSource = starterFile.slice(starterStart, starterEnd);
 const starterSlugs = [...starterSource.matchAll(/"slug":\s*"([^"]+)"/g)].map((match) => match[1]);
-const editorialPosts = [...expansion, ...phaseTwo, ...phaseThree, ...phaseFour];
+const editorialPosts = [...expansion, ...phaseTwo, ...phaseThree, ...phaseFour, ...phaseFive];
 const allSlugs = [...starterSlugs, ...editorialPosts.map((post) => post.slug)];
 const failures = [];
 const slugs = new Set();
