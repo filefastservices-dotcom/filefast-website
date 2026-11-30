@@ -75,13 +75,13 @@ export function validateBlogPayload(input, { partial = false } = {}) {
 
 export function validateBlogPublication(post = {}) {
   const content = typeof post.content === "string" ? post.content : "";
-  const wordCount = content.trim().split(/\\s+/).filter(Boolean).length;
+  const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
   if (wordCount < 1000) {
     return `A blog needs at least 1,000 words before publication. Current draft: ${wordCount} words.`;
   }
 
   const references = String(post.sourceReferences || "")
-    .split(/\\r?\\n/)
+    .split(/\r?\n/)
     .map((value) => value.trim())
     .filter(Boolean);
 
