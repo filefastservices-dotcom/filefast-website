@@ -40,6 +40,25 @@ export async function GET(req) {
       if (words < 1000) issues.push(`Expand article by ${1000 - words} words`);
       return { id: String(post._id), title: post.title, slug: post.slug, isPublished: post.isPublished === true, wordCount: words, issues };
     });
+    const titleOwners = new Map();
+    const descriptionOwners = new Map();
+    for (const post of blogRecords) {
+      const title = String(post.metaTitle || "").trim().toLocaleLowerCase();
+      const description = String(post.metaDescription || "").trim().toLocaleLowerCase();
+      if (title) titleOwners.set(title, [...(titleOwners.get(title) || []), { id: String(post._id), title: post.title, slug: post.slug }]);
+      if (description) descriptionOwners.set(description, [...(descriptionOwners.get(description) || []), { id: String(post._id), title: post.title, slug: post.slug }]);
+    }
+    const duplicateMetaTitles = [...titleOwners.entries()].filter(([, owners]) => owners.length > 1).map(([value, articles]) => ({ value, articles }));
+    const duplicateMetaDescriptions = [...descriptionOwners.entries()].filter(([, owners]) => owners.length > 1).map(([value, articles]) => ({ value, articles }));
+    for (const audit of articleAudit) {
+      const post = blogRecords.find((record) => String(record._id) === audit.id);
+      const metaTitle = String(post?.metaTitle || "").trim();
+      const metaDescription = String(post?.metaDescription || "").trim();
+      const keyword = String(post?.primaryKeyword || "").trim().toLocaleLowerCase();
+      if (metaTitle && (metaTitle.length < 30 || metaTitle.length > 60)) audit.issues.push("Review meta title length (aim for 30–60 characters)");
+      if (metaDescription && (metaDescription.length < 120 || metaDescription.length > 160)) audit.issues.push("Review meta description length (aim for 120–160 characters)");
+      if (keyword && metaTitle && !metaTitle.toLocaleLowerCase().includes(keyword)) audit.issues.push("Include the primary keyword naturally in the meta title");
+    }
     const duplicateKeywords = [...keywordOwners.entries()]
       .filter(([, owners]) => owners.length > 1)
       .map(([keyword, owners]) => ({ keyword, count: owners.length, articles: owners }))
@@ -142,7 +161,7 @@ export async function GET(req) {
         keywordTargets: keywordCount,
         phases: phases.length,
         blogLibrary: { total: blogRecords.length, published: blogRecords.filter((post) => post.isPublished).length, drafts: blogRecords.filter((post) => !post.isPublished).length, ...blogQuality },
-        duplicatePrimaryKeywordGroups: duplicateKeywords.length,
+        duplicatePrimaryKeywordGroups: duplicateKeywords.length,\n        duplicateMetaTitleGroups: duplicateMetaTitles.length,\n        duplicateMetaDescriptionGroups: duplicateMetaDescriptions.length,\n        duplicateMetaTitles: duplicateMetaTitles.slice(0, 10),\n        duplicateMetaDescriptions: duplicateMetaDescriptions.slice(0, 10),
         duplicateKeywords,
         articlesNeedingAttention
       },
