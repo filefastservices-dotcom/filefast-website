@@ -73,11 +73,22 @@ const homeFaqSchema = {
 };
 
 export default async function HomePage() {
-  const [allServices, testimonials, blogPosts] = await Promise.all([
+  const [allServices, testimonials, allBlogPosts] = await Promise.all([
     getServices(),
     getTestimonials(),
-    getBlogPosts({ limit: 3 })
+    getBlogPosts()
   ]);
+
+  const featuredArticleSlugs = [
+    "nri-income-tax-return-india-checklist",
+    "gst-on-imported-services-reverse-charge-checklist",
+    "gst-for-saas-exporters-india-lut-invoice-records",
+    "restaurant-cloud-kitchen-gst-fssai-compliance-tamil-nadu"
+  ];
+  const articleBySlug = new Map(allBlogPosts.map((post) => [post.slug, post]));
+  const blogPosts = featuredArticleSlugs
+    .map((slug) => articleBySlug.get(slug))
+    .filter(Boolean);
 
   return (
     <>
@@ -334,10 +345,10 @@ export default async function HomePage() {
       <section className="bg-[#f5f7fa] py-16 sm:py-20">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><p className="eyebrow">Knowledge Centre</p><h2 className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">Practical guides for better business decisions</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-navy/70">Understand filing requirements, documents, tax treatment and compliance workflows through clear, regularly reviewed articles.</p></div>
+            <div><p className="eyebrow">Knowledge Centre</p><h2 className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">Practical guides for better business decisions</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-navy/70">Understand filing requirements, documents, tax treatment and compliance workflows through focused guides, document checklists and official-source references.</p></div>
             <Link href="/blog" className="text-sm font-semibold text-gold-dark underline underline-offset-4">Explore all articles →</Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {blogPosts.map((post) => <article key={post._id || post.slug} className="flex h-full flex-col rounded-xl border border-silver/70 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <p className="eyebrow">{post.category || "Business & Compliance"}</p>
               <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-navy">{post.title}</h3>
@@ -362,6 +373,9 @@ export default async function HomePage() {
               <p className="mt-2 text-sm text-navy/70">{f.a}</p>
             </details>
           ))}
+          <div className="pt-2 text-center">
+            <Link href="/faq" className="text-sm font-semibold text-gold-dark underline underline-offset-4">Browse all tax and compliance FAQs →</Link>
+          </div>
         </div>
       </section>
 
