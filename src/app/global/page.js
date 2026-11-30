@@ -15,26 +15,26 @@ export const metadata = {
 const MARKETS = [
   {
     name: "India",
-    services: ["GST compliance", "Income-tax filing", "Company and MSME registrations"]
+    services: ["GST registration, returns and monthly compliance", "GST reconciliation and eligible ITC review", "Income-tax return preparation", "TDS/TCS and business compliance"]
   },
   {
     name: "United Kingdom",
-    services: ["VAT registration support", "VAT return workflow coordination", "Company compliance guidance"],
+    services: ["VAT registration assessment and application coordination", "Recurring VAT return preparation workflow", "Making Tax Digital readiness and records", "Marketplace and cross-border VAT review"],
     links: [{ label: "UK VAT compliance support", href: "/services/uk-vat-compliance" }]
   },
   {
     name: "United States",
-    services: ["Sales-tax readiness", "Federal and state filing coordination", "Business formation guidance"],
+    services: ["Sales-tax nexus and registration readiness", "State sales-tax return coordination", "E-commerce marketplace transaction review", "Federal and state tax workflow coordination"],
     links: [{ label: "US tax and sales-tax support", href: "/services/us-tax-sales-tax" }]
   },
   {
     name: "United Arab Emirates",
-    services: ["VAT registration readiness", "VAT return coordination", "Business documentation support"],
+    services: ["VAT registration readiness and documentation", "Periodic VAT return coordination", "Input-tax and transaction record review", "Business compliance documentation"],
     links: [{ label: "UAE VAT compliance support", href: "/services/uae-vat-compliance" }]
   },
   {
     name: "European Union",
-    services: ["VAT and OSS readiness", "Cross-border invoicing support", "Local compliance coordination"],
+    services: ["EU VAT registration readiness", "Union and non-Union OSS / IOSS workflows", "Cross-border e-commerce VAT review", "Local-country filing coordination"],
     links: [{ label: "EU VAT, OSS & IOSS support", href: "/services/eu-vat-oss-ioss" }]
   }
 ];
