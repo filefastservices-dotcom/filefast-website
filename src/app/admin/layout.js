@@ -15,6 +15,12 @@ const GROUPS = [
     ]
   },
   {
+    title: "Site experience",
+    links: [
+      { href: "/admin/homepage", label: "Homepage & Media", mark: "13" }
+    ]
+  },
+  {
     title: "Website content",
     links: [
       { href: "/admin/services", label: "Services", mark: "05" },
