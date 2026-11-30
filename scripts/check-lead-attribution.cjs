@@ -56,6 +56,8 @@ for (const token of ['export async function PATCH(req)', 'await requireAdmin(req
   if (!leadRoute.includes(token)) failures.push("Lead pipeline API is missing safeguard or update: " + token);
 }
 const leadAdmin = read("src/app/admin/leads/page.js");
+for (const token of ["filters.status", "filters.priority", "filters.service", "filters.campaign", "pagination.total", "Previous", "Next"]) if (!leadAdmin.includes(token)) failures.push("Admin leads database is missing filter/pagination feature: " + token);
+for (const token of ["const reference = `FF-", "reference }, { status: 201 }", "Lead.countDocuments(query)", ".skip((currentPage - 1) * limit)", ".limit(limit)"]) if (!leadRoute.includes(token)) failures.push("Lead API is missing public reference or safe pagination: " + token);
 for (const token of ["Priority / score", "First response", "leadScore", "leadPriority"]) if (!leadAdmin.includes(token)) failures.push("Admin leads view is missing prioritisation/response data: " + token);
 const analyticsMetrics = read("src/app/admin/analytics/page.js");
 for (const token of ["Average first response", "High-priority leads", "Lead priority"]) if (!analyticsMetrics.includes(token)) failures.push("Analytics page is missing response/priority metric: " + token);
