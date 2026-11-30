@@ -60,15 +60,16 @@ export async function POST(req) {
 
   try {
     await connectDB();
-    await Lead.create({ name, mobile, email, serviceInterested, message, source, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, gclid, gbraid, wbraid, msclkid, adsMeasurementConsent, adsMeasurementConsentAt: adsMeasurementConsent ? new Date() : null, landingPage, referrerHost, leadScore, leadPriority, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
-    return NextResponse.json({ success: true }, { status: 201 });
+    const lead = await Lead.create({ name, mobile, email, serviceInterested, message, source, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, gclid, gbraid, wbraid, msclkid, adsMeasurementConsent, adsMeasurementConsentAt: adsMeasurementConsent ? new Date() : null, landingPage, referrerHost, leadScore, leadPriority, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
+    const reference = `FF-${String(lead._id).slice(-8).toUpperCase()}`;
+    return NextResponse.json({ success: true, reference }, { status: 201 });
   } catch (error) {
     console.error("Lead submission failed:", error?.message || "Unknown error");
     return NextResponse.json({ error: "We could not save your request right now. Please contact us by WhatsApp or phone." }, { status: 503 });
   }
 }
 
-// Admin only: view leads, with simple search + filter.
+// Admin only: search and page through the lead database without loading every record.
 export async function GET(req) {
   const unauthorized = await requireAdmin(req);
   if (unauthorized) return unauthorized;
@@ -77,24 +78,40 @@ export async function GET(req) {
     const { searchParams } = new URL(req.url);
     const search = (searchParams.get("search") || "").slice(0, 100);
     const service = (searchParams.get("service") || "").slice(0, MAX_SERVICE_LENGTH);
+    const status = (searchParams.get("status") || "").slice(0, 20);
+    const priority = (searchParams.get("priority") || "").slice(0, 20);
+    const campaign = (searchParams.get("campaign") || "").slice(0, 160);
+    const page = Math.max(1, Math.min(100000, Number.parseInt(searchParams.get("page") || "1", 10) || 1));
+    const limit = Math.max(10, Math.min(100, Number.parseInt(searchParams.get("limit") || "50", 10) || 50));
     const query = {};
     if (service) query.serviceInterested = service;
+    if (["new", "contacted", "qualified", "converted", "lost"].includes(status)) query.status = status;
+    if (["high", "standard"].includes(priority)) query.leadPriority = priority;
+    if (campaign) query.$or = [
+      { utmCampaign: { $regex: campaign.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" } },
+      { utmSource: { $regex: campaign.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" } }
+    ];
     if (search) {
       const safeSearch = search.replace(/[^a-zA-Z0-9 @+._-]/g, "").replace(/[.+]/g, "\\$&");
-      query.$or = [
+      const searchClause = { $or: [
         { name: { $regex: safeSearch, $options: "i" } },
         { mobile: { $regex: safeSearch, $options: "i" } },
         { email: { $regex: safeSearch, $options: "i" } }
-      ];
+      ] };
+      if (query.$or) query.$and = [searchClause, { $or: query.$or }];
+      else query.$or = searchClause.$or;
+      if (query.$and) delete query.$or;
     }
-    const leads = await Lead.find(query).sort({ createdAt: -1 }).limit(500).lean();
-    return NextResponse.json({ leads });
+    const total = await Lead.countDocuments(query);
+    const pages = Math.max(1, Math.ceil(total / limit));
+    const currentPage = Math.min(page, pages);
+    const leads = await Lead.find(query).sort({ createdAt: -1 }).skip((currentPage - 1) * limit).limit(limit).lean();
+    return NextResponse.json({ leads, pagination: { page: currentPage, limit, total, pages } });
   } catch (error) {
     console.error("Lead list failed:", error?.message || "Unknown error");
     return NextResponse.json({ error: "Unable to load leads." }, { status: 503 });
   }
 }
-
 
 // Admin only: update a lead's pipeline status and internal follow-up details.
 export async function PATCH(req) {
