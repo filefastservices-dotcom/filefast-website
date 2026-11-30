@@ -7,7 +7,7 @@ const source = readFileSync("src/lib/blogValidation.js", "utf8")
   .replaceAll("export function ", "function ");
 const sandbox = { module: { exports: {} }, URL, Set, Object, RegExp };
 vm.runInNewContext(source + "\nmodule.exports = { validateBlogPayload, validateBlogPublication };", sandbox);
-const { validateBlogPayload } = sandbox.module.exports;
+const { validateBlogPayload, validateBlogPublication } = sandbox.module.exports;
 
 const validPost = {
   title: "GST input tax credit guide",
