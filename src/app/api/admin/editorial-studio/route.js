@@ -4,6 +4,7 @@ import path from "node:path";
 import { requireAdmin } from "@/lib/requireAdmin";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const ROOT = path.join(process.cwd(), "content", "editorial-backlog");
 const KEYWORD_FILE = path.join(process.cwd(), "content", "seo", "keyword-research-targets.json");
