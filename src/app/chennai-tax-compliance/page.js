@@ -1,12 +1,12 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "GST, ITR & Business Compliance Services in Chennai",
-  description: "Chennai-based tax and compliance support for GST registration and returns, ITR filing, TDS, bookkeeping, payroll and business registrations. Online assistance across Tamil Nadu.",
+  title: "GST Filing, ITR & Tax Consultant in Chennai",
+  description: "FileFast Global provides GST registration and return filing, ITR preparation, TDS, bookkeeping and business compliance support in Chennai, with remote assistance across Tamil Nadu.",
   alternates: { canonical: "/chennai-tax-compliance" },
   openGraph: {
     url: "https://www.filefastglobal.com/chennai-tax-compliance",
-    title: "GST, ITR & Business Compliance Services in Chennai | FileFast Global",
+    title: "GST Filing, ITR & Tax Consultant in Chennai | FileFast Global",
     description: "Explore GST, income tax, accounting and business compliance support from FileFast Global in Chennai."
   }
 };
@@ -56,6 +56,15 @@ const schema = {
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://www.filefastglobal.com/chennai-tax-compliance#faq",
+      "mainEntity": faq.map(([question, answer]) => ({
+        "@type": "Question",
+        "name": question,
+        "acceptedAnswer": { "@type": "Answer", "text": answer }
+      }))
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.filefastglobal.com/" },
@@ -97,6 +106,14 @@ export default function ChennaiTaxCompliancePage() {
               <Link className="mt-4 inline-flex text-sm font-semibold text-gold-dark hover:underline" href={service.href}>Explore service →</Link>
             </article>
           ))}
+        </div>
+      </section>
+      <section className="container-page py-12 sm:py-16">
+        <div className="max-w-3xl">
+          <p className="eyebrow">Local knowledge, online convenience</p>
+          <h2 className="mt-2 font-display text-2xl font-semibold text-navy sm:text-3xl">Tax and GST support across Chennai</h2>
+          <p className="mt-4 text-sm leading-7 text-navy/70">Our Chennai base is in the RA Puram–Kotturpuram area. Remote-first assistance is available for clients across the city, including Adyar, Mylapore, Guindy, T. Nagar, Velachery, Anna Nagar, Tambaram and the OMR business corridor. Service availability and document requirements are confirmed for each enquiry; an in-person appointment should be arranged in advance.</p>
+          <p className="mt-4 text-sm leading-7 text-navy/70">Whether you are a local retailer, consultant, startup, professional or online seller, begin by sharing your business type, the tax period and the compliance task. FileFast will confirm the relevant scope, records and quotation before work starts.</p>
         </div>
       </section>
       <section className="bg-silver-light py-12 sm:py-16">
