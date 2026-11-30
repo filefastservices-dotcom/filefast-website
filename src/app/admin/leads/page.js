@@ -59,15 +59,20 @@ export default function AdminLeadsPage() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [filters, setFilters] = useState({ search: "", status: "", priority: "", service: "", campaign: "" });
+  const [pagination, setPagination] = useState({ page: 1, limit: 50, total: 0, pages: 1 });
 
-  async function load(q = "") {
+  async function load(nextFilters = filters, page = 1) {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`/api/leads${q ? `?search=${encodeURIComponent(q)}` : ""}`);
+      const params = new URLSearchParams({ page: String(page), limit: "50" });
+      Object.entries(nextFilters).forEach(([key, value]) => { if (value) params.set(key, value); });
+      const res = await fetch(`/api/leads?${params.toString()}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Unable to load leads.");
       setLeads(data.leads || []);
+      setPagination(data.pagination || { page: 1, limit: 50, total: (data.leads || []).length, pages: 1 });
     } catch {
       setError("Unable to load leads. Refresh the page or sign in again.");
       setLeads([]);
@@ -76,11 +81,15 @@ export default function AdminLeadsPage() {
     }
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load({ search: "", status: "", priority: "", service: "", campaign: "" }, 1); }, []);
 
   function handleSearch(e) {
     e.preventDefault();
-    load(search);
+    load(filters, 1);
+  }
+
+  function changeFilter(key, value) {
+    setFilters((current) => ({ ...current, [key]: value }));
   }
 
   function updateLead(updated) {
@@ -103,9 +112,13 @@ export default function AdminLeadsPage() {
         {counts.map((item) => <div key={item.value} className="rounded border border-silver/70 bg-white p-3"><p className="text-[10px] font-bold uppercase tracking-wide text-navy/50">{item.label}</p><p className="mt-1 font-display text-2xl font-semibold text-navy">{item.count}</p></div>)}
       </div>
 
-      <form onSubmit={handleSearch} className="mt-5 flex gap-2">
-        <input placeholder="Search by name, mobile or email" value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-sm border border-silver-dark/40 px-4 py-2 text-sm focus:border-gold focus:outline-none sm:max-w-xs" />
-        <button type="submit" className="btn-navy-outline text-xs">Search</button>
+      <form onSubmit={handleSearch} className="mt-5 grid gap-2 rounded border border-silver/70 bg-white p-3 sm:grid-cols-2 lg:grid-cols-5">
+        <input aria-label="Search leads" placeholder="Name, mobile or email" value={filters.search} onChange={(e) => changeFilter("search", e.target.value)} className="w-full rounded-sm border border-silver-dark/40 px-3 py-2 text-sm focus:border-gold focus:outline-none" />
+        <select aria-label="Filter by status" value={filters.status} onChange={(e) => changeFilter("status", e.target.value)} className="rounded-sm border border-silver-dark/40 px-3 py-2 text-sm"><option value="">All statuses</option>{STATUSES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select>
+        <select aria-label="Filter by priority" value={filters.priority} onChange={(e) => changeFilter("priority", e.target.value)} className="rounded-sm border border-silver-dark/40 px-3 py-2 text-sm"><option value="">All priorities</option><option value="high">High priority</option><option value="standard">Standard</option></select>
+        <input aria-label="Filter by service" placeholder="Exact service name" value={filters.service} onChange={(e) => changeFilter("service", e.target.value)} className="rounded-sm border border-silver-dark/40 px-3 py-2 text-sm" />
+        <input aria-label="Filter by campaign" placeholder="Campaign or source" value={filters.campaign} onChange={(e) => changeFilter("campaign", e.target.value)} className="rounded-sm border border-silver-dark/40 px-3 py-2 text-sm" />
+        <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-5"><button type="submit" className="btn-navy-outline text-xs">Apply filters</button><button type="button" onClick={() => { const empty = { search: "", status: "", priority: "", service: "", campaign: "" }; setFilters(empty); load(empty, 1); }} className="btn-navy-outline text-xs">Clear filters</button><span className="text-xs text-navy/55">{pagination.total.toLocaleString("en-IN")} matching enquiries · page {pagination.page} of {pagination.pages}</span></div>
       </form>
 
       {error && <p role="alert" className="mt-6 text-sm text-red-600">{error}</p>}
@@ -142,6 +155,7 @@ export default function AdminLeadsPage() {
           </table>
         </div>
       )}
+      {!loading && pagination.total > 0 && <div className="mt-4 flex items-center justify-between gap-3 text-sm text-navy/65"><span>Showing {(pagination.page - 1) * pagination.limit + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total.toLocaleString("en-IN")} leads</span><div className="flex gap-2"><button type="button" disabled={pagination.page <= 1} onClick={() => load(filters, pagination.page - 1)} className="btn-navy-outline text-xs disabled:opacity-40">Previous</button><button type="button" disabled={pagination.page >= pagination.pages} onClick={() => load(filters, pagination.page + 1)} className="btn-navy-outline text-xs disabled:opacity-40">Next</button></div></div>}
     </div>
   );
 }
