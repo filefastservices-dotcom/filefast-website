@@ -77,6 +77,8 @@ const checks = [
       for (const match of expansion.matchAll(/"slug":\s*"([^"]+)"/g)) blogSlugs.add(match[1]);
       const phaseThree = fs.readFileSync(path.join(root, "src/lib/phaseThreeEditorialPosts.js"), "utf8");
       for (const match of phaseThree.matchAll(/"slug":\s*"([^"]+)"/g)) blogSlugs.add(match[1]);
+      const phaseFour = fs.readFileSync(path.join(root, "src/lib/phaseFourEditorialPosts.js"), "utf8");
+      for (const match of phaseFour.matchAll(/"slug":\s*"([^"]+)"/g)) blogSlugs.add(match[1]);
       const linksBlock = content.match(/const INTERNAL_LINKS = \[([\s\S]*?)\];/);
       if (!linksBlock || serviceSlugs.size === 0 || blogSlugs.size === 0) return false;
       const hrefs = [...linksBlock[1].matchAll(/href:\s*["']([^"']+)["']/g)].map((m) => m[1]);
