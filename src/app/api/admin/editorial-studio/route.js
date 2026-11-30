@@ -22,6 +22,33 @@ export async function GET(req) {
   try {
     await connectDB();
     const blogRecords = await Blog.find({}, "title slug category content metaTitle metaDescription primaryKeyword seoKeywords sourceReferences isPublished").lean();
+    const keywordOwners = new Map();
+    const articleAudit = blogRecords.map((post) => {
+      const words = countWords(post.content || "");
+      const primaryKeyword = String(post.primaryKeyword || "").trim();
+      const normalizedKeyword = primaryKeyword.toLocaleLowerCase().replace(/\\s+/g, " ");
+      if (normalizedKeyword) {
+        const owners = keywordOwners.get(normalizedKeyword) || [];
+        owners.push({ title: post.title, slug: post.slug, isPublished: post.isPublished === true });
+        keywordOwners.set(normalizedKeyword, owners);
+      }
+      const issues = [];
+      if (!String(post.metaTitle || "").trim()) issues.push("Add a meta title");
+      if (!String(post.metaDescription || "").trim()) issues.push("Write a meta description");
+      if (!primaryKeyword) issues.push("Assign a primary keyword");
+      if (!String(post.sourceReferences || "").split(/\\r?\\n/).some((value) => { try { return new URL(value.trim()).protocol === "https:"; } catch { return false; } })) issues.push("Add an HTTPS source");
+      if (words < 1000) issues.push(`Expand article by ${1000 - words} words`);
+      return { title: post.title, slug: post.slug, isPublished: post.isPublished === true, wordCount: words, issues };
+    });
+    const duplicateKeywords = [...keywordOwners.entries()]
+      .filter(([, owners]) => owners.length > 1)
+      .map(([keyword, owners]) => ({ keyword, count: owners.length, articles: owners }))
+      .sort((a, b) => b.count - a.count || a.keyword.localeCompare(b.keyword))
+      .slice(0, 20);
+    const articlesNeedingAttention = articleAudit
+      .filter((article) => article.issues.length > 0)
+      .sort((a, b) => b.issues.length - a.issues.length || a.title.localeCompare(b.title))
+      .slice(0, 15);
     const blogQuality = blogRecords.reduce((stats, post) => {
       const words = countWords(post.content || "");
       const hasMetaTitle = Boolean(String(post.metaTitle || "").trim());
@@ -114,7 +141,10 @@ export async function GET(req) {
         completedWordsInBacklog: items.reduce((sum, item) => sum + item.currentWordCount, 0),
         keywordTargets: keywordCount,
         phases: phases.length,
-        blogLibrary: { total: blogRecords.length, published: blogRecords.filter((post) => post.isPublished).length, drafts: blogRecords.filter((post) => !post.isPublished).length, ...blogQuality }
+        blogLibrary: { total: blogRecords.length, published: blogRecords.filter((post) => post.isPublished).length, drafts: blogRecords.filter((post) => !post.isPublished).length, ...blogQuality },
+        duplicatePrimaryKeywordGroups: duplicateKeywords.length,
+        duplicateKeywords,
+        articlesNeedingAttention
       },
       categories,
       phases,
