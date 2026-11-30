@@ -37,6 +37,9 @@ jobs:
       - name: Check editorial content quality
         run: pnpm run check:editorial-content
 
+      - name: Check editorial backlog counts and draft safety
+        run: pnpm run check:editorial-backlog
+
       - name: Check lead attribution tracking
         run: pnpm run check:lead-attribution
 
