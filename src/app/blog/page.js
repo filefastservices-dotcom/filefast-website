@@ -9,8 +9,8 @@ export const metadata = {
     description: "Practical guides on GST registration and returns, IMS, ITC reconciliation, exporter refunds, marketplace TCS, ITR, TDS, accounting and international VAT compliance.",
   },
   alternates: { canonical: "/blog" },
-  title: "GST Registration, QRMP, ITC, Marketplace & VAT Guides | FileFast",
-  description: "Practical guides on GST registration documents, monthly and quarterly returns, hotel and travel ITC, marketplace GST and TCS, bookkeeping, ITR, FSSAI, UK VAT and EU OSS/IOSS."
+  title: "GST, NRI ITR, SaaS Export & Business Tax Guides | FileFast",
+  description: "Research-led guides on Indian GST returns, NRI income-tax filing, imported services and reverse charge, SaaS exports, cloud-kitchen compliance, marketplace reconciliation, accounting and international VAT."
 };
 
 export default async function BlogPage() {
@@ -26,7 +26,7 @@ export default async function BlogPage() {
         Practical checklists and explainers for GST returns, IMS and ITC reconciliation, exporter refunds, marketplace settlements, income-tax return preparation, TDS/TCS and cross-border expansion. Use each guide to organise your records and identify questions to verify against current official requirements.
       </p>
 
-      <BlogExplorer posts={posts} />
+      <div className="mx-auto mt-6 max-w-3xl text-center text-sm text-navy/60">\n        Learn how our guides are researched, sourced and corrected in our <Link href="/editorial-policy" className="font-semibold text-gold-dark underline underline-offset-4">Editorial Standards</Link>.\n      </div>\n\n      <BlogExplorer posts={posts} />
     </section>
   );
 }
