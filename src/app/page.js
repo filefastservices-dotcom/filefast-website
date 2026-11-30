@@ -5,6 +5,7 @@ import LeadForm from "@/components/LeadForm";
 import { getServices, getTestimonials, getBlogPosts } from "@/lib/data";
 import { googleReviewUrl } from "@/lib/googleReviews";
 import HomeReferenceMedia from "@/components/HomeReferenceMedia";
+import HomeGrowthSections from "@/components/HomeGrowthSections";
 
 export const metadata = {
   title: "GST, ITR & Business Compliance in Chennai & India | FileFast Global",
@@ -344,6 +345,7 @@ export default async function HomePage() {
       </section>
 
       <HomeReferenceMedia />
+      <HomeGrowthSections />
 
       <section className="bg-[#f5f7fa] py-16 sm:py-20">
         <div className="container-page">
