@@ -49,7 +49,7 @@ export const phaseSixEditorialPosts = [
     "reviewStatus": "needs-official-source-and-professional-review"
   },
   {
-    "slug": "small-business-accounting-records-checklist-india",
+    "slug": "small-business-monthly-ledger-and-document-control-guide",
     "category": "Accounting",
     "title": "Small Business Accounting Records in India: A Practical Monthly Document Checklist",
     "excerpt": "Build a consistent monthly record pack for sales, purchases, bank accounts, payroll, inventory, loans and tax compliance.",
