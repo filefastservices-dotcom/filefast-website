@@ -39,7 +39,10 @@ export default async function sitemap() {
     ...(lastModified(service.updatedAt) ? { lastModified: lastModified(service.updatedAt) } : {})
   }));
 
-  const topicSlug = (category) => String(category || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");\n  const topicRoutes = [...new Set(posts.map((post) => post.category).filter(Boolean))].map((category) => ({ url: `${SITE_URL}/blog/topic/${topicSlug(category)}` }));\n\n  const blogRoutes = posts.map((post) => ({
+  const topicSlug = (category) => String(category || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const topicRoutes = [...new Set(posts.map((post) => post.category).filter(Boolean))].map((category) => ({ url: `${SITE_URL}/blog/topic/${topicSlug(category)}` }));
+
+  const blogRoutes = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     ...(lastModified(post.updatedAt) ? { lastModified: lastModified(post.updatedAt) } : {})
   }));
