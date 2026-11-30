@@ -187,24 +187,38 @@ const starterServicesData = [
     seoKeywords: "ITR filing Chennai, income tax return filing, documents required for ITR filing, online ITR filing help"
   }),
   baseService({ name: "MSME Registration", slug: "msme-registration", category: "Business Registration", isFeatured: true, sortOrder: 5,
-    shortDescription: "Udyam registration for small and medium enterprises.",
-    fullDescription: "Udyam registration formally recognises eligible micro, small and medium enterprises and can help them access applicable schemes and benefits.",
-    benefits: ["Access relevant MSME schemes", "Support for business finance", "Recognition for your enterprise"], relatedServiceSlugs: ["gem-registration"] }),
+    shortDescription: "Udyam (MSME) registration document support for eligible micro, small and medium businesses in India.",
+    fullDescription: "Udyam Registration is the Government of India's online recognition process for eligible micro, small and medium enterprises. The appropriate classification depends on the applicable investment and turnover criteria and information linked to the enterprise. FileFast helps applicants organise Aadhaar-linked details, PAN, business activity, bank and enterprise information, review application inputs and coordinate the registration workflow. Eligibility and final classification are determined under current MSME rules and portal validation.",
+    benefits: ["Access relevant MSME schemes", "Support for business finance", "Recognition for your enterprise"], relatedServiceSlugs: ["gem-registration"],
+    faqs: [
+      { question: "Who can apply for Udyam Registration?", answer: "Eligible micro, small and medium enterprises may apply subject to current MSME classification and portal requirements." },
+      { question: "Is Udyam the same as GST registration?", answer: "No. Udyam is MSME recognition; GST registration is a separate indirect-tax registration." },
+      { question: "What information is generally needed?", answer: "Prepare Aadhaar-linked applicant details, PAN, business activity, address, bank and enterprise information. The live Udyam portal determines the required fields." },
+      { question: "Does Udyam registration have a government fee?", answer: "The official Udyam portal provides registration without a government registration fee. Distinguish optional professional assistance fees from government charges." }
+    ],
+  }),
   baseService({ name: "FSSAI Registration", slug: "fssai-registration", category: "Licenses", isFeatured: true, sortOrder: 6,
-    shortDescription: "Food-business registration and licence application support.",
-    fullDescription: "Food businesses may need an FSSAI registration or licence depending on their scale and activity. FileFast helps identify the appropriate application and prepare it correctly.",
-    benefits: ["Meet food-safety registration requirements", "Build customer confidence", "Guidance on the right licence category"], relatedServiceSlugs: ["gst-registration"] }),
+    shortDescription: "FSSAI registration and food-licence application support for eligible restaurants, cloud kitchens, retailers and food businesses.",
+    fullDescription: "Food businesses in India must review the applicable FSSAI registration or licensing category for their actual activity, premises and scale. Restaurants, cloud kitchens, manufacturers, retailers, caterers and storage operators may have different application requirements. FileFast helps identify the relevant kind of business, organise applicant and premises records, prepare the document checklist and coordinate the FoSCoS application workflow. The correct category and approval depend on current FSSAI eligibility rules and authority review.",
+    benefits: ["Meet food-safety registration requirements", "Build customer confidence", "Guidance on the right licence category"], relatedServiceSlugs: ["gst-registration"],
+    faqs: [
+      { question: "Who needs FSSAI registration or a licence?", answer: "Food business operators generally need the applicable FSSAI registration or licence. The category depends on activity, capacity, premises and current FoSCoS criteria." },
+      { question: "Can a cloud kitchen apply?", answer: "A cloud kitchen is a food business activity and should check the appropriate FoSCoS category for its operations and premises." },
+      { question: "What documents are usually needed?", answer: "Prepare applicant identity and entity details, premises address evidence, business activity and category information, plus records shown in the current FoSCoS checklist." },
+      { question: "Does FSSAI replace a trade licence or GST registration?", answer: "No. Food-safety licensing, local permissions and GST are separate requirements and must be reviewed individually." }
+    ],
+  }),
   baseService({ name: "TDS Return Filing", slug: "tds-return-filing", category: "Compliance Services", sortOrder: 7,
     shortDescription: "TDS/TCS compliance, return preparation and correction support for businesses and employers.",
-    fullDescription: "We review TDS deductions and challans, prepare the applicable quarterly statements under the FY 2025-26 or Tax Year 2026-27 form regime, support corrections and help track filing acknowledgements and certificates.",
+    fullDescription: "Tax deducted at source (TDS) returns report applicable deductions, deductee details, challan references and tax payments for the relevant quarter. FileFast helps deductors organise payroll or vendor-payment data, map applicable return information, review PAN and challan details, reconcile deposited tax with the statement and prepare the filing workflow for the relevant form. The correct form, deduction section, rate, due date and correction route depend on the payment type, deductor and tax period.",
     benefits: ["Timely compliance", "Clear deduction reporting", "Support with filing acknowledgements"], relatedServiceSlugs: ["itr-filing"] }),
   baseService({ name: "Import Export Code (IEC) Registration", slug: "iec-registration", category: "Licenses", sortOrder: 8,
-    shortDescription: "IEC application support for importers and exporters.",
-    fullDescription: "An Import Export Code is generally required for businesses undertaking import or export activities. We assist with the application and documentation process.",
+    shortDescription: "DGFT Importer Exporter Code application support for eligible businesses planning imports or exports.",
+    fullDescription: "The Importer Exporter Code (IEC) is issued through the Directorate General of Foreign Trade (DGFT) and is generally required for specified import and export activities, subject to applicable exemptions and rules. FileFast helps businesses organise PAN-linked entity details, address and bank information, authorised-person records and application inputs before coordinating the DGFT portal process. Applicants should verify their activity, existing IEC status and current DGFT requirements before applying or updating details.",
     benefits: ["Begin international trade formalities", "Guidance on documentation", "Online application support"], relatedServiceSlugs: ["gst-registration"] }),
   baseService({ name: "GeM Registration", slug: "gem-registration", category: "Digital Business Services", sortOrder: 9,
-    shortDescription: "Register your business on the Government e-Marketplace.",
-    fullDescription: "GeM registration helps eligible sellers participate in government procurement opportunities. FileFast supports profile setup and document preparation.",
+    shortDescription: "Government e-Marketplace seller onboarding assistance for eligible manufacturers, service providers and business sellers.",
+    fullDescription: "The Government e-Marketplace (GeM) is an online public procurement platform used by government buyers and registered sellers. Seller onboarding requires accurate entity, tax, bank, authorised-user and product or service information. FileFast helps businesses organise registration inputs, review profile consistency and prepare catalogue or service details for the onboarding workflow. Seller eligibility, category access, certifications, bid participation and order awards remain subject to GeM rules and buyer requirements.",
     benefits: ["Reach government buyers", "Assistance with seller registration", "Guidance through the onboarding process"], relatedServiceSlugs: ["msme-registration"] }),
 
   baseService({
@@ -1435,12 +1449,12 @@ const starterBlogPostsBase = [
     category: "GST Services",
     sortOrder: 20,
     shortDescription: "Support for eligible GST registration cancellation, pending compliance review and final-return planning.",
-    fullDescription: "Assistance with reviewing the cancellation reason, effective date, pending returns, tax liabilities and supporting records before preparing the prescribed online application. Cancellation is subject to GST law and department processing.",
+    fullDescription: "GST registration cancellation requires a review of the reason for closure, pending return obligations, tax dues, stock or capital-goods implications and the correct portal process. FileFast helps organise closure facts, check available return and ledger records, prepare supporting documents and coordinate the application workflow. Where a final return is required, GSTR-10 applicability and the statutory due date should be assessed separately. Stopping business activity alone does not cancel a GST registration; the portal order and remaining obligations must be checked.",
     benefits: ["Review cancellation eligibility and grounds", "Identify pending returns and ledger issues", "Organise supporting documents", "Plan applicable final-return compliance"],
     requiredDocuments: ["GSTIN and registration certificate", "Reason and proposed effective date", "Latest returns and electronic ledger details", "Stock and capital-goods information where relevant", "Business closure or transfer evidence where applicable"],
     pricingInfo: "Professional assistance fee from ₹799. Final scope depends on pending returns, liabilities and department notices.",
-    metaTitle: "GST Registration Cancellation Online | FileFast Global",
-    metaDescription: "Get GST cancellation assistance with pending return checks, supporting documents and GSTR-10 final-return guidance in India."
+    metaTitle: "GST Registration Cancellation & GSTR-10 Support | FileFast",
+    metaDescription: "Review GST cancellation documents, pending return status, tax liabilities and GSTR-10 requirements before coordinating a cancellation application."
   }),
   baseService({
     name: "GST Notice Reply & REG-17 Response",
@@ -1448,12 +1462,12 @@ const starterBlogPostsBase = [
     category: "GST Services",
     sortOrder: 21,
     shortDescription: "Document-led assistance for GST notices, REG-17 cancellation notices and portal clarification replies.",
-    fullDescription: "We review the notice, relevant return periods, registration details and supporting evidence before preparing a response for client review. Complex disputes, hearings and legal representation require a separately agreed specialist scope.",
+    fullDescription: "A GST notice should be reviewed by its reference number, legal provision, issue date, response deadline and the exact information requested. FileFast helps clients organise the notice, registration profile, return acknowledgements, invoices, payment records and supporting evidence into a response file. The response should address each query with accurate facts and relevant documents. Complex disputes, hearings, appeals or legal interpretation may require an appropriately qualified GST professional or advocate; no outcome or restoration is guaranteed.",
     benefits: ["Understand the notice and response deadline", "Prepare a document checklist", "Organise supporting reconciliations", "Draft a factual response for approval"],
     requiredDocuments: ["Complete notice and annexures", "GST registration and return copies", "Relevant invoices and ledgers", "Previous replies and acknowledgements", "Supporting evidence for the facts stated"],
     pricingInfo: "Custom quotation after reviewing the notice, deadline, tax period and complexity.",
     metaTitle: "GST Notice Reply & REG-17 Response Assistance | FileFast",
-    metaDescription: "Get help reviewing GST notices and preparing evidence-based REG-17 or portal clarification responses."
+    metaDescription: "Organise GST notices, portal communications, return history and supporting evidence for a structured response review with FileFast Global."
   }),
   baseService({
     name: "QRMP Scheme & GST Return Support",
@@ -1461,12 +1475,12 @@ const starterBlogPostsBase = [
     category: "GST Services",
     sortOrder: 22,
     shortDescription: "Check QRMP eligibility, switch from monthly to quarterly GSTR-1 and GSTR-3B where permitted, and plan monthly tax payments.",
-    fullDescription: "Support to assess whether the QRMP scheme may be available, review business needs and organise the prescribed portal election and return/payment process. Eligibility and due dates must be verified for the relevant period.",
+    fullDescription: "The Quarterly Return Monthly Payment (QRMP) scheme allows eligible registered taxpayers to furnish specified GST returns quarterly while making tax payments monthly. Before opting in, review aggregate turnover eligibility, GSTIN status, return-filing history, portal availability and the relevant tax period. FileFast helps organise eligibility information, review the monthly payment workflow, identify when the Invoice Furnishing Facility (IFF) may be useful and coordinate the quarterly GSTR-1 and GSTR-3B process. Current portal rules and notifications determine eligibility and available options.",
     benefits: ["Review scheme eligibility", "Understand monthly payment options", "Plan quarterly GSTR-1 and GSTR-3B", "Organise invoice furnishing and records"],
     requiredDocuments: ["GSTIN", "Recent turnover and return details", "Sales and purchase records", "Existing scheme status"],
     pricingInfo: "Professional assistance from ₹299; return filing is charged separately where applicable.",
-    metaTitle: "GST QRMP Scheme Support & Quarterly Return Filing | FileFast",
-    metaDescription: "Switch eligible GST returns from monthly to quarterly with QRMP guidance. Review the ₹5 crore PAN-based limit, portal opt-in window, IFF and monthly payments.",
+    metaTitle: "GST QRMP Scheme Eligibility & Quarterly Return Support | FileFast",
+    metaDescription: "Review QRMP eligibility, monthly tax payment options, IFF requirements and quarterly GSTR-1 and GSTR-3B workflows with FileFast.",
   }),
   baseService({
     name: "CMP-08 & Composition Scheme Returns",
@@ -1474,12 +1488,12 @@ const starterBlogPostsBase = [
     category: "GST Services",
     sortOrder: 23,
     shortDescription: "CMP-08 statement preparation and composition-scheme compliance support.",
-    fullDescription: "Assistance for eligible composition taxpayers to organise turnover, tax payable and applicable records for CMP-08 and related annual compliance. Confirm scheme eligibility and current rules before filing.",
+    fullDescription: "Form CMP-08 is used by eligible composition taxpayers to declare self-assessed tax payable for the relevant quarter. Preparation requires a review of turnover, outward supplies, applicable tax computation, inward supplies liable to reverse charge where relevant and payment records. FileFast helps organise quarterly sales and purchase information, review the working and coordinate the portal filing workflow. Eligibility for the composition scheme, restrictions and applicable rates must be checked against current GST law and the taxpayer's business facts.",
     benefits: ["Organise quarterly turnover", "Review applicable tax calculation", "Check composition scheme records", "Prepare filing working papers"],
     requiredDocuments: ["GSTIN and composition status", "Sales register", "Purchase records", "Previous CMP-08 and annual return"],
     pricingInfo: "Professional fee from ₹299 per statement for basic records; additional work quoted separately.",
-    metaTitle: "CMP-08 Filing & Composition Scheme GST Returns | FileFast",
-    metaDescription: "Get CMP-08 filing support and composition scheme GST compliance assistance for eligible businesses."
+    metaTitle: "CMP-08 Filing & GST Composition Scheme Return Support | FileFast",
+    metaDescription: "Prepare CMP-08 quarterly statements with turnover, tax and payment records for eligible GST composition taxpayers."
   }),
   baseService({
     name: "GSTR-4 Annual Return",
@@ -1487,12 +1501,12 @@ const starterBlogPostsBase = [
     category: "GST Services",
     sortOrder: 24,
     shortDescription: "Annual GSTR-4 preparation and filing assistance for eligible composition taxpayers.",
-    fullDescription: "Support to organise annual composition turnover, inward supplies, tax paid and related details for the applicable GSTR-4 annual return. Final reporting depends on the taxpayer's records and current form instructions.",
+    fullDescription: "GSTR-4 is the annual return applicable to eligible taxpayers under the GST composition scheme, subject to rules for the relevant financial year. Preparation should reconcile quarterly CMP-08 statements with annual turnover, tax paid, inward-supply details and other required disclosures. FileFast helps organise books, quarterly acknowledgements, tax-payment records and supporting schedules before coordinating the annual-return workflow. Applicability, due dates and required tables must be verified for the relevant year.",
     benefits: ["Compile annual composition records", "Reconcile CMP-08 statements", "Review tax and inward supply details", "Prepare filing checklist"],
     requiredDocuments: ["GSTIN and financial year", "Sales and purchase summaries", "CMP-08 acknowledgements", "Books and tax payment details"],
     pricingInfo: "Professional fee from ₹499 for basic records; complex reconciliation is quoted separately.",
-    metaTitle: "GSTR-4 Annual Return Filing for Composition Dealers | FileFast",
-    metaDescription: "Prepare GSTR-4 annual return with CMP-08 reconciliation and document review for eligible composition taxpayers."
+    metaTitle: "GSTR-4 Annual Return Filing for GST Composition Taxpayers | FileFast",
+    metaDescription: "Prepare the GSTR-4 annual return with CMP-08, turnover, tax-payment and supporting-record reconciliation for eligible composition taxpayers."
   }),
   baseService({
     name: "GSTR-10 Final Return",
@@ -1500,12 +1514,12 @@ const starterBlogPostsBase = [
     category: "GST Services",
     sortOrder: 25,
     shortDescription: "GSTR-10 final return assistance after GST cancellation, including due-date review, closing stock, capital-goods and liability reconciliation.",
-    fullDescription: "Assistance with reviewing cancellation details, stock and capital-goods information, tax liability and records needed for the final return. Applicability and due date depend on the cancellation order and current GST rules.",
+    fullDescription: "GSTR-10 is the final return that may be required after cancellation or surrender of GST registration, subject to statutory exclusions. Preparation involves checking the effective cancellation date, cancellation order, last filed returns, closing stock of inputs and capital goods, applicable tax or credit reversal computation and electronic ledger balances. FileFast helps assemble the records and coordinate the final-return workflow. The filing deadline is generally linked to the cancellation date or cancellation order, so the exact statutory due date must be verified for the case.",
     benefits: ["Review cancellation order and date", "Check pending returns and liability", "Organise stock and capital-goods records", "Prepare final-return working papers"],
     requiredDocuments: ["GST cancellation order", "GSTIN and last filed returns", "Stock and capital-goods statement", "Tax payment and ledger details"],
     pricingInfo: "Professional fee from ₹999 for basic records; additional reconciliation and notice work is separate.",
-    metaTitle: "GSTR-10 Final Return Filing Assistance | FileFast Global",
-    metaDescription: "Prepare GSTR-10 after GST cancellation. Review the three-month due-date rule, closing stock, capital goods, ledgers and final-return documents with FileFast.",
+    metaTitle: "GSTR-10 Final Return After GST Cancellation | FileFast",
+    metaDescription: "Prepare GSTR-10 after GST registration cancellation with closing-stock, capital-goods, ledger and cancellation-order record checks.",
   }),
   baseService({
     name: "GST Annual Return GSTR-9",
@@ -1513,12 +1527,12 @@ const starterBlogPostsBase = [
     category: "GST Services",
     sortOrder: 26,
     shortDescription: "Annual GST return preparation and reconciliation support for eligible registered taxpayers.",
-    fullDescription: "Assistance with annual turnover, tax paid, ITC and return-to-books reconciliation for GSTR-9 where applicable. Applicability, exemptions and reporting requirements should be checked for the financial year.",
+    fullDescription: "GSTR-9 is an annual GST return for taxpayers to whom the form applies for the relevant financial year. A reliable preparation process compares annual books with GSTR-1, GSTR-3B, input-tax-credit records, amendments, credit notes, tax payments and other required disclosures. FileFast helps organise year-wise ledgers and return data, identify differences for review and prepare a reconciliation working before filing. Applicability, exemptions, optional fields and due dates can change by financial year and should be confirmed against current notifications and portal instructions.",
     benefits: ["Compare annual books and GST returns", "Review outward supply and ITC summaries", "Identify differences for client review", "Prepare annual return working papers"],
     requiredDocuments: ["GSTR-1 and GSTR-3B for the year", "Audited or final books where available", "GSTR-2B and purchase register", "Credit/debit notes and adjustments"],
     pricingInfo: "Professional fee from ₹1,499 for basic scope; reconciliation complexity and turnover affect the final quote.",
     metaTitle: "GSTR-9 Annual GST Return Filing & Reconciliation | FileFast",
-    metaDescription: "GSTR-9 annual return assistance with turnover, ITC and GST return reconciliation for eligible businesses."
+    metaDescription: "Review annual turnover, outward supplies, input tax credit and tax payments for GSTR-9 preparation and reconciliation with FileFast Global."
   }),
   baseService({
     name: "TCS Return Filing & Reconciliation",
@@ -1526,12 +1540,12 @@ const starterBlogPostsBase = [
     category: "Income Tax Services",
     sortOrder: 27,
     shortDescription: "Quarterly TCS statement preparation and reconciliation support for eligible collectors.",
-    fullDescription: "Assistance to organise collection records, challans, buyer details and applicable TCS sections before preparing the relevant quarterly statement. Applicability and rates depend on transaction type and current income-tax law.",
+    fullDescription: "Tax collected at source (TCS) obligations depend on the nature of the transaction, seller or collector and applicable provisions of the Income-tax Act for the relevant period. FileFast helps organise buyer-wise collection data, PAN details, challan references, payment dates and prior statements for the applicable TCS return workflow. The correct section, rate, threshold, form and due date must be confirmed for the transaction and tax period. Marketplace TCS under GST is a separate mechanism and should not be confused with income-tax TCS.",
     benefits: ["Review TCS applicability", "Reconcile collections and challans", "Validate buyer and PAN details", "Prepare quarterly statement records"],
     requiredDocuments: ["TAN and collector details", "Collection ledger and invoices", "Challan details", "Buyer PAN and transaction information", "Prior statements and correction history"],
     pricingInfo: "Professional fee from ₹999 per basic quarterly statement; deductee volume and correction work affect the quote.",
-    metaTitle: "TCS Return Filing & Reconciliation Services | FileFast",
-    metaDescription: "Get TCS return preparation and challan reconciliation support for eligible businesses in India."
+    metaTitle: "TCS Return Filing & Quarterly Reconciliation Support | FileFast",
+    metaDescription: "Organise TCS collection, challan and buyer-level records for quarterly statement preparation and reconciliation with FileFast Global."
   }),
   baseService({
     name: "Trade Licence Assistance",
@@ -1539,12 +1553,12 @@ const starterBlogPostsBase = [
     category: "Licenses",
     sortOrder: 28,
     shortDescription: "Application support for applicable municipal trade licences and local business permissions.",
-    fullDescription: "We help identify the relevant local authority workflow, organise premises and business information and prepare application documents. Requirements and fees vary by municipality, activity and premises.",
+    fullDescription: "A trade licence or local business permission may be required depending on the activity, premises and jurisdiction. Requirements can differ between the Greater Chennai Corporation and other municipal or local authorities in Tamil Nadu. FileFast helps businesses identify the relevant local-body application route, organise occupancy and address records, describe the business activity and prepare the supporting document set. The authority decides eligibility, fees, inspection requirements, conditions and approval; an FSSAI or GST registration does not automatically replace a local trade licence.",
     benefits: ["Identify local licence requirements", "Prepare business and premises details", "Organise supporting documents", "Track application status where available"],
     requiredDocuments: ["Business constitution and PAN", "Premises address proof", "Owner consent or lease where relevant", "Business activity and premises details", "Local authority forms and declarations"],
     pricingInfo: "Professional assistance from ₹1,499; municipal/statutory charges are additional and depend on location and activity.",
     metaTitle: "Trade Licence Application Assistance in Chennai | FileFast",
-    metaDescription: "Get trade licence application support in Chennai with premises document checks and local authority requirements."
+    metaDescription: "Prepare trade licence application records with business activity, premises and local-body document checks for eligible Chennai businesses."
   }),
   baseService({
     name: "Payroll & Salary Compliance",
@@ -1565,12 +1579,12 @@ const starterBlogPostsBase = [
     category: "Compliance Services",
     sortOrder: 30,
     shortDescription: "Annual ROC filing coordination and document preparation support for eligible companies and LLPs.",
-    fullDescription: "Assistance with collecting annual financial and corporate records, preparing filing checklists and coordinating applicable MCA annual forms with the appropriate authorised professional. Fees depend on entity type, filing status and overdue events.",
+    fullDescription: "Companies and LLPs have annual and event-based filing obligations under the Companies Act, LLP Act and MCA rules. Required forms, financial statements, annual returns, auditor information, statutory registers and due dates depend on entity type, financial year and corporate events. FileFast helps organise the compliance calendar, collect records and coordinate the agreed filing workflow with the appropriate professional where certification or regulated practice is required. Filing responsibility and statutory deadlines remain with the entity and its authorised officers.",
     benefits: ["Annual compliance checklist", "Collect financial and board records", "Identify applicable MCA forms", "Coordinate filing and acknowledgement records"],
     requiredDocuments: ["Company/LLP master data", "Financial statements and audit reports", "Board and shareholder/partner records", "Director/partner KYC", "Prior MCA filing acknowledgements"],
     pricingInfo: "Professional assistance from ₹4,999 for basic annual scope; government fees, additional forms and overdue work are extra.",
-    metaTitle: "ROC Annual Filing & MCA Compliance Support | FileFast",
-    metaDescription: "Get ROC annual filing coordination and MCA compliance document support for companies and LLPs."
+    metaTitle: "ROC Annual Filing & MCA Compliance Support for Companies | FileFast",
+    metaDescription: "Organise company and LLP annual filing records, financial statements, statutory registers and MCA form information with FileFast Global."
   }),
   baseService({
     name: "Quick Commerce & Marketplace Seller Onboarding",
@@ -1578,12 +1592,12 @@ const starterBlogPostsBase = [
     category: "Digital Business Services",
     sortOrder: 31,
     shortDescription: "Document and catalogue preparation support for eligible sellers onboarding to online marketplaces and quick-commerce platforms.",
-    fullDescription: "Support to organise business, tax, bank, product and catalogue information for seller onboarding. Platform eligibility, category approvals and account activation are controlled by each marketplace and cannot be guaranteed.",
+    fullDescription: "Quick-commerce and online marketplace onboarding usually requires a consistent business profile, product catalogue, tax and bank information, brand or authorisation records and category-specific compliance documents. FileFast helps sellers organise the application pack, prepare product and catalogue information and coordinate the agreed onboarding workflow for platforms such as Blinkit, Swiggy Instamart and other marketplaces. Platform eligibility, commercial terms, serviceability, listing approval and activation are controlled by each platform and cannot be guaranteed.",
     benefits: ["Seller document checklist", "GST and bank detail review", "Product and catalogue data organisation", "Application follow-up support within agreed scope"],
     requiredDocuments: ["PAN and business constitution", "GSTIN where applicable", "Bank proof and cancelled cheque", "Brand authorisation where applicable", "Product catalogue, images and category details"],
     pricingInfo: "Custom quote based on platform, product count, catalogue readiness and onboarding scope.",
-    metaTitle: "Amazon, Marketplace & Quick Commerce Seller Onboarding | FileFast",
-    metaDescription: "Get seller onboarding support for marketplace and quick-commerce platforms, including document and catalogue preparation."
+    metaTitle: "Quick Commerce Seller Onboarding & Marketplace Listing Support | FileFast",
+    metaDescription: "Prepare seller onboarding documents, catalogue information and compliance records for eligible quick-commerce and online marketplace applications."
   }),
   {
     _id: "starter-blog-gst-input-tax-credit-reconciliation-guide",
