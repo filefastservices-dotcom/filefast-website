@@ -20,10 +20,10 @@ if (starterStart < 0 || starterEnd < 0) throw new Error("Starter blog catalogue 
 const starterSource = starterFile.slice(starterStart, starterEnd);
 const starterSlugs = [...starterSource.matchAll(/"slug":\s*"([^"]+)"/g)].map((match) => match[1]);
 const servicesStart = starterFile.indexOf("const starterServicesData = [");
-const servicesEnd = starterFile.indexOf("\\n];", servicesStart);
+const servicesEnd = starterFile.indexOf("\n];", servicesStart);
 if (servicesStart < 0 || servicesEnd < 0) throw new Error("Starter service catalogue could not be read");
 const servicesSource = starterFile.slice(servicesStart, servicesEnd);
-const serviceSlugs = new Set([...servicesSource.matchAll(/slug:\\s*"([^"]+)"/g)].map((match) => match[1]));
+const serviceSlugs = new Set([...servicesSource.matchAll(/slug:\s*"([^"]+)"/g)].map((match) => match[1]));
 const blogPageFile = fs.readFileSync("src/app/blog/[slug]/page.js", "utf8");
 const blogLinks = [...blogPageFile.matchAll(/href:\\s*"\\/blog\\/([^"]+)"/g)].map((match) => match[1]);
 const missingBlogLinks = [...new Set(blogLinks.filter((slug) => !allSlugs.includes(slug)))];
@@ -37,6 +37,11 @@ const editorialPosts = [...legacyPosts, ...expandedPosts];
 const allSlugs = [...starterSlugs, ...editorialPosts.map((post) => post.slug)];
 const failures = [];
 const slugs = new Set();
+const missingBlogLinks = [...new Set(blogLinks.filter((slug) => !allSlugs.includes(slug)))];
+const serviceLinks = [...blogPageFile.matchAll(/href:\s*"\\/services\\/([^"]+)"/g)].map((match) => match[1]);
+const missingServiceLinks = [...new Set(serviceLinks.filter((slug) => !serviceSlugs.has(slug)))];
+if (missingBlogLinks.length) failures.push("Broken internal blog links: " + missingBlogLinks.join(", "));
+if (missingServiceLinks.length) failures.push("Broken internal service links: " + missingServiceLinks.join(", "));
 
 if (allSlugs.length < 100) failures.push("The public starter catalogue must contain at least 100 articles.");
 for (const slug of allSlugs) {
