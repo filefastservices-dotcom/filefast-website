@@ -14,7 +14,7 @@ export const metadata = {
 const services = [
   { title: "GST registration", description: "Application preparation and document checks for eligible businesses.", href: "/services/gst-registration" },
   { title: "GST return filing", description: "GSTR-1, GSTR-3B and applicable periodic return support.", href: "/services/gstr-1-filing" },
-  { title: "GST ITC reconciliation", description: "Compare purchase records with available GST data and identify exceptions.", href: "/blog/gst-input-tax-credit-reconciliation-guide" },
+  { title: "GST ITC reconciliation", description: "Compare purchase records with available GST data and identify exceptions.", href: "/blog/gst-input-tax-credit-checklist" },
   { title: "Income tax return filing", description: "ITR preparation support based on income sources and available records.", href: "/services/itr-filing" },
   { title: "TDS return filing", description: "TDS working, return preparation and reconciliation support.", href: "/services/tds-return-filing" },
   { title: "Income-tax notice support", description: "Organise notices, deadlines and supporting documents for review.", href: "/services/income-tax-notice-response" },
