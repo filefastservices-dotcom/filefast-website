@@ -104,7 +104,7 @@ export default function AdminLeadsPage() {
           <h1 className="font-display text-2xl font-semibold text-navy">Lead pipeline & database</h1>
           <p className="mt-1 text-sm text-navy/60">Track enquiries across the full database with search, campaign filters, status, priority, private notes and follow-up dates.</p>
         </div>
-        <div className="flex flex-wrap gap-2"><a href="/api/leads/export" className="btn-navy-outline text-xs">Export leads CSV</a><a href="/api/leads/google-ads-export" className="btn-gold text-xs">Export opted-in ad conversions</a></div>
+        <div className="flex flex-wrap gap-2"><a href={`/api/leads/export?${new URLSearchParams(Object.entries(filters).filter(([, value]) => value)).toString()}`} className="btn-navy-outline text-xs">Export filtered leads CSV (up to 5,000)</a><a href="/api/leads/google-ads-export" className="btn-gold text-xs">Export opted-in ad conversions</a></div>
       </div>
 
       <p className="mt-4 text-xs text-navy/50">Status totals below reflect the currently loaded page; use filters and pagination to review the full database.</p>
