@@ -25,7 +25,7 @@ function TaskGroup({ title, description, leads, tone }) {
                 <span className="mr-1 text-xs font-medium text-navy/60">{lead.followUpAt ? new Date(lead.followUpAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : ""}</span>
                 <a href={`tel:${lead.mobile}`} className="rounded bg-navy px-3 py-2 text-xs font-semibold text-white">Call</a>
                 <a
-                  href={`https://wa.me/${String(lead.mobile || "").replace(/\\D/g, "").length === 10 ? "91" : ""}${String(lead.mobile || "").replace(/\\D/g, "")}?text=${encodeURIComponent("Hello " + lead.name + ", this is FileFast – Global Tax Compliance. We are following up on your " + (lead.serviceInterested || "service") + " enquiry. Please let us know a convenient time to assist you.")}`}
+                  href={`https://wa.me/${String(lead.mobile || "").replace(/\D/g, "").length === 10 ? "91" : ""}${String(lead.mobile || "").replace(/\D/g, "")}?text=${encodeURIComponent("Hello " + lead.name + ", this is FileFast – Global Tax Compliance. We are following up on your " + (lead.serviceInterested || "service") + " enquiry. Please let us know a convenient time to assist you.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800"
