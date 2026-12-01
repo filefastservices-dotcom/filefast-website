@@ -13,6 +13,44 @@ export default async function NewBlogPage({ searchParams }) {
   const sourceList = typeof params?.sources === "string" ? params.sources.split(/\r?\n/).filter((value) => value.startsWith("https://")) : [];
   const source = typeof params?.source === "string" && params.source.startsWith("https://") ? params.source : "";
   const sourceReferences = sourceList.length ? sourceList.join("\n") : source;
+  const relatedKeywords = typeof params?.relatedKeywords === "string"
+    ? [...new Set(params.relatedKeywords.split(",").map((value) => value.trim()).filter(Boolean))].slice(0, 20)
+    : [];
+  const outlineItems = typeof params?.outline === "string"
+    ? params.outline.split(/\r?\n/).map((value) => value.trim()).filter(Boolean).slice(0, 12)
+    : [];
+  const readerQuestion = typeof params?.readerQuestion === "string" ? params.readerQuestion.slice(0, 300) : "";
+  const targetAudience = typeof params?.audience === "string" ? params.audience.slice(0, 160) : "";
+  const editorialAngle = typeof params?.angle === "string" ? params.angle.slice(0, 160) : "";
+  const topicFocus = typeof params?.topicFocus === "string" ? params.topicFocus.slice(0, 300) : "";
+  const excerpt = typeof params?.excerpt === "string" ? params.excerpt.slice(0, 150) : "";
+  const assignedOutline = outlineItems.length
+    ? [
+        "# " + title,
+        "",
+        "## Introduction and reader outcome",
+        readerQuestion ? "Reader question: " + readerQuestion : "Explain the specific problem this article solves and what the reader should be able to do after reading.",
+        targetAudience ? "Intended audience: " + targetAudience : "",
+        editorialAngle ? "Editorial angle: " + editorialAngle : "",
+        topicFocus ? "Topic focus: " + topicFocus : "",
+        "",
+        ...outlineItems.flatMap((item, index) => [
+          "## Section " + (index + 1),
+          item,
+          "",
+          "Write an original, topic-specific explanation. Identify the applicable jurisdiction and period, distinguish verified rules from assumptions, include a practical example where useful, and cite the official source supporting any legal or tax statement.",
+          ""
+        ]),
+        "## How FileFast Global can help",
+        "Describe only services relevant to this topic, define the agreed scope and explain client approval responsibilities.",
+        "",
+        "## Official references and publication review",
+        "Add exact official laws, notifications, portal manuals or authority pages. Explain which claims each source supports and record the date checked.",
+        "",
+        "Disclaimer: General educational information only. Confirm current law and the facts applicable to the reader before acting."
+      ].filter(Boolean).join("\n")
+    : null;
+
   const outline = [
     "# Introduction and reader outcome",
     "",
@@ -54,7 +92,8 @@ export default async function NewBlogPage({ searchParams }) {
     category,
     primaryKeyword,
     excerpt: `Practical ${category.toLowerCase()} guidance covering key facts, records, review steps and official requirements.`.slice(0, 150),
-    content: outline,
+    content: assignedOutline || outline,
+    seoKeywords: relatedKeywords,
     featuredImageUrl: "",
     metaTitle: title.slice(0, 60),
     metaDescription: `A practical guide to ${primaryKeyword || title.toLowerCase()}. Prepare records, review current official instructions and understand the next steps.`.slice(0, 160),
@@ -68,7 +107,7 @@ export default async function NewBlogPage({ searchParams }) {
       <h1 className="mt-1 font-display text-2xl font-semibold text-navy">{title ? "Create editorial draft" : "Write New Blog Post"}</h1>
       <p className="mt-1 max-w-3xl text-sm leading-6 text-navy/60">
         {title
-          ? "This article is prefilled from an unpublished editorial brief. Replace the outline with original, researched content and verify official sources before publishing."
+          ? "This article is prefilled from an unpublished editorial assignment. The brief outline and related keywords are loaded below; replace the scaffold with original, researched content and verify official sources before publishing."
           : "Write a useful, source-backed guide. New posts are saved as unpublished drafts by default."}
       </p>
       {title ? <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-900">
