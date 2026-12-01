@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { hasOfficialSourceReferences } from "@/lib/blogValidation";
 
 const CATEGORIES = [
   "GST", "GST Compliance", "GST Returns", "GST Reconciliation", "GST Refunds",
@@ -18,27 +19,6 @@ function toSlug(text) {
 
 function countWords(text = "") {
   return text.trim().split(/\s+/).filter(Boolean).length;
-}
-
-const OFFICIAL_HOST_SUFFIXES = [
-  "gov.in", "gov.uk", "gov", "gov.ae", "gov.au", "govt.nz", "gc.ca",
-  "gouv.fr", "europa.eu", "oecd.org", "ifrs.org", "fatf-gafi.org",
-  "fca.org.uk", "bis.org", "un.org"
-];
-
-function hasOfficialReference(text = "") {
-  return text.split(/\r?\n/).map((value) => value.trim()).filter(Boolean).some((value) => {
-    try {
-      const url = new URL(value);
-      const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
-      const trustedHost = OFFICIAL_HOST_SUFFIXES.some((suffix) =>
-        hostname === suffix || hostname.endsWith("." + suffix)
-      );
-      return url.protocol === "https:" && !url.username && !url.password && trustedHost;
-    } catch {
-      return false;
-    }
-  });
 }
 
 export default function BlogForm({ initialBlog, blogId }) {
@@ -63,7 +43,7 @@ export default function BlogForm({ initialBlog, blogId }) {
   const [showPreview, setShowPreview] = useState(false);
 
   const wordCount = useMemo(() => countWords(form.content), [form.content]);
-  const referenceReady = hasOfficialReference(form.sourceReferences);
+  const referenceReady = hasOfficialSourceReferences(form.sourceReferences);
   const legacyPublishedUnchanged = Boolean(
     initialBlog?.isPublished &&
     form.content === (initialBlog.content || "") &&
