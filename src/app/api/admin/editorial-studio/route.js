@@ -37,7 +37,7 @@ export async function GET(req) {
       if (!String(post.metaTitle || "").trim()) issues.push("Add a meta title");
       if (!String(post.metaDescription || "").trim()) issues.push("Write a meta description");
       if (!primaryKeyword) issues.push("Assign a primary keyword");
-      if (!String(post.sourceReferences || "").split(/\\r?\\n/).some((value) => { try { return new URL(value.trim()).protocol === "https:"; } catch { return false; } })) issues.push("Add an HTTPS source");
+      if (!String(post.sourceReferences || "").split(/\r?\n/).some((value) => { try { return new URL(value.trim()).protocol === "https:"; } catch { return false; } })) issues.push("Add an HTTPS source");
       if (words < 1000) issues.push(`Expand article by ${1000 - words} words`);
       return { id: String(post._id), title: post.title, slug: post.slug, isPublished: post.isPublished === true, wordCount: words, issues };
     });
@@ -106,6 +106,12 @@ export async function GET(req) {
           category: item.category || "Uncategorised",
           primaryKeyword: item.primaryKeyword || item.keyword || "",
           excerpt: item.excerpt || "",
+          relatedKeywords: Array.isArray(item.relatedKeywords) ? item.relatedKeywords : (Array.isArray(item.keywords) ? item.keywords : []),
+          targetAudience: item.targetAudience || "",
+          readerQuestion: item.readerQuestion || "",
+          editorialAngle: item.editorialAngle || "",
+          searchIntent: item.searchIntent || "",
+          topicFocus: item.topicFocus || "",
           editorialStatus: item.editorialStatus || (item.isPublished ? "published" : "draft"),
           isPublished: item.isPublished === true || item.published === true,
           currentWordCount,
