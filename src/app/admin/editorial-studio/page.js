@@ -76,6 +76,8 @@ export default function EditorialStudioPage() {
         <Metric label="Existing working drafts" value={summary.existingDrafts} note="Require expansion and review" />
         <Metric label="SEO keyword targets" value={summary.keywordTargets} note="Search volume not yet validated" />
         <Metric label="Published backlog records" value={summary.publishedItems} note="Editorial folder only" />
+        <Metric label="Drafts meeting 1,000 words" value={summary.draftsMeetingMinimum} note="Still require editorial and source review" />
+        <Metric label="Drafts needing expansion" value={summary.draftsNeedingExpansion} note="Below the 1,000-word minimum" />
       </section>
 
       <section className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
@@ -185,6 +187,8 @@ export default function EditorialStudioPage() {
             ["all", "All assignments"],
             ["briefs", "Long-form briefs"],
             ["drafts", "Working drafts"],
+            ["needs-expansion", "Needs expansion"],
+            ["review-queue", "Length + source ready"],
             ["published", "Published"]
           ].map(([value, label]) => (
             <button key={value} type="button" role="tab" aria-selected={status === value} onClick={() => chooseStatus(value)}
@@ -247,7 +251,13 @@ export default function EditorialStudioPage() {
                     <div className="h-full rounded-full bg-gold-dark" style={{ width: `${Math.min(100, item.currentWordCount / Math.max(1, item.targetWordCount) * 100)}%` }} />
                   </div>
                 </div>
-                <div><StatusBadge status={item.editorialStatus}/><p className="mt-2 text-[10px] text-navy/45">{item.needsOfficialSourceReview ? "Source review required" : "Source reviewed"}</p></div>
+                <div>
+                  <StatusBadge status={item.editorialStatus}/>
+                  <p className="mt-2 text-[10px] font-semibold text-navy/55">
+                    {item.editorialStatus === "brief" ? "Outline only · writing not started" : item.currentWordCount >= 1000 ? "1,000-word minimum met" : `Needs ${(1000 - item.currentWordCount).toLocaleString("en-IN")} more words`}
+                  </p>
+                  <p className="mt-1 text-[10px] text-navy/45">{item.needsOfficialSourceReview ? "Source review required" : "Source reviewed"}</p>
+                </div>
                 {item.outline?.length ? <details className="md:col-span-4">
                   <summary className="cursor-pointer text-xs font-semibold text-gold-dark">View article outline</summary>
                   <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-5 text-navy/70">{item.outline.map((line, index) => <li key={index}>{line}</li>)}</ol>
