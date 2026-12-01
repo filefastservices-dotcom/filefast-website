@@ -166,7 +166,9 @@ export async function GET(req) {
         blogLibrary: { total: blogRecords.length, published: blogRecords.filter((post) => post.isPublished).length, drafts: blogRecords.filter((post) => !post.isPublished).length, ...blogQuality },
         duplicatePrimaryKeywordGroups: duplicateKeywords.length,
         duplicateMetaTitleGroups: duplicateMetaTitles.length,
-        duplicateMetaDescriptionGroups: duplicateMetaDescriptions.length,\n        duplicateMetaTitles: duplicateMetaTitles.slice(0, 10),\n        duplicateMetaDescriptions: duplicateMetaDescriptions.slice(0, 10),
+        duplicateMetaDescriptionGroups: duplicateMetaDescriptions.length,
+        duplicateMetaTitles: duplicateMetaTitles.slice(0, 10),
+        duplicateMetaDescriptions: duplicateMetaDescriptions.slice(0, 10),
         duplicateKeywords,
         articlesNeedingAttention
       },
