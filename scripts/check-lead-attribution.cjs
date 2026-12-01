@@ -106,7 +106,7 @@ for (const token of ["Daily follow-up desk", "Overdue follow-ups", "Due today", 
   if (!followUpsPage.includes(token)) failures.push("Follow-up dashboard is missing expected feature or limitation: " + token);
 }
 const adminNav = read("src/app/admin/layout.js");
-if (!adminNav.includes('href:"/admin/follow-ups"')) failures.push("Admin navigation must include the follow-up desk.");
+if (!/href:\s*"\/admin\/follow-ups"/.test(adminNav)) failures.push("Admin navigation must include the follow-up desk.");
 const leadTracking = read("src/components/AnalyticsConsent.jsx");
 for (const token of ['contacted: "working_lead"', 'qualified: "qualify_lead"', 'converted: "close_convert_lead"', 'lost: "disqualify_lead"']) {
   if (!leadTracking.includes(token)) failures.push("GA4 lead-stage event mapping is missing: " + token);
