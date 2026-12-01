@@ -230,7 +230,9 @@ export default async function BlogPostPage({ params }) {
         <span aria-hidden="true"> / </span>
         <Link href="/blog" className="hover:text-gold-dark">Blog</Link>
         <span aria-hidden="true"> / </span>
-        <Link href={"/blog/topic/" + topicSlug} className="hover:text-gold-dark">{post.category}</Link>\n        <span aria-hidden="true"> / </span>\n        <span aria-current="page" className="text-navy/80">{post.title}</span>
+        <Link href={"/blog/topic/" + topicSlug} className="hover:text-gold-dark">{post.category}</Link>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page" className="text-navy/80">{post.title}</span>
       </nav>
       <p className="eyebrow">{post.category}</p>
 
