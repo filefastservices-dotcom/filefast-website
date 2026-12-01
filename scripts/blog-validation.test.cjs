@@ -71,14 +71,18 @@ test("publication quality gate rejects articles below 1,000 words", () => {
   assert.match(validateBlogPublication({ content, sourceReferences: "https://www.gst.gov.in/" }), /at least 1,000 words/);
 });
 
-test("publication quality gate accepts 1,000 words with an HTTPS source", () => {
+test("publication quality gate accepts 1,000 words with an official HTTPS source", () => {
   const content = Array.from({ length: 1000 }, () => "word").join(" ");
   assert.equal(validateBlogPublication({ content, sourceReferences: "https://www.gst.gov.in/" }), null);
+  assert.equal(validateBlogPublication({ content, sourceReferences: "https://cbic-gst.gov.in/gst-invoice-rules.html" }), null);
+  assert.equal(validateBlogPublication({ content, sourceReferences: "https://www.gov.uk/guidance" }), null);
 });
 
-test("publication quality gate requires an HTTPS source reference", () => {
+test("publication quality gate rejects non-HTTPS or untrusted source domains", () => {
   const content = Array.from({ length: 1000 }, () => "word").join(" ");
-  assert.match(validateBlogPublication({ content, sourceReferences: "http://example.com/source" }), /HTTPS official reference/);
+  assert.match(validateBlogPublication({ content, sourceReferences: "http://gst.gov.in/" }), /HTTPS official government/);
+  assert.match(validateBlogPublication({ content, sourceReferences: "https://example.com/source" }), /HTTPS official government/);
+  assert.match(validateBlogPublication({ content, sourceReferences: "https://gst.gov.in.example.com/source" }), /HTTPS official government/);
 });
 
 test("blog payload accepts primary keyword and source references", () => {
