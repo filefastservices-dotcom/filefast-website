@@ -41,7 +41,8 @@ export async function POST(req) {
           content: post.content,
           metaTitle: post.metaTitle,
           metaDescription: post.metaDescription,
-          isPublished: true
+          // Imported starter copy is a working draft; publication requires the long-form quality gate.
+          isPublished: false
         }
       },
       { upsert: true }
@@ -50,5 +51,5 @@ export async function POST(req) {
     else existing += 1;
   }
 
-  return NextResponse.json({ success: true, created, existing, total: selected.length });
+  return NextResponse.json({ success: true, created, existing, total: selected.length, status: "unpublished-drafts" });
 }
