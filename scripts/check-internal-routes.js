@@ -42,6 +42,8 @@ function routeExists(route) {
   const clean = route.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   if (appRoutes.has(clean)) return true;
   if (clean.startsWith("/services/")) return serviceSlugs.has(clean.slice("/services/".length));
+  if (clean === "/blog/topic" && fs.existsSync(path.join(appRoot, "blog", "topic", "[slug]", "page.js"))) return true;
+  if (clean.startsWith("/blog/topic/") && fs.existsSync(path.join(appRoot, "blog", "topic", "[slug]", "page.js"))) return true;
   if (clean.startsWith("/blog/")) return blogSlugs.has(clean.slice("/blog/".length));
   const asset = path.join(publicRoot, clean.replace(/^\//, ""));
   return fs.existsSync(asset) && fs.statSync(asset).isFile();
