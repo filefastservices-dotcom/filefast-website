@@ -127,7 +127,7 @@ const commandCentre = read("src/app/admin/command-centre/page.js");
 for (const token of ["Marketing & sales command centre", "Campaign enquiry performance", "Revenue by service", "Campaign ROI is not calculated"]) {
   if (!commandCentre.includes(token)) failures.push("Command centre missing feature or metric limitation: " + token);
 }
-if (!read("src/app/admin/layout.js").includes('href:"/admin/command-centre"')) failures.push("Admin navigation is missing the command centre.");
+if (!/href:\s*"\/admin\/command-centre"/.test(read("src/app/admin/layout.js"))) failures.push("Admin navigation is missing the command centre.");
 
 
 
