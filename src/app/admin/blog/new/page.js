@@ -119,7 +119,7 @@ export default async function NewBlogPage({ searchParams }) {
     slug,
     category,
     primaryKeyword,
-    excerpt: `Practical ${category.toLowerCase()} guidance covering key facts, records, review steps and official requirements.`.slice(0, 150),
+    excerpt: excerpt || `Practical ${category.toLowerCase()} guidance covering key facts, records, review steps and official requirements.`.slice(0, 150),
     content: (typeof editorialRecord?.content === "string" && editorialRecord.content.trim()) ? editorialRecord.content : (assignedOutline || outline),
     seoKeywords: relatedKeywords,
     featuredImageUrl: "",
