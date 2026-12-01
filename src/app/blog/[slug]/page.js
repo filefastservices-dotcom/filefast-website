@@ -134,9 +134,11 @@ function renderInline(text = "", keyPrefix = "inline") {
 }
 
 function renderContent(content = "") {
-  return String(content || "").split(/\r?\n/).map((line, index) => {
+  const lines = String(content || "").split(/\r?\n/);
+  const articleHeadingIndex = lines.findIndex((line) => line.trim().startsWith("# "));
+  return lines.map((line, index) => {
     const value = line.trim();
-    if (!value) return null;
+    if (index === articleHeadingIndex || !value) return null;
     if (value.startsWith("### ")) {
       return <h3 key={index} className="mb-2 mt-6 font-display text-lg font-semibold text-navy">{renderInline(value.slice(4), `h3-${index}`)}</h3>;
     }
