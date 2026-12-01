@@ -38,7 +38,8 @@ export default function BlogForm({ initialBlog, blogId }) {
     featuredImageUrl: initialBlog?.featuredImageUrl || "",
     metaTitle: initialBlog?.metaTitle || "",
     metaDescription: initialBlog?.metaDescription || "",
-    primaryKeyword: initialBlog?.primaryKeyword || "",\n    seoKeywords: Array.isArray(initialBlog?.seoKeywords) ? initialBlog.seoKeywords.join(", ") : "",
+    primaryKeyword: initialBlog?.primaryKeyword || "",
+    seoKeywords: Array.isArray(initialBlog?.seoKeywords) ? initialBlog.seoKeywords.join(", ") : "",
     sourceReferences: initialBlog?.sourceReferences || "",
     isPublished: initialBlog?.isPublished ?? false
   });
@@ -54,6 +55,21 @@ export default function BlogForm({ initialBlog, blogId }) {
     form.sourceReferences === (initialBlog.sourceReferences || "")
   );
   const publicationReady = (wordCount >= 1000 && referenceReady) || legacyPublishedUnchanged;
+  const primaryKeyword = form.primaryKeyword.trim().toLowerCase();
+  const metaTitleLength = form.metaTitle.trim().length;
+  const metaDescriptionLength = form.metaDescription.trim().length;
+  const seoChecks = [
+    { label: "Primary keyword added", ok: Boolean(primaryKeyword) },
+    { label: "Primary keyword appears in title", ok: Boolean(primaryKeyword && form.title.toLowerCase().includes(primaryKeyword)) },
+    { label: "Primary keyword appears in meta title", ok: Boolean(primaryKeyword && form.metaTitle.toLowerCase().includes(primaryKeyword)) },
+    { label: "Meta title is 30–60 characters", ok: metaTitleLength >= 30 && metaTitleLength <= 60 },
+    { label: "Meta description is 120–160 characters", ok: metaDescriptionLength >= 120 && metaDescriptionLength <= 160 },
+    { label: "Primary keyword appears near the start of content", ok: Boolean(primaryKeyword && form.content.slice(0, 1200).toLowerCase().includes(primaryKeyword)) },
+    { label: "At least one secondary keyword", ok: Boolean(form.seoKeywords.split(",").map((value) => value.trim()).filter(Boolean).length) },
+    { label: "Article has at least 1,000 words", ok: wordCount >= 1000 },
+    { label: "HTTPS source reference supplied", ok: referenceReady }
+  ];
+  const seoScore = seoChecks.filter((check) => check.ok).length;
 
   function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -183,6 +199,28 @@ export default function BlogForm({ initialBlog, blogId }) {
             <textarea rows={3} maxLength={160} value={form.metaDescription} onChange={(e) => update("metaDescription", e.target.value)} className={field} placeholder="Accurately describe the article and its reader benefit." />
             <p className="mt-1 text-right text-[10px] text-navy/45">{form.metaDescription.length}/160</p>
           </div>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-silver/70 bg-white p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[.12em] text-gold-dark">Live content audit</p>
+            <h2 className="mt-1 font-display text-xl font-semibold text-navy">SEO readiness</h2>
+            <p className="mt-1 text-xs text-navy/55">A practical editorial checklist, not a ranking guarantee. Review each item before publishing.</p>
+          </div>
+          <div className="rounded-lg bg-silver-light px-4 py-2 text-right">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-navy/45">Checks passed</p>
+            <p className="font-display text-2xl font-semibold text-navy">{seoScore}<span className="text-sm text-navy/45"> / {seoChecks.length}</span></p>
+          </div>
+        </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {seoChecks.map((check) => (
+            <div key={check.label} className="flex items-start gap-2 rounded-lg border border-silver/60 px-3 py-2.5 text-xs">
+              <span aria-hidden="true" className={check.ok ? "font-bold text-emerald-700" : "font-bold text-amber-700"}>{check.ok ? "✓" : "○"}</span>
+              <span className={check.ok ? "text-navy/75" : "text-navy/60"}>{check.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
