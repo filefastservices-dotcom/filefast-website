@@ -1,5 +1,36 @@
 const MAX_CONTENT_LENGTH = 100_000;
 
+const OFFICIAL_HOST_SUFFIXES = [
+  "gov.in",
+  "gov.uk",
+  "gov",
+  "gov.ae",
+  "gov.au",
+  "govt.nz",
+  "gc.ca",
+  "gouv.fr",
+  "europa.eu",
+  "oecd.org",
+  "ifrs.org",
+  "fatf-gafi.org",
+  "fca.org.uk",
+  "bis.org",
+  "un.org"
+];
+
+function isOfficialReference(value) {
+  try {
+    const url = new URL(value);
+    const hostname = url.hostname.toLowerCase().replace(/^www\\./, "");
+    const trustedHost = OFFICIAL_HOST_SUFFIXES.some((suffix) =>
+      hostname === suffix || hostname.endsWith("." + suffix)
+    );
+    return url.protocol === "https:" && !url.username && !url.password && trustedHost;
+  } catch {
+    return false;
+  }
+}
+
 const FIELD_LIMITS = {
   title: 120,
   slug: 160,
@@ -93,16 +124,10 @@ export function validateBlogPublication(post = {}) {
     .map((value) => value.trim())
     .filter(Boolean);
 
-  const hasHttpsReference = references.some((reference) => {
-    try {
-      return new URL(reference).protocol === "https:";
-    } catch {
-      return false;
-    }
-  });
+  const hasOfficialReference = references.some(isOfficialReference);
 
-  if (!hasHttpsReference) {
-    return "Add at least one HTTPS official reference URL before publishing.";
+  if (!hasOfficialReference) {
+    return "Add at least one HTTPS official government, tax authority or regulator reference URL before publishing.";
   }
 
   return null;
