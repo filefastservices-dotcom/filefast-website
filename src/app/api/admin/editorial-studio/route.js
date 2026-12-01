@@ -145,12 +145,17 @@ export async function GET(req) {
     const briefs = items.filter((item) => item.editorialStatus === "brief");
     const fullDrafts = items.filter((item) => item.editorialStatus !== "brief" && !item.isPublished);
     const published = items.filter((item) => item.isPublished);
+    const draftsMeetingMinimum = fullDrafts.filter((item) => item.currentWordCount >= 1000).length;
+    const draftsNeedingExpansion = fullDrafts.filter((item) => item.currentWordCount < 1000).length;
+    const draftsWithOfficialLinks = fullDrafts.filter((item) => item.sourceAuthorities.length > 0).length;
     const categories = [...new Set(items.map((item) => item.category))].sort();
 
     const filtered = items.filter((item) => {
       const matchesStatus = status === "all" ||
         (status === "briefs" && item.editorialStatus === "brief") ||
         (status === "drafts" && item.editorialStatus !== "brief" && !item.isPublished) ||
+        (status === "needs-expansion" && item.editorialStatus !== "brief" && !item.isPublished && item.currentWordCount < 1000) ||
+        (status === "review-queue" && item.editorialStatus !== "brief" && !item.isPublished && item.currentWordCount >= 1000 && item.sourceAuthorities.length > 0) ||
         (status === "published" && item.isPublished);
       const matchesCategory = category === "all" || item.category === category;
       const haystack = [item.title, item.slug, item.primaryKeyword, item.category].join(" ").toLowerCase();
@@ -166,6 +171,9 @@ export async function GET(req) {
         totalAssignments: items.length,
         longFormBriefs: briefs.length,
         existingDrafts: fullDrafts.length,
+        draftsMeetingMinimum,
+        draftsNeedingExpansion,
+        draftsWithOfficialLinks,
         publishedItems: published.length,
         targetWordsForBriefs: briefs.reduce((sum, item) => sum + item.targetWordCount, 0),
         completedWordsInBacklog: items.reduce((sum, item) => sum + item.currentWordCount, 0),
