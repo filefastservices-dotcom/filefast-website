@@ -1,4 +1,26 @@
 import BlogForm from "@/components/admin/BlogForm";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+
+const EDITORIAL_ROOT = path.join(process.cwd(), "content", "editorial-backlog");
+
+async function loadEditorialRecord(slug) {
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null;
+  try {
+    const files = (await readdir(EDITORIAL_ROOT))
+      .filter((name) => /^phase-\\d+\\.json$/.test(name))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    for (const file of files) {
+      const records = JSON.parse(await readFile(path.join(EDITORIAL_ROOT, file), "utf8"));
+      if (!Array.isArray(records)) continue;
+      const record = records.find((item) => item.slug === slug);
+      if (record) return record;
+    }
+  } catch (error) {
+    console.error("Could not load editorial source record:", error?.message);
+  }
+  return null;
+}
 
 function makeSlug(value = "") {
   return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 150);
@@ -6,16 +28,22 @@ function makeSlug(value = "") {
 
 export default async function NewBlogPage({ searchParams }) {
   const params = await searchParams;
+  const requestedSlug = typeof params?.slug === "string" ? makeSlug(params.slug) : "";
+  const editorialRecord = await loadEditorialRecord(requestedSlug);
   const title = typeof params?.title === "string" ? params.title.slice(0, 120) : "";
-  const slug = typeof params?.slug === "string" ? makeSlug(params.slug) : makeSlug(title);
+  const slug = requestedSlug || makeSlug(title);
   const category = typeof params?.category === "string" ? params.category.slice(0, 80) : "GST";
-  const primaryKeyword = typeof params?.keyword === "string" ? params.keyword.slice(0, 160) : "";
+  const primaryKeyword = typeof params?.keyword === "string" ? params.keyword.slice(0, 160) : String(editorialRecord?.primaryKeyword || editorialRecord?.keyword || "").slice(0, 160);
   const sourceList = typeof params?.sources === "string" ? params.sources.split(/\r?\n/).filter((value) => value.startsWith("https://")) : [];
   const source = typeof params?.source === "string" && params.source.startsWith("https://") ? params.source : "";
-  const sourceReferences = sourceList.length ? sourceList.join("\n") : source;
+  const fallbackSources = [editorialRecord?.sourceAuthority, ...(Array.isArray(editorialRecord?.sourceAuthorities) ? editorialRecord.sourceAuthorities : [])]
+    .filter((value) => {
+      try { return new URL(value).protocol === "https:"; } catch { return false; }
+    });
+  const sourceReferences = sourceList.length ? sourceList.join("\n") : (source || fallbackSources.join("\n"));
   const relatedKeywords = typeof params?.relatedKeywords === "string"
     ? [...new Set(params.relatedKeywords.split(",").map((value) => value.trim()).filter(Boolean))].slice(0, 20)
-    : [];
+    : (Array.isArray(editorialRecord?.relatedKeywords) ? editorialRecord.relatedKeywords : (Array.isArray(editorialRecord?.keywords) ? editorialRecord.keywords : [])).slice(0, 20);
   const outlineItems = typeof params?.outline === "string"
     ? params.outline.split(/\r?\n/).map((value) => value.trim()).filter(Boolean).slice(0, 12)
     : [];
@@ -23,7 +51,7 @@ export default async function NewBlogPage({ searchParams }) {
   const targetAudience = typeof params?.audience === "string" ? params.audience.slice(0, 160) : "";
   const editorialAngle = typeof params?.angle === "string" ? params.angle.slice(0, 160) : "";
   const topicFocus = typeof params?.topicFocus === "string" ? params.topicFocus.slice(0, 300) : "";
-  const excerpt = typeof params?.excerpt === "string" ? params.excerpt.slice(0, 150) : "";
+  const excerpt = typeof params?.excerpt === "string" ? params.excerpt.slice(0, 150) : String(editorialRecord?.excerpt || "").slice(0, 150);
   const assignedOutline = outlineItems.length
     ? [
         "# " + title,
@@ -92,7 +120,7 @@ export default async function NewBlogPage({ searchParams }) {
     category,
     primaryKeyword,
     excerpt: `Practical ${category.toLowerCase()} guidance covering key facts, records, review steps and official requirements.`.slice(0, 150),
-    content: assignedOutline || outline,
+    content: (typeof editorialRecord?.content === "string" && editorialRecord.content.trim()) ? editorialRecord.content : (assignedOutline || outline),
     seoKeywords: relatedKeywords,
     featuredImageUrl: "",
     metaTitle: title.slice(0, 60),
