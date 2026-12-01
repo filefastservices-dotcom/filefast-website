@@ -9,7 +9,8 @@ const FIELD_LIMITS = {
   featuredImageUrl: 2048,
   metaTitle: 60,
   metaDescription: 160,
-  primaryKeyword: 160,\n  seoKeywords: 2000,
+  primaryKeyword: 160,
+  seoKeywords: 2000,
   sourceReferences: 5000
 };
 
@@ -32,7 +33,14 @@ export function validateBlogPayload(input, { partial = false } = {}) {
       }
       continue;
     }
-    if (field === "seoKeywords") {\n      if (!Array.isArray(input[field]) || input[field].some((item) => typeof item !== "string")) return { error: "seoKeywords must be an array of text values" };\n      const keywords = [...new Set(input[field].map((item) => item.trim()).filter(Boolean))];\n      if (keywords.join(", ").length > maxLength) return { error: "seoKeywords exceeds the 2,000-character limit" };\n      payload[field] = keywords;\n      continue;\n    }\n    if (typeof input[field] !== "string") return { error: `${field} must be text` };
+    if (field === "seoKeywords") {
+      if (!Array.isArray(input[field]) || input[field].some((item) => typeof item !== "string")) return { error: "seoKeywords must be an array of text values" };
+      const keywords = [...new Set(input[field].map((item) => item.trim()).filter(Boolean))];
+      if (keywords.join(", ").length > maxLength) return { error: "seoKeywords exceeds the 2,000-character limit" };
+      payload[field] = keywords;
+      continue;
+    }
+    if (typeof input[field] !== "string") return { error: `${field} must be text` };
 
     const value = input[field].trim();
     if (value.length > maxLength) {
@@ -81,7 +89,8 @@ export function validateBlogPublication(post = {}) {
   }
 
   const references = String(post.sourceReferences || "")
-    .split(/\r?\n/)
+    .split(/\r?
+/)
     .map((value) => value.trim())
     .filter(Boolean);
 
