@@ -113,7 +113,7 @@ function toValidIsoDate(value) {
 }
 
 function renderInline(text, keyPrefix) {
-  const urlPattern = /(https:\/\/(?:www\.)?(?:gst\.gov\.in|cbic-gst\.gov\.in|incometax\.gov\.in|mca\.gov\.in|dgft\.gov\.in|fssai\.gov\.in|udyamregistration\.gov\.in|services\.gst\.gov\.in|www\.gov\.uk|www\.gov\.au|europa\.eu|taxation-customs\.ec\.europa\.eu|irs\.gov|tax\.gov\.ae)(?:[^\\s)]+)?)/gi;
+  const urlPattern = /(https:\/\/(?:www\.)?(?:gst\.gov\.in|cbic-gst\.gov\.in|incometax\.gov\.in|mca\.gov\.in|dgft\.gov\.in|fssai\.gov\.in|udyamregistration\.gov\.in|services\.gst\.gov\.in|www\.gov\.uk|www\.gov\.au|europa\.eu|taxation-customs\.ec\.europa\.eu|irs\.gov|tax\.gov\.ae)(?:[^\s)]+)?)/gi;
   const urlParts = text.split(urlPattern);
   return urlParts.map((part, urlIndex) => {
     if (/^https:\/\//i.test(part)) {
@@ -132,8 +132,8 @@ function renderInline(text, keyPrefix) {
   });
 }
 
-function renderContent(content) {
-  return content.split(/\r?\n/).map((line, index) => {
+function renderContent(content = "") {
+  return String(content || "").split(/\r?\n/).map((line, index) => {
     const value = line.trim();
     if (!value) return null;
     if (value.startsWith("### ")) {
@@ -161,13 +161,13 @@ export default async function BlogPostPage({ params }) {
   const relatedPosts = allPosts.filter((item) => item.slug !== post.slug && item.category === post.category).slice(0, 3);
   const topicSlug = String(post.category || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const officialReferences = String(post.sourceReferences || "")
-    .split(/\\r?\\n/)
+    .split(/\r?\n/)
     .map((value) => value.trim())
     .filter(Boolean)
     .flatMap((value) => {
       try {
         const url = new URL(value);
-        return url.protocol === "https:" ? [{ href: url.toString(), label: url.hostname.replace(/^www\\./, "") }] : [];
+        return url.protocol === "https:" ? [{ href: url.toString(), label: url.hostname.replace(/^www\./, "") }] : [];
       } catch {
         return [];
       }
