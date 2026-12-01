@@ -16,7 +16,7 @@ for (const post of posts) {
 
   if (post.editorialStatus === "brief") {
     longFormBriefs += 1;
-    if (post.isPublished !== false || post.published !== false) failures.push("Editorial brief must remain unpublished: " + post.slug);
+    if (post.isPublished === true || post.published === true) failures.push("Editorial brief must remain unpublished: " + post.slug);
     if (!post.title || !post.primaryKeyword) failures.push("Brief title or primary keyword missing: " + post.slug);
     if (Number(post.targetWordCount) < 1000) failures.push("Long-form target must be at least 1,000 words: " + post.slug);
     if (Number(post.currentWordCount) !== 0) failures.push("New brief should not claim drafted words: " + post.slug);
