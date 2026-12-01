@@ -20,9 +20,24 @@ function countWords(text = "") {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-function hasHttpsReference(text = "") {
+const OFFICIAL_HOST_SUFFIXES = [
+  "gov.in", "gov.uk", "gov", "gov.ae", "gov.au", "govt.nz", "gc.ca",
+  "gouv.fr", "europa.eu", "oecd.org", "ifrs.org", "fatf-gafi.org",
+  "fca.org.uk", "bis.org", "un.org"
+];
+
+function hasOfficialReference(text = "") {
   return text.split(/\r?\n/).map((value) => value.trim()).filter(Boolean).some((value) => {
-    try { return new URL(value).protocol === "https:"; } catch { return false; }
+    try {
+      const url = new URL(value);
+      const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
+      const trustedHost = OFFICIAL_HOST_SUFFIXES.some((suffix) =>
+        hostname === suffix || hostname.endsWith("." + suffix)
+      );
+      return url.protocol === "https:" && !url.username && !url.password && trustedHost;
+    } catch {
+      return false;
+    }
   });
 }
 
@@ -48,7 +63,7 @@ export default function BlogForm({ initialBlog, blogId }) {
   const [showPreview, setShowPreview] = useState(false);
 
   const wordCount = useMemo(() => countWords(form.content), [form.content]);
-  const referenceReady = hasHttpsReference(form.sourceReferences);
+  const referenceReady = hasOfficialReference(form.sourceReferences);
   const legacyPublishedUnchanged = Boolean(
     initialBlog?.isPublished &&
     form.content === (initialBlog.content || "") &&
@@ -67,7 +82,7 @@ export default function BlogForm({ initialBlog, blogId }) {
     { label: "Primary keyword appears near the start of content", ok: Boolean(primaryKeyword && form.content.slice(0, 1200).toLowerCase().includes(primaryKeyword)) },
     { label: "At least one secondary keyword", ok: Boolean(form.seoKeywords.split(",").map((value) => value.trim()).filter(Boolean).length) },
     { label: "Article has at least 1,000 words", ok: wordCount >= 1000 },
-    { label: "HTTPS source reference supplied", ok: referenceReady }
+    { label: "Official HTTPS source reference supplied", ok: referenceReady }
   ];
   const seoScore = seoChecks.filter((check) => check.ok).length;
 
@@ -84,7 +99,7 @@ export default function BlogForm({ initialBlog, blogId }) {
       setError(
         wordCount < 1000
           ? `This article has ${wordCount} words. Add at least ${1000 - wordCount} more words before publishing.`
-          : "Add at least one HTTPS official reference URL before publishing."
+          : "Add at least one HTTPS government, tax authority or regulator reference URL before publishing."
       );
       return;
     }
