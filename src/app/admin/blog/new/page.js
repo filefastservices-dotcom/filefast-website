@@ -8,7 +8,7 @@ async function loadEditorialRecord(slug) {
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null;
   try {
     const files = (await readdir(EDITORIAL_ROOT))
-      .filter((name) => /^phase-\\d+\\.json$/.test(name))
+      .filter((name) => /^phase-\d+\.json$/.test(name))
       .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     for (const file of files) {
       const records = JSON.parse(await readFile(path.join(EDITORIAL_ROOT, file), "utf8"));
