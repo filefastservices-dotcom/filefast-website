@@ -89,8 +89,7 @@ export function validateBlogPublication(post = {}) {
   }
 
   const references = String(post.sourceReferences || "")
-    .split(/\r?
-/)
+    .split(/\r?\n/)
     .map((value) => value.trim())
     .filter(Boolean);
 
