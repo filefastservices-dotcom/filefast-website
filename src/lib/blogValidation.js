@@ -21,7 +21,7 @@ const OFFICIAL_HOST_SUFFIXES = [
 function isOfficialReference(value) {
   try {
     const url = new URL(value);
-    const hostname = url.hostname.toLowerCase().replace(/^www\\./, "");
+    const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
     const trustedHost = OFFICIAL_HOST_SUFFIXES.some((suffix) =>
       hostname === suffix || hostname.endsWith("." + suffix)
     );
