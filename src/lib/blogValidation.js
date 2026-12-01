@@ -31,6 +31,14 @@ function isOfficialReference(value) {
   }
 }
 
+export function hasOfficialSourceReferences(sourceReferences = "") {
+  return String(sourceReferences || "")
+    .split(/\r?\n/)
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .some(isOfficialReference);
+}
+
 const FIELD_LIMITS = {
   title: 120,
   slug: 160,
@@ -119,14 +127,7 @@ export function validateBlogPublication(post = {}) {
     return `A blog needs at least 1,000 words before publication. Current draft: ${wordCount} words.`;
   }
 
-  const references = String(post.sourceReferences || "")
-    .split(/\r?\n/)
-    .map((value) => value.trim())
-    .filter(Boolean);
-
-  const hasOfficialReference = references.some(isOfficialReference);
-
-  if (!hasOfficialReference) {
+  if (!hasOfficialSourceReferences(post.sourceReferences)) {
     return "Add at least one HTTPS official government, tax authority or regulator reference URL before publishing.";
   }
 
