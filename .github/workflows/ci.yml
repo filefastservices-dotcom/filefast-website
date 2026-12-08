@@ -46,6 +46,9 @@ jobs:
       - name: Test blog payload validation
         run: pnpm run test:blog-validation
 
+      - name: Test lead CSV export column alignment
+        run: pnpm run test:lead-export
+
       - name: Check internal routes
         run: pnpm run check:routes
 
