@@ -5,7 +5,13 @@ import { requireAdmin } from "@/lib/requireAdmin";
 
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254;
-const MAX_SERVICE_LENGTH = 120;\nconst MAX_BUSINESS_NAME_LENGTH = 120;\nconst MAX_BUSINESS_TYPE_LENGTH = 80;\nconst MAX_COUNTRY_LENGTH = 100;\nconst MAX_CONTACT_METHOD_LENGTH = 30;\nconst MAX_SALES_CHANNEL_LENGTH = 80;\nconst MAX_SALES_VOLUME_LENGTH = 80;
+const MAX_SERVICE_LENGTH = 120;
+const MAX_BUSINESS_NAME_LENGTH = 120;
+const MAX_BUSINESS_TYPE_LENGTH = 80;
+const MAX_COUNTRY_LENGTH = 100;
+const MAX_CONTACT_METHOD_LENGTH = 30;
+const MAX_SALES_CHANNEL_LENGTH = 80;
+const MAX_SALES_VOLUME_LENGTH = 80;
 const MAX_MESSAGE_LENGTH = 2000;
 
 function cleanText(value, maxLength) {
@@ -30,7 +36,14 @@ export async function POST(req) {
   const name = cleanText(body?.name, MAX_NAME_LENGTH);
   const mobile = cleanText(body?.mobile, 30);
   const email = cleanText(body?.email, MAX_EMAIL_LENGTH);
-  const serviceInterested = cleanText(body?.serviceInterested, MAX_SERVICE_LENGTH);\n  const businessName = cleanText(body?.businessName, MAX_BUSINESS_NAME_LENGTH);\n  const businessType = cleanText(body?.businessType, MAX_BUSINESS_TYPE_LENGTH);\n  const businessCountry = cleanText(body?.businessCountry, MAX_COUNTRY_LENGTH);\n  const preferredContact = ["WhatsApp", "Phone call", "Email"].includes(body?.preferredContact) ? body.preferredContact : "WhatsApp";\n  const targetCountry = cleanText(body?.targetCountry, MAX_COUNTRY_LENGTH);\n  const salesChannel = cleanText(body?.salesChannel, MAX_SALES_CHANNEL_LENGTH);\n  const salesVolume = cleanText(body?.salesVolume, MAX_SALES_VOLUME_LENGTH);
+  const serviceInterested = cleanText(body?.serviceInterested, MAX_SERVICE_LENGTH);
+  const businessName = cleanText(body?.businessName, MAX_BUSINESS_NAME_LENGTH);
+  const businessType = cleanText(body?.businessType, MAX_BUSINESS_TYPE_LENGTH);
+  const businessCountry = cleanText(body?.businessCountry, MAX_COUNTRY_LENGTH);
+  const preferredContact = ["WhatsApp", "Phone call", "Email"].includes(body?.preferredContact) ? body.preferredContact : "WhatsApp";
+  const targetCountry = cleanText(body?.targetCountry, MAX_COUNTRY_LENGTH);
+  const salesChannel = cleanText(body?.salesChannel, MAX_SALES_CHANNEL_LENGTH);
+  const salesVolume = cleanText(body?.salesVolume, MAX_SALES_VOLUME_LENGTH);
   const message = cleanText(body?.message, MAX_MESSAGE_LENGTH);
   const source = cleanText(body?.source, 300) || "website";
   const utmSource = cleanText(body?.utmSource, 120);

@@ -35,10 +35,12 @@ export default function LeadForm({ defaultService = "" }) {
   const [submitError, setSubmitError] = useState("");
   const [reference, setReference] = useState("");
   const contactMessage = encodeURIComponent(
-    `Hello FileFast, I would like a consultation.\n\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email || "Not provided"}\nService: ${form.serviceInterested || "Not specified"}\nMessage: ${form.message || "Not specified"}`
+    `Hello FileFast, I would like a consultation.\n\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email || "Not provided"}\nBusiness: ${form.businessName || "Not provided"}\nBusiness type: ${form.businessType || "Not provided"}\nBusiness country: ${form.businessCountry || "Not provided"}\nService: ${form.serviceInterested || "Not specified"}\nPreferred contact: ${form.preferredContact}\nTarget market: ${form.targetCountry || "Not specified"}\nSales channel: ${form.salesChannel || "Not specified"}\nAnnual sales: ${form.salesVolume || "Not specified"}\nMessage: ${form.message || "Not specified"}`
   );
 
-  const isInternational = /global|international/i.test(form.serviceInterested || "");\n\n  function update(field, value) {
+  const isInternational = /global|international/i.test(form.serviceInterested || "");
+
+  function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
