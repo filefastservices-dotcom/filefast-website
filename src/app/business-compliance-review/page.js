@@ -1,7 +1,7 @@
 import LeadForm from "@/components/LeadForm";
 
 export const metadata = {
-  title: "Business Compliance Health Check | FileFast Global",
+  title: "Business Compliance Health Check",
   description: "Request a practical review of your GST, income tax, registrations, licences, accounting and marketplace compliance requirements. Get a clear next-step checklist from FileFast Global.",
   alternates: { canonical: "/business-compliance-review" },
   openGraph: {
