@@ -8,12 +8,12 @@ import HomeReferenceMedia from "@/components/HomeReferenceMedia";
 import HomeGrowthSections from "@/components/HomeGrowthSections";
 
 export const metadata = {
-  title: "GST, ITR & Business Compliance in Chennai & India | FileFast Global",
-  description: "GST returns, IMS and ITC reconciliation, ITR, TDS/TCS, exporter refunds, marketplace compliance and business services from FileFast Global, Chennai.",
+  title: "Global Tax, GST & Business Compliance | FileFast Global",
+  description: "India tax compliance, GST, income tax, accounting and international VAT coordination for founders and businesses. Request a consultation with FileFast Global.",
   openGraph: {
     url: "https://www.filefastglobal.com/",
-    title: "GST, ITR & Business Compliance in Chennai & India | FileFast Global",
-    description: "GST returns, IMS and ITC reconciliation, ITR, TDS/TCS, exporter refunds, marketplace compliance and business services from FileFast Global, Chennai.",
+    title: "Global Tax, GST & Business Compliance | FileFast Global",
+    description: "India tax compliance, GST, income tax, accounting and international VAT coordination for founders and businesses. Request a consultation with FileFast Global.",
   },
   keywords: ["GST filing Chennai", "GST return filing India", "GST IMS reconciliation", "ITC reconciliation", "income tax return filing", "TDS TCS return filing", "GST refund for exporters", "marketplace GST reconciliation", "GSTR-10 final return", "QRMP scheme monthly to quarterly", "UK company registration from India", "TikTok Shop settlement reconciliation", "month-end accounting reports", "UK VAT", "EU VAT OSS IOSS", "UAE VAT"],
   alternates: { canonical: "/" },
@@ -95,49 +95,91 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }} />
-      <section className="relative overflow-hidden bg-[#081b35] text-white">
-        <div className="absolute inset-0 opacity-30" aria-hidden="true" style={{backgroundImage:"radial-gradient(circle at 78% 18%, rgba(214,170,69,.35), transparent 28%), radial-gradient(circle at 10% 90%, rgba(34,104,170,.45), transparent 34%)"}} />
-        <div className="container-page relative grid min-h-[590px] items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_.9fr] lg:py-24">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[.16em] text-[#f2d48d]">FileFast – Global Tax Compliance</p>
-            <h1 className="mt-7 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.8rem]">Make business compliance clearer. <span className="text-[#e8c77c]">Move forward with confidence.</span></h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">GST, income tax, business registrations, licences, bookkeeping and international tax coordination — organised around what your business needs next.</p>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-white/60">Chennai-based support for individuals, founders, online sellers and businesses across India, with cross-border coordination for selected UK, EU, UAE and US tax workflows.</p>
-              <div className="mt-7 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
-              {[
-                ["GST & ITR", "Returns and registrations"],
-                ["Marketplace", "Seller reconciliation"],
-                ["Accounting", "Books and MIS support"],
-                ["Global VAT", "Cross-border coordination"]
-              ].map(([title, description]) => (
-                <div key={title} className="rounded-lg border border-white/10 bg-white/[.06] p-3">
-                  <p className="text-sm font-semibold text-white">{title}</p>
-                  <p className="mt-1 text-[11px] leading-4 text-white/55">{description}</p>
-                </div>
+      <section className="home-hero relative overflow-hidden">
+        <div className="home-hero__ambient" aria-hidden="true" />
+        <div className="home-hero__grid" aria-hidden="true" />
+        <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:min-h-[680px] lg:grid-cols-[1.04fr_.96fr] lg:gap-10 lg:py-24">
+          <div className="relative z-10">
+            <p className="home-hero__eyebrow"><span className="home-hero__eyebrow-dot" /> FileFast – Global Tax Compliance</p>
+            <h1 className="mt-7 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[4.15rem]">
+              Your Business Moves <span className="home-hero__headline-accent">Globally.</span> Your Compliance Should Too.
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+              From GST and income tax in India to international VAT, accounting and business compliance, FileFast helps individuals, founders and businesses organise their compliance with clarity.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-2" aria-label="Markets covered">
+              {["India", "United Kingdom", "European Union", "UAE", "United States"].map((market) => (
+                <span key={market} className="home-hero__market">{market}</span>
               ))}
             </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#service-categories" className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#e8c77c] px-6 py-3 text-sm font-bold text-[#081b35] transition hover:bg-white" data-track="cta-explore-services">Explore all services <span className="ml-2">→</span></a>
-              <a href="https://wa.me/919444614182?text=I%20would%20like%20to%20discuss%20a%20tax%20or%20compliance%20requirement" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#e8c77c] hover:text-[#e8c77c]" data-track="cta-whatsapp">Discuss your requirement</a>
-              <Link href="/global-tax-quote" className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#e8c77c]/70 px-6 py-3 text-sm font-semibold text-[#e8c77c] transition hover:bg-[#e8c77c] hover:text-[#081b35]" data-track="cta-global-tax-assessment">Get a global tax assessment</Link>
-              <Link href="/business-compliance-review" className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#e8c77c] hover:text-[#e8c77c]" data-track="cta-compliance-review">Request a compliance review</Link>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/appointments" className="home-hero__primary" data-track="cta-book-consultation">
+                Request a Consultation <span aria-hidden="true">↗</span>
+              </Link>
+              <a href="#service-categories" className="home-hero__secondary" data-track="cta-explore-services">
+                Explore Our Services <span aria-hidden="true">↓</span>
+              </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/60"><span>India tax & compliance</span><span>•</span><span>Business registrations</span><span>•</span><span>Global VAT coordination</span></div>
+            <p className="mt-6 max-w-xl text-xs leading-6 text-white/50">
+              Chennai-based service coordination · India-wide compliance support · Country-specific specialist review where required
+            </p>
           </div>
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute -inset-6 rounded-[2rem] border border-white/10" />
-            <div className="relative rounded-2xl border border-white/15 bg-white/[.08] p-6 shadow-2xl backdrop-blur-sm sm:p-8">
-              <div className="flex items-center justify-between border-b border-white/15 pb-5"><div><p className="text-xs uppercase tracking-[.18em] text-[#e8c77c]">Your next step</p><h2 className="mt-2 font-display text-2xl font-semibold">Start with the right service</h2></div><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e8c77c] text-xl font-bold text-[#081b35]">F</span></div>
-              <div className="mt-5 space-y-3">
-                {[
-                  ["01","GST & income tax","Returns, registrations, ITC and TDS"],
-                  ["02","Business setup","Registrations, licences and trademarks"],
-                  ["03","Accounting support","Bookkeeping and reconciliations"],
-                  ["04","International tax","UK, EU, UAE and US coordination"]
-                ].map(([number,title,desc]) => <div key={number} className="flex gap-4 rounded-xl border border-white/10 bg-[#06162c]/55 p-4"><span className="pt-0.5 text-sm font-semibold text-[#e8c77c]">{number}</span><div><p className="text-sm font-semibold text-white">{title}</p><p className="mt-1 text-xs leading-5 text-white/60">{desc}</p></div></div>)}
-              </div>
-              <p className="mt-5 text-xs leading-5 text-white/50">Tell us what you are trying to do. We will help identify the relevant service, documents and next steps.</p>
+
+          <div className="home-hero__visual" role="img" aria-label="Illustrative global compliance workflow with country markers and organised review stages">
+            <div className="home-hero__visual-orbit home-hero__visual-orbit--one" />
+            <div className="home-hero__visual-orbit home-hero__visual-orbit--two" />
+            <div className="home-hero__world">
+              <svg viewBox="0 0 520 360" className="home-hero__world-svg" aria-hidden="true">
+                <defs>
+                  <pattern id="ff-world-dots" width="13" height="13" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.3" fill="currentColor" opacity=".48" />
+                  </pattern>
+                  <linearGradient id="ff-world-glow" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stopColor="#E8C77C" stopOpacity=".5" />
+                    <stop offset="100%" stopColor="#6B9FC8" stopOpacity=".12" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="260" cy="180" rx="210" ry="142" fill="url(#ff-world-dots)" stroke="rgba(232,199,124,.28)" strokeWidth="1.2" />
+                <ellipse cx="260" cy="180" rx="142" ry="142" fill="none" stroke="rgba(255,255,255,.12)" />
+                <ellipse cx="260" cy="180" rx="72" ry="142" fill="none" stroke="rgba(255,255,255,.12)" />
+                <path d="M58 180H462 M82 112H438 M82 248H438 M260 38V322" stroke="rgba(255,255,255,.13)" strokeWidth="1" fill="none" />
+                <path d="M108 118 C168 64 216 112 260 180 S354 252 422 114" stroke="url(#ff-world-glow)" strokeWidth="2" strokeDasharray="5 8" fill="none" />
+                <path d="M150 244 C210 194 300 198 366 118" stroke="#E8C77C" strokeWidth="1.6" strokeDasharray="4 7" fill="none" opacity=".8" />
+                <circle cx="150" cy="244" r="5" fill="#E8C77C" /><circle cx="260" cy="180" r="5" fill="#E8C77C" /><circle cx="366" cy="118" r="5" fill="#E8C77C" /><circle cx="422" cy="114" r="4" fill="#E8C77C" />
+              </svg>
+              <span className="home-hero__map-label home-hero__map-label--india">INDIA</span>
+              <span className="home-hero__map-label home-hero__map-label--uk">UK / EU</span>
+              <span className="home-hero__map-label home-hero__map-label--us">US</span>
             </div>
+            <div className="home-hero__workspace">
+              <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold-dark">FileFast approach</p>
+                  <h2 className="mt-1 text-base font-semibold text-navy">A clearer compliance workflow</h2>
+                </div>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f6edd9] text-lg font-bold text-navy">F</span>
+              </div>
+              <div className="mt-4 space-y-3">
+                {[
+                  ["01", "Understand", "Business and jurisdiction"],
+                  ["02", "Assess", "Scope, records and requirements"],
+                  ["03", "Prepare", "Organise and coordinate"],
+                  ["04", "Complete", "Review agreed deliverables"]
+                ].map(([number, title, description]) => (
+                  <div key={number} className="home-hero__workflow-row">
+                    <span className="home-hero__workflow-number">{number}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-navy">{title}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">{description}</p>
+                    </div>
+                    <span className="home-hero__workflow-mark" aria-hidden="true">↗</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 border-t border-slate-100 pt-3 text-[10px] leading-5 text-slate-500">Illustrative service workflow. Actual scope depends on the selected service and jurisdiction.</p>
+            </div>
+            <div className="home-hero__floating-note home-hero__floating-note--top"><span className="home-hero__floating-icon">◎</span><span><strong>India + global</strong><small>Cross-border coordination</small></span></div>
+            <div className="home-hero__floating-note home-hero__floating-note--bottom"><span className="home-hero__floating-icon home-hero__floating-icon--gold">✓</span><span><strong>Clear next steps</strong><small>Scope before engagement</small></span></div>
           </div>
         </div>
       </section>
@@ -147,6 +189,38 @@ export default async function HomePage() {
           <div><p className="text-sm font-semibold text-navy">Transparent next steps</p><p className="mt-1 text-xs leading-5 text-navy/65">Know your documents, scope and timeline before we begin.</p></div>
           <div className="border-silver/70 sm:border-x sm:px-8"><p className="text-sm font-semibold text-navy">One practical point of contact</p><p className="mt-1 text-xs leading-5 text-navy/65">Message, call or email—choose the channel that works for you.</p></div>
           <div className="sm:pl-8"><p className="text-sm font-semibold text-navy">Built for founders everywhere</p><p className="mt-1 text-xs leading-5 text-navy/65">India compliance expertise with global expansion coordination.</p></div>
+        </div>
+      </section>
+
+      <section className="home-audience-section py-16 sm:py-20">
+        <div className="container-page">
+          <div className="grid gap-6 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
+            <div>
+              <p className="eyebrow">Support built around your business</p>
+              <h2 className="mt-3 max-w-lg font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">Different businesses. Different compliance priorities.</h2>
+            </div>
+            <p className="max-w-2xl text-sm leading-7 text-navy/65 sm:text-base">Start with the stage you are at. Explore the services and coordination that may fit your requirements, then discuss the exact scope with our team.</p>
+          </div>
+          <div className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {[
+              { number: "01", title: "Individuals & professionals", text: "Income tax returns, tax records, TDS matters and notice-response support.", detail: "Personal tax support", href: "/services?category=Income%20Tax%20Services", tone: "light" },
+              { number: "02", title: "Startups & founders", text: "Business registrations, GST setup, recurring compliance and accounting foundations.", detail: "Business setup", href: "/services?category=Business%20Registration", tone: "dark" },
+              { number: "03", title: "SMEs & established businesses", text: "GST returns, reconciliations, bookkeeping, TDS and monthly compliance coordination.", detail: "Ongoing compliance", href: "/services?category=GST%20Services", tone: "light" },
+              { number: "04", title: "E-commerce & marketplace sellers", text: "Marketplace GST, TCS, settlement records and seller compliance workflows.", detail: "Seller operations", href: "/services?category=Digital%20Business%20Services", tone: "gold" },
+              { number: "05", title: "International sellers & exporters", text: "Cross-border VAT assessment, marketplace activity and country-specific coordination.", detail: "International trade", href: "/global", tone: "dark" },
+              { number: "06", title: "Overseas businesses in India", text: "India-side GST, tax, registrations and accounting support, with scope assessed case by case.", detail: "India market entry", href: "/global", tone: "light" }
+            ].map((item) => (
+              <article key={item.number} className={`home-audience-card home-audience-card--${item.tone}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="home-audience-card__number">{item.number}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[.16em] opacity-65">{item.detail}</span>
+                </div>
+                <h3 className="mt-7 font-display text-xl font-semibold leading-snug">{item.title}</h3>
+                <p className="mt-3 min-h-[72px] text-sm leading-6 opacity-75">{item.text}</p>
+                <Link href={item.href} className="mt-5 inline-flex items-center gap-2 text-sm font-bold underline decoration-[#C9A24B] underline-offset-4">Explore support <span aria-hidden="true">↗</span></Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -1776,14 +1776,14 @@ const starterPricing = {
     "offerPrice": "6999",
     "pricingUnit": "per scheme/country assessment",
     "offerLabel": "International launch price",
-    "pricingNote": "Starting professional fee for one-country or one-scheme eligibility and records assessment. OSS/IOSS registration, quarterly/monthly return preparation, EU fiscal representation, IOSS intermediary, local agents and country registrations are separate and quoted after reviewing countries and sales flows. Published providers list OSS at about €400/year and IOSS at about €500/year, before any additional representation or local costs."
+    "pricingNote": "Starting professional fee for one-country or one-scheme eligibility and records assessment. OSS/IOSS registration, quarterly/monthly return preparation, EU fiscal representation, IOSS intermediary, local agents and country registrations are separate and quoted after reviewing countries and sales flows."
   },
   "uae-vat-compliance": {
     "regularPrice": "6999",
     "offerPrice": "4999",
     "pricingUnit": "per registration-readiness engagement",
     "offerLabel": "International launch price",
-    "pricingNote": "Includes document and transaction review plus coordination with a UAE VAT specialist. UAE local-agent fees, FTA submissions, return preparation/filing, accounting clean-up and disbursements are separate where applicable. Standalone UAE providers publish VAT registration prices around AED 350–750 and quarterly returns from AED 350–750; final scope is confirmed in writing."
+    "pricingNote": "Includes document and transaction review plus coordination with a UAE VAT specialist. UAE local-agent fees, FTA submissions, return preparation/filing, accounting clean-up and disbursements are separate where applicable. final scope is confirmed in writing."
   },
   "us-tax-sales-tax": {
     "regularPrice": "12999",

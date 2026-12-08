@@ -24,12 +24,13 @@ export default function AppointmentBookingPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const honeypot = new FormData(e.currentTarget).get("website") || "";
     setStatus("sending");
     try {
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form)
+        body: JSON.stringify({ ...form, website: honeypot })
       });
       if (!res.ok) throw new Error("Failed");
       setStatus("success");
@@ -40,8 +41,8 @@ export default function AppointmentBookingPage() {
 
   if (status === "success") {
     return (
-      <section className="container-page py-14 sm:py-20">
-        <div className="mx-auto max-w-2xl rounded-sm border border-gold/40 bg-gold/10 p-8 text-center">
+      <section className="appointment-page container-page py-14 sm:py-20">
+        <div className="appointment-success mx-auto max-w-2xl rounded-xl border border-gold/40 bg-[#FFFCF4] p-8 text-center shadow-sm">
           <p className="font-display text-lg font-semibold text-navy">Appointment request received</p>
           <p className="mt-2 text-sm text-navy/70">
             Thank you! Your preferred date and time have been received. We will confirm availability before the appointment is booked.
@@ -57,7 +58,7 @@ export default function AppointmentBookingPage() {
 
   return (
     <section className="container-page py-14 sm:py-20">
-      <div className="mx-auto max-w-2xl">
+      <div className="appointment-page__panel mx-auto max-w-2xl rounded-xl border border-silver/70 bg-white p-6 shadow-sm sm:p-9">
         <p className="eyebrow text-center">Schedule a Meeting</p>
         <h1 className="mt-2 text-center font-display text-3xl font-semibold text-navy">
           Book a Focused Consultation
@@ -66,11 +67,12 @@ export default function AppointmentBookingPage() {
           Tell us what you need and a preferred time. We will confirm scope, availability and the next steps before the meeting.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-10 space-y-4">
+        <form onSubmit={handleSubmit} className="appointment-page__form mt-8 space-y-4">
+          <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden"><label htmlFor="appointment-website">Leave this field empty</label><input id="appointment-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
           <div className="grid gap-4 sm:grid-cols-2">
             <input
               required
-              placeholder="Your Name"
+              aria-label="Your name" placeholder="Your Name"
               value={form.clientName}
               onChange={(e) => update("clientName", e.target.value)}
               className="rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none"
@@ -78,7 +80,7 @@ export default function AppointmentBookingPage() {
             <input
               type="email"
               required
-              placeholder="Email Address"
+              aria-label="Email address" placeholder="Email Address"
               value={form.clientEmail}
               onChange={(e) => update("clientEmail", e.target.value)}
               className="rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none"
@@ -87,7 +89,7 @@ export default function AppointmentBookingPage() {
 
           <input
             required
-            placeholder="Phone Number"
+            aria-label="Phone number" placeholder="Phone Number"
             value={form.clientPhone}
             onChange={(e) => update("clientPhone", e.target.value)}
             className="w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none"
@@ -128,7 +130,7 @@ export default function AppointmentBookingPage() {
           <p className="-mt-1 text-xs text-navy/60">Preferred times are in India Standard Time (IST). We will confirm the meeting before it is booked.</p>
 
           <textarea
-            placeholder="Additional Notes (optional)"
+            aria-label="Additional notes" placeholder="Additional Notes (optional)"
             rows={4}
             value={form.notes}
             onChange={(e) => update("notes", e.target.value)}

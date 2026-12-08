@@ -135,14 +135,14 @@ export default async function InternationalMarketPage({ params }) {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeSchema }} />
     <nav aria-label="Breadcrumb" className="container-page pt-6 text-xs text-slate-500"><Link href="/">Home</Link><span aria-hidden="true"> / </span><Link href="/global">Global tax support</Link><span aria-hidden="true"> / </span><span aria-current="page">{page.country}</span></nav>
-    <section className="bg-[#081b35] py-16 text-white sm:py-24">
-      <div className="container-page max-w-4xl">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-[#e8c77c]">International tax & compliance · {page.country}</p>
+    <section className="market-detail-hero">
+      <div className="container-page max-w-4xl py-16 sm:py-24">
+        <p className="market-detail-hero__eyebrow">International tax & compliance <span aria-hidden="true">/</span> {page.country}</p>
         <h1 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-5xl">{page.h1}</h1>
         <p className="mt-5 max-w-3xl text-sm leading-7 text-white/75 sm:text-base">{page.intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/global-tax-quote" className="inline-flex rounded-md bg-[#e8c77c] px-5 py-3 text-sm font-bold text-[#081b35]">Request an assessment</Link>
-          <a href={`https://wa.me/919444614182?text=${encodeURIComponent("I need help with " + page.country + " tax compliance.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-md border border-white/30 px-5 py-3 text-sm font-semibold text-white">WhatsApp FileFast</a>
+          <Link href="/global-tax-quote" className="market-detail-hero__primary">Request an assessment ↗</Link>
+          <a href={`https://wa.me/919444614182?text=${encodeURIComponent("I need help with " + page.country + " tax compliance.")}`} target="_blank" rel="noopener noreferrer" className="market-detail-hero__secondary">WhatsApp FileFast</a>
         </div>
       </div>
     </section>

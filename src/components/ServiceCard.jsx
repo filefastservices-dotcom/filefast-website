@@ -2,25 +2,19 @@ import Link from "next/link";
 
 export default function ServiceCard({ service }) {
   return (
-    <Link
-      href={`/services/${service.slug}`}
-      className="group block rounded-sm border border-silver/70 bg-white p-6 transition hover:-translate-y-0.5 hover:border-gold hover:shadow-lg hover:shadow-navy/5"
-    >
-      <p className="eyebrow">{service.category}</p>
-      <h3 className="mt-2 font-display text-lg font-semibold text-navy group-hover:text-gold-dark">
-        {service.name}
-      </h3>
-      <p className="mt-2 text-sm leading-relaxed text-navy/70">
-        {service.shortDescription}
-      </p>
-      {service.offerPrice ? (
-        <div className="mt-4 flex items-baseline gap-2">
-          <span className="text-lg font-semibold text-navy">From ₹{Number(service.offerPrice).toLocaleString("en-IN")}</span>
-        </div>
-      ) : <p className="mt-4 text-sm font-semibold text-navy">Custom quotation</p>}
-      <span className="mt-2 inline-block text-sm font-semibold text-gold-dark">
-        View scope & pricing →
-      </span>
+    <Link href={"/services/" + service.slug} className="service-directory-card group">
+      <div className="flex items-start justify-between gap-3">
+        <p className="service-directory-card__category">{service.category}</p>
+        <span className="service-directory-card__arrow" aria-hidden="true">↗</span>
+      </div>
+      <h3 className="mt-4 font-display text-xl font-semibold leading-snug text-navy group-hover:text-gold-dark">{service.name}</h3>
+      <p className="mt-3 text-sm leading-7 text-navy/65">{service.shortDescription}</p>
+      <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3 border-t border-slate-100 pt-4">
+        {service.offerPrice ? (
+          <span className="text-sm font-bold text-navy">From ₹{Number(service.offerPrice).toLocaleString("en-IN")}{service.pricingUnit ? <span className="ml-1 text-xs font-normal text-slate-500">{service.pricingUnit}</span> : null}</span>
+        ) : <span className="text-sm font-semibold text-navy">Custom quotation</span>}
+        <span className="text-xs font-bold text-gold-dark">View scope & fees</span>
+      </div>
     </Link>
   );
 }

@@ -133,6 +133,11 @@ function renderInline(text = "", keyPrefix = "inline") {
   });
 }
 
+function articleHeadingId(title, index) {
+  const slug = String(title || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return "article-section-" + index + "-" + slug;
+}
+
 function renderContent(content = "") {
   const lines = String(content || "").split(/\r?\n/);
   const articleHeadingIndex = lines.findIndex((line) => line.trim().startsWith("# "));
@@ -140,10 +145,12 @@ function renderContent(content = "") {
     const value = line.trim();
     if (index === articleHeadingIndex || !value) return null;
     if (value.startsWith("### ")) {
-      return <h3 key={index} className="mb-2 mt-6 font-display text-lg font-semibold text-navy">{renderInline(value.slice(4), `h3-${index}`)}</h3>;
+      const title = value.slice(4);
+      return <h3 id={articleHeadingId(title, index)} key={index} className="mb-2 mt-6 font-display text-lg font-semibold text-navy">{renderInline(title, `h3-${index}`)}</h3>;
     }
     if (value.startsWith("## ")) {
-      return <h2 key={index} className="mb-3 mt-9 font-display text-2xl font-semibold text-navy">{renderInline(value.slice(3), `h2-${index}`)}</h2>;
+      const title = value.slice(3);
+      return <h2 id={articleHeadingId(title, index)} key={index} className="mb-3 mt-9 font-display text-2xl font-semibold text-navy">{renderInline(title, `h2-${index}`)}</h2>;
     }
     if (value.startsWith("- ")) {
       return <div key={index} className="ml-5 flex gap-2 text-sm leading-7 text-navy/80"><span aria-hidden="true">•</span><span>{renderInline(value.slice(2), `li-${index}`)}</span></div>;
@@ -155,11 +162,20 @@ function renderContent(content = "") {
     return <p key={index} className="mb-4 text-sm leading-7 text-navy/80">{renderInline(value, `p-${index}`)}</p>;
   });
 }
- 
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
+  const articleLines = String(post.content || "").split(/\r?\n/);
+  const tableOfContents = articleLines.map((line, index) => {
+    const value = line.trim();
+    if (value.startsWith("## ") && !value.startsWith("### ")) return { title: value.slice(3), id: articleHeadingId(value.slice(3), index), level: 2 };
+    if (value.startsWith("### ")) return { title: value.slice(4), id: articleHeadingId(value.slice(4), index), level: 3 };
+    return null;
+  }).filter(Boolean);
+  const articleWordCount = String(post.content || "").trim().split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(1, Math.ceil(articleWordCount / 220));
   const allPosts = await getBlogPosts();
   const relatedPosts = allPosts.filter((item) => item.slug !== post.slug && item.category === post.category).slice(0, 3);
   const topicSlug = String(post.category || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -243,13 +259,24 @@ export default async function BlogPostPage({ params }) {
         {post.title}
       </h1>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-silver/60 pb-5 text-xs text-navy/55">
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-silver/60 pb-5 text-xs text-navy/55">
         <span className="font-semibold text-navy/75">FileFast Global Editorial Team</span>
         <span aria-hidden="true">·</span>
         <span>General educational information</span>
-        {(toValidIsoDate(post.updatedAt) || toValidIsoDate(post.createdAt)) ? <><span aria-hidden="true">·</span><time dateTime={toValidIsoDate(post.updatedAt) || toValidIsoDate(post.createdAt)}>Updated {new Date(toValidIsoDate(post.updatedAt) || toValidIsoDate(post.createdAt)).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}</time></> : null}
+        <span aria-hidden="true">·</span>
+        <span>{readingMinutes} min read</span>
+        {toValidIsoDate(post.createdAt) ? <><span aria-hidden="true">·</span><time dateTime={toValidIsoDate(post.createdAt)}>Published {new Date(toValidIsoDate(post.createdAt)).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}</time></> : null}
+        {toValidIsoDate(post.updatedAt) ? <><span aria-hidden="true">·</span><time dateTime={toValidIsoDate(post.updatedAt)}>Updated {new Date(toValidIsoDate(post.updatedAt)).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}</time></> : null}
       </div>
-      <div className="mt-8">
+      {tableOfContents.length > 1 ? (
+        <nav className="article-toc mt-7" aria-label="Table of contents">
+          <p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold-dark">In this guide</p>
+          <ol className="mt-3 grid gap-2 sm:grid-cols-2">
+            {tableOfContents.map((item) => <li key={item.id} className={item.level === 3 ? "pl-4" : ""}><a href={"#" + item.id} className="text-sm text-navy/75 underline decoration-silver underline-offset-4 hover:text-gold-dark">{item.title}</a></li>)}
+          </ol>
+        </nav>
+      ) : null}
+      <div className="article-body mt-8">
         {renderContent(post.content)}
       </div>
 

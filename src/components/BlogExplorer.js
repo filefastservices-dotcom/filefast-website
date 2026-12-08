@@ -46,8 +46,8 @@ export default function BlogExplorer({ posts }) {
   const hasMorePosts = visibleCount < filteredPosts.length;
 
   return (
-    <div className="mt-10">
-      <div className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-[1fr_auto]">
+    <div className="blog-explorer mt-10">
+      <div className="blog-explorer__filters mx-auto grid max-w-4xl gap-3 sm:grid-cols-[1fr_auto]">
         <label className="block">
           <span className="sr-only">Search articles</span>
           <input
@@ -75,13 +75,13 @@ export default function BlogExplorer({ posts }) {
       </p>
 
       {filteredPosts.length > 0 ? (
-        <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="blog-explorer__grid mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visiblePosts.map((post) => (
-            <article key={post.slug} className="flex h-full flex-col rounded-sm border border-silver/70 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-md">
+            <article key={post.slug} className="blog-explorer__card flex h-full flex-col rounded-xl border border-silver/70 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-md">
               <p className="eyebrow">{post.category || "Tax & Compliance"}</p>
               <h2 className="mt-2 font-display text-lg font-semibold leading-snug text-navy">{getCardTitle(post)}</h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/70">{getCardExcerpt(post, post.category)}</p>
-              <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex items-center text-sm font-semibold text-blue-700 underline underline-offset-4">
+              <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex items-center text-sm font-semibold text-gold-dark underline underline-offset-4">
                 Read guide <span aria-hidden="true" className="ml-1">→</span>
               </Link>
             </article>
@@ -94,7 +94,7 @@ export default function BlogExplorer({ posts }) {
           <button
             type="button"
             onClick={() => { setQuery(""); setCategory("All topics"); setVisibleCount(12); }}
-            className="mt-5 text-sm font-semibold text-blue-700 underline underline-offset-4"
+            className="mt-5 text-sm font-semibold text-gold-dark underline underline-offset-4"
           >
             Clear filters
           </button>
