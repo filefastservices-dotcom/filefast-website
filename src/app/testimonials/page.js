@@ -20,7 +20,7 @@ export default async function TestimonialsPage() {
   const clientCount = testimonials.length - googleCount;
 
   return (
-    <section className="container-page py-14 sm:py-20">
+    <section className="testimonials-page container-page py-14 sm:py-20">
       <p className="eyebrow text-center">Client Testimonials</p>
       <h1 className="mt-2 text-center font-display text-4xl font-semibold text-navy">
         Client Feedback & Google Review Highlights
@@ -39,7 +39,7 @@ export default async function TestimonialsPage() {
       </div>
 
       <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3 text-center">
-        <div className="border border-silver/70 p-4">
+        <div className="rounded-xl border border-silver/70 bg-white p-5 shadow-sm">
           <p className="font-display text-2xl font-semibold text-navy">{googleCount}</p>
           <p className="mt-1 text-xs text-navy/60">Selected Google excerpts</p>
         </div>
@@ -49,7 +49,7 @@ export default async function TestimonialsPage() {
         </div>
       </div>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="testimonials-page__grid mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {testimonials.length > 0 ? (
           testimonials.map((t) => <TestimonialCard key={t._id} testimonial={t} />)
         ) : (

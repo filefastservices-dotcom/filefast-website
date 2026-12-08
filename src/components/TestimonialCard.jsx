@@ -1,6 +1,6 @@
 export default function TestimonialCard({ testimonial }) {
   return (
-    <div className="flex h-full flex-col rounded-sm border border-silver/70 bg-white p-6">
+    <div className="testimonial-card flex h-full flex-col rounded-xl border border-silver/70 bg-white p-6">
       <div className="flex gap-1 text-gold" aria-hidden="true">
         {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
           <span key={i}>★</span>

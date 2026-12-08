@@ -13,7 +13,7 @@ export default function GlobalTaxEnquiryForm() {
   const [countriesSelected, setCountriesSelected] = useState([]);
   const [channelsSelected, setChannelsSelected] = useState([]);
   const [helpSelected, setHelpSelected] = useState([]);
-  const [details, setDetails] = useState({ businessCountry: "", entityType: "Company / LLP", productType: "Physical goods", stockLocations: "", salesVolume: "Not sure", name: "", mobile: "", email: "", consent: false });
+  const [details, setDetails] = useState({ businessName: "", businessCountry: "", entityType: "Company / LLP", productType: "Physical goods", stockLocations: "", salesVolume: "Not sure", name: "", mobile: "", email: "", preferredContact: "WhatsApp", consent: false });
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
@@ -29,20 +29,20 @@ export default function GlobalTaxEnquiryForm() {
     const message = [
       "GLOBAL TAX ENQUIRY",
       "Target markets: " + countriesSelected.join(", "),
-      "Business established in: " + details.businessCountry,
+      "Business name: " + (details.businessName || "Not provided"),\n      "Business established in: " + details.businessCountry,
       "Entity type: " + details.entityType,
       "Products/services: " + details.productType,
       "Sales channels: " + channelsSelected.join(", "),
       "Inventory / stock locations: " + (details.stockLocations || "Not specified"),
       "Estimated annual cross-border sales: " + details.salesVolume,
-      "Required support: " + helpSelected.join(", "),
+      "Required support: " + helpSelected.join(", "),\n      "Preferred contact: " + details.preferredContact,
       "Consent: " + (details.consent ? "Given" : "Not given")
     ].join("\n").slice(0, 1900);
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: details.name, mobile: details.mobile, email: details.email, serviceInterested: "Global Tax & VAT Enquiry", message, source: "global-tax-quote-calculator", consent: details.consent })
+        body: JSON.stringify({ name: details.name, mobile: details.mobile, email: details.email, businessName: details.businessName, businessType: details.entityType, businessCountry: details.businessCountry, preferredContact: details.preferredContact, targetCountry: countriesSelected.join(", "), salesChannel: channelsSelected.join(", "), salesVolume: details.salesVolume, serviceInterested: "Global Tax & VAT Enquiry", message, source: "global-tax-quote-calculator", consent: details.consent })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not submit your enquiry.");
@@ -67,6 +67,7 @@ export default function GlobalTaxEnquiryForm() {
     <div className="p-5 sm:p-8">
       {step === 1 && <section aria-labelledby="global-step-one"><h2 id="global-step-one" className="font-display text-xl font-semibold text-navy">Where do you operate?</h2><p className="mt-2 text-sm text-slate-600">Select the countries or regions where you sell, hold stock or plan to expand.</p>
         <fieldset className="mt-6"><legend className={labelClass}>Target markets <span className="text-red-600">*</span></legend><div className="grid gap-3 sm:grid-cols-2">{countries.map((item) => <label key={item} className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm hover:border-gold"><input type="checkbox" checked={countriesSelected.includes(item)} onChange={() => toggle(countriesSelected, setCountriesSelected, item)} className="h-4 w-4 accent-[#b68a36]" />{item}</label>)}</div></fieldset>
+        <div className="mt-6"><label className={labelClass} htmlFor="businessName">Business / organisation name</label><input id="businessName" maxLength={120} className={inputClass} value={details.businessName} onChange={(e) => update("businessName", e.target.value)} placeholder="Optional" /></div>
         <div className="mt-6"><label className={labelClass} htmlFor="businessCountry">Where is your business legally established?</label><input id="businessCountry" className={inputClass} value={details.businessCountry} onChange={(e) => update("businessCountry", e.target.value)} placeholder="e.g. India" /></div>
         <div className="mt-5"><label className={labelClass} htmlFor="entityType">Business structure</label><select id="entityType" className={inputClass} value={details.entityType} onChange={(e) => update("entityType", e.target.value)}><option>Company / LLP</option><option>Individual / Sole proprietor</option><option>Partnership</option><option>Startup</option><option>Other / not yet established</option></select></div>
       </section>}
@@ -80,6 +81,7 @@ export default function GlobalTaxEnquiryForm() {
       {step === 3 && <section aria-labelledby="global-step-three"><h2 id="global-step-three" className="font-display text-xl font-semibold text-navy">Where should we send your assessment?</h2><p className="mt-2 text-sm text-slate-600">Only your contact details are needed to respond. Do not share tax portal passwords, OTPs or bank credentials.</p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2"><div><label className={labelClass} htmlFor="leadName">Your name <span className="text-red-600">*</span></label><input id="leadName" autoComplete="name" required minLength={2} maxLength={100} className={inputClass} value={details.name} onChange={(e) => update("name", e.target.value)} /></div><div><label className={labelClass} htmlFor="leadMobile">Phone / WhatsApp <span className="text-red-600">*</span></label><input id="leadMobile" type="tel" autoComplete="tel" required minLength={7} maxLength={30} className={inputClass} value={details.mobile} onChange={(e) => update("mobile", e.target.value)} /></div></div>
         <div className="mt-5"><label className={labelClass} htmlFor="leadEmail">Business email <span className="text-red-600">*</span></label><input id="leadEmail" type="email" autoComplete="email" required maxLength={254} className={inputClass} value={details.email} onChange={(e) => update("email", e.target.value)} /></div>
+        <div className="mt-5"><label className={labelClass} htmlFor="preferredContact">Preferred contact method</label><select id="preferredContact" className={inputClass} value={details.preferredContact} onChange={(e) => update("preferredContact", e.target.value)}><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></div>
         <label className="mt-6 flex items-start gap-3 text-xs leading-5 text-slate-600"><input type="checkbox" required checked={details.consent} onChange={(e) => update("consent", e.target.checked)} className="mt-1 h-4 w-4 accent-[#b68a36]" /><span>I agree that FileFast Global may use these details to respond to my enquiry. See the <a className="underline" href="/privacy-policy">Privacy Policy</a>.</span></label>
         <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-600">This is an initial enquiry, not a tax determination or instant binding quote. Final scope depends on country rules, transaction data and local specialist requirements.</p>
       </section>}
