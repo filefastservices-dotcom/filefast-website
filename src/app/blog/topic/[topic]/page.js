@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBlogPosts } from "@/lib/data";
 
+export const dynamic = "force-dynamic";
+
 const SITE_URL = "https://www.filefastglobal.com";
 
 function topicSlug(category) {
@@ -17,12 +19,6 @@ function getTopic(posts, slug) {
   const category = categories.find((item) => topicSlug(item) === slug);
   if (!category) return null;
   return { category, posts: posts.filter((post) => post.category === category) };
-}
-
-export async function generateStaticParams() {
-  const posts = await getBlogPosts();
-  const categories = [...new Set(posts.map((post) => post.category).filter(Boolean))];
-  return categories.map((category) => ({ topic: topicSlug(category) }));
 }
 
 export async function generateMetadata({ params }) {
