@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getServices } from "@/lib/data";
 
 export const metadata = {
-  title: "Pricing & Compliance Packages | FileFast Global",
+  title: "Pricing & Compliance Packages",
   description: "View FileFast Global's published GST, ITR, registration and accounting service fees, compare compliance engagement options, and request a clear scope-based quotation.",
   alternates: { canonical: "/pricing" },
   openGraph: {
