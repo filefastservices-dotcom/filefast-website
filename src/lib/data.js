@@ -133,7 +133,9 @@ export async function getBlogPosts({ limit } = {}) {
     // Do not reintroduce a starter article that an admin has deliberately unpublished.
     const knownSlugs = new Set(knownPosts.map((post) => post.slug));
     const visiblePosts = merged.filter((post) => !knownSlugs.has(post.slug) || result.some((stored) => stored.slug === post.slug));
-    // Keep published indexes and sitemaps limited to articles with a title and actual body content.\n    const contentReadyPosts = visiblePosts.filter(hasPublishedArticleContent);\n    const uniquePosts = uniqueBlogPosts(contentReadyPosts);
+    // Keep published indexes and sitemaps limited to articles with a title and actual body content.
+    const contentReadyPosts = visiblePosts.filter(hasPublishedArticleContent);
+    const uniquePosts = uniqueBlogPosts(contentReadyPosts);
     return limit ? uniquePosts.slice(0, limit) : uniquePosts;
   } catch (err) {
     console.error("getBlogPosts failed:", err.message);
@@ -149,11 +151,14 @@ export async function getBlogPostBySlug(slug) {
     if (storedPost) {
       if (!storedPost.isPublished) return null;
       const result = JSON.parse(JSON.stringify(storedPost));
-      const mergedPost = mergeEditorialBlogContent([result])[0] || result;\n      return hasPublishedArticleContent(mergedPost) ? mergedPost : null;
+      const mergedPost = mergeEditorialBlogContent([result])[0] || result;
+      return hasPublishedArticleContent(mergedPost) ? mergedPost : null;
     }
-    const fallbackPost = starterBlogPosts.find((item) => item.slug === slug) || null;\n    return hasPublishedArticleContent(fallbackPost) ? fallbackPost : null;
+    const fallbackPost = starterBlogPosts.find((item) => item.slug === slug) || null;
+    return hasPublishedArticleContent(fallbackPost) ? fallbackPost : null;
   } catch (err) {
     console.error("getBlogPostBySlug failed:", err.message);
-    return starterBlogPosts.find((item) => item.slug === slug) || null;
+    const fallbackPost = starterBlogPosts.find((item) => item.slug === slug) || null;
+    return hasPublishedArticleContent(fallbackPost) ? fallbackPost : null;
   }
 }
