@@ -107,6 +107,10 @@ function mergeEditorialBlogContent(databasePosts) {
 }
 
 
+function hasPublishedArticleContent(post) {
+  return Boolean(post?.title?.trim() && typeof post.content === "string" && post.content.trim());
+}
+
 function uniqueBlogPosts(posts) {
   const seenSlugs = new Set();
   return posts.filter((post) => {
@@ -129,11 +133,11 @@ export async function getBlogPosts({ limit } = {}) {
     // Do not reintroduce a starter article that an admin has deliberately unpublished.
     const knownSlugs = new Set(knownPosts.map((post) => post.slug));
     const visiblePosts = merged.filter((post) => !knownSlugs.has(post.slug) || result.some((stored) => stored.slug === post.slug));
-    const uniquePosts = uniqueBlogPosts(visiblePosts);
+    // Keep published indexes and sitemaps limited to articles with a title and actual body content.\n    const contentReadyPosts = visiblePosts.filter(hasPublishedArticleContent);\n    const uniquePosts = uniqueBlogPosts(contentReadyPosts);
     return limit ? uniquePosts.slice(0, limit) : uniquePosts;
   } catch (err) {
     console.error("getBlogPosts failed:", err.message);
-    const fallbackPosts = uniqueBlogPosts(starterBlogPosts);
+    const fallbackPosts = uniqueBlogPosts(starterBlogPosts.filter(hasPublishedArticleContent));
     return limit ? fallbackPosts.slice(0, limit) : fallbackPosts;
   }
 }
@@ -145,9 +149,9 @@ export async function getBlogPostBySlug(slug) {
     if (storedPost) {
       if (!storedPost.isPublished) return null;
       const result = JSON.parse(JSON.stringify(storedPost));
-      return mergeEditorialBlogContent([result])[0] || result;
+      const mergedPost = mergeEditorialBlogContent([result])[0] || result;\n      return hasPublishedArticleContent(mergedPost) ? mergedPost : null;
     }
-    return starterBlogPosts.find((item) => item.slug === slug) || null;
+    const fallbackPost = starterBlogPosts.find((item) => item.slug === slug) || null;\n    return hasPublishedArticleContent(fallbackPost) ? fallbackPost : null;
   } catch (err) {
     console.error("getBlogPostBySlug failed:", err.message);
     return starterBlogPosts.find((item) => item.slug === slug) || null;
