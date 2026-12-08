@@ -21,7 +21,7 @@
     "check:editorial-backlog": "node scripts/check-editorial-backlog.cjs"
   },
   "dependencies": {
-    "next": "14.2.5",
+    "next": "16.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "mongoose": "^9.13.1",
