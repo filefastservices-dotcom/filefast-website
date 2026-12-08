@@ -29,13 +29,15 @@ export default function GlobalTaxEnquiryForm() {
     const message = [
       "GLOBAL TAX ENQUIRY",
       "Target markets: " + countriesSelected.join(", "),
-      "Business name: " + (details.businessName || "Not provided"),\n      "Business established in: " + details.businessCountry,
+      "Business name: " + (details.businessName || "Not provided"),
+      "Business established in: " + details.businessCountry,
       "Entity type: " + details.entityType,
       "Products/services: " + details.productType,
       "Sales channels: " + channelsSelected.join(", "),
       "Inventory / stock locations: " + (details.stockLocations || "Not specified"),
       "Estimated annual cross-border sales: " + details.salesVolume,
-      "Required support: " + helpSelected.join(", "),\n      "Preferred contact: " + details.preferredContact,
+      "Required support: " + helpSelected.join(", "),
+      "Preferred contact: " + details.preferredContact,
       "Consent: " + (details.consent ? "Given" : "Not given")
     ].join("\n").slice(0, 1900);
     try {
