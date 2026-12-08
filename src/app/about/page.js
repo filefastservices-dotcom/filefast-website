@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Founder | Gnanavel M — FileFast Global",
+  title: "Founder | Gnanavel M",
   description: "Meet Gnanavel M, founder of FileFast Global in Chennai. Explore his commerce education, tax and compliance experience, digital capabilities, professional focus and vision.",
   alternates: { canonical: "/about" },
   openGraph: {
