@@ -49,6 +49,9 @@ jobs:
       - name: Test lead CSV export column alignment
         run: pnpm run test:lead-export
 
+      - name: Test public form spam protection and attribution
+        run: pnpm run test:form-protection
+
       - name: Check internal routes
         run: pnpm run check:routes
 
