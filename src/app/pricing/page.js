@@ -100,8 +100,8 @@ export default async function PricingPage() {
                 <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                   {group.services.map((service) => (
                     <Link key={service._id || service.slug} href={"/services/" + service.slug} className="pricing-service-row">
-                      <span className="min-w-0"><strong className="block text-sm text-navy">{service.name}</strong><span className="mt-1 block text-xs leading-5 text-slate-500">{service.shortDescription}</span></span>
-                      <span className="shrink-0 text-right text-sm font-bold text-navy">{service.offerPrice ? "₹" + Number(service.offerPrice).toLocaleString("en-IN") : "Quote"}<span className="mt-1 block text-[10px] font-normal text-slate-500">{service.pricingUnit || (service.offerPrice ? "Published fee" : "On assessment")}</span></span>
+                      <span className="min-w-0"><strong className="block text-sm text-navy">{service.name}</strong><span className="mt-1 block text-xs leading-5 text-slate-500">{service.shortDescription}</span>{service.pricingNote ? <span className="mt-2 block line-clamp-3 text-[11px] font-normal leading-5 text-slate-500">{service.pricingNote}</span> : null}</span>
+                      <span className="shrink-0 text-right text-sm font-bold text-navy">{service.offerPrice ? "₹" + Number(service.offerPrice).toLocaleString("en-IN") : "Quote"}<span className="mt-1 block text-[10px] font-semibold text-gold-dark">{service.offerLabel || (service.offerPrice ? "Published fee" : "On assessment")}</span><span className="mt-1 block text-[10px] font-normal text-slate-500">{service.pricingUnit || (service.offerPrice ? "Published fee" : "On assessment")}</span></span>
                     </Link>
                   ))}
                 </div>
