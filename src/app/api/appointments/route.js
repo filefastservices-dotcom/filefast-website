@@ -28,6 +28,11 @@ export async function POST(req) {
     return NextResponse.json({ error: "Please submit a valid appointment request." }, { status: 400 });
   }
 
+  // Match the consultation form's honeypot: silently accept bots without storing an appointment.
+  if (cleanText(body.website, 200)) {
+    return NextResponse.json({ success: true, appointmentId: "" }, { status: 201 });
+  }
+
   const clientName = cleanText(body.clientName, MAX.name);
   const clientEmail = cleanText(body.clientEmail, MAX.email);
   const clientPhone = cleanText(body.clientPhone, MAX.phone);
