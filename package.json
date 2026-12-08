@@ -12,6 +12,7 @@
     "check:image-sizes": "node scripts/check-image-sizes.js",
     "test:blog-validation": "node --test scripts/blog-validation.test.cjs",
     "test:lead-export": "node --test scripts/lead-export.test.cjs",
+    "test:form-protection": "node --test scripts/form-protection.test.cjs",
     "check:async-route-params": "node scripts/check-async-route-params.cjs",
     "check:admin-middleware": "node scripts/check-admin-middleware.cjs",
     "check:admin-login-security": "node scripts/check-admin-login-security.cjs",
