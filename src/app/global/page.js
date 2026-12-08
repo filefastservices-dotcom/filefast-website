@@ -55,20 +55,21 @@ const FAQS = [
 export default function GlobalTaxPage() {
   return (
     <>
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="container-page max-w-4xl">
-          <p className="eyebrow text-gold">Built for cross-border business</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            Tax and compliance support for your next market.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-silver">
-            FileFast helps founders plan, organise and coordinate their tax and compliance work as they expand across India, the UK, the US and Europe.
-          </p>
-          <Link href="/appointments" className="btn-gold mt-8">
-            Plan your expansion
-          </Link>
-        </div>
-      </section>
+      <section className="global-page-hero">
+  <div className="container-page grid gap-10 py-16 sm:py-20 lg:min-h-[590px] lg:grid-cols-[1fr_.9fr] lg:items-center lg:py-24">
+    <div>
+      <p className="global-page-hero__eyebrow">International tax & business compliance</p>
+      <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">Take your business across borders. <span>Keep compliance in view.</span></h1>
+      <p className="mt-6 max-w-2xl text-base leading-8 text-white/70">Plan the next market with a clearer view of VAT, sales-tax, records and reporting requirements. FileFast helps Indian and overseas businesses organise information and coordinate with qualified local professionals where needed.</p>
+      <div className="mt-8 flex flex-wrap gap-3"><Link href="/global-tax-quote" className="global-page-hero__primary">Request a country assessment ↗</Link><Link href="/appointments" className="global-page-hero__secondary">Book a consultation</Link></div>
+      <p className="mt-6 text-xs leading-6 text-white/45">India-based service coordination · UK · EU · UAE · US</p>
+    </div>
+    <div className="global-page-hero__visual" aria-label="Illustrative international tax market coverage">
+      <div className="global-page-hero__globe"><span>IN</span><span>GB</span><span>EU</span><span>AE</span><span>US</span></div>
+      <div className="global-page-hero__visual-note"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold-dark">Cross-border readiness</p><p className="mt-2 font-display text-xl font-semibold text-navy">One organised view of your markets.</p><p className="mt-2 text-sm leading-6 text-slate-600">Business model · Transaction records · Jurisdiction review · Local specialist coordination</p></div>
+    </div>
+  </div>
+</section>
 
       <section className="container-page py-16 sm:py-24">
         <div className="max-w-3xl">
@@ -81,16 +82,17 @@ export default function GlobalTaxPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="global-market-grid mt-10 grid gap-5 md:grid-cols-2">
           {MARKETS.map((market) => (
-            <article key={market.name} className="rounded-sm border border-silver/70 bg-white p-7">
-              <h3 className="font-display text-2xl font-semibold text-navy">{market.name}</h3>
+            <article key={market.name} className="global-market-card rounded-xl border border-silver/70 bg-white p-7">
+              <div className="flex items-center justify-between"><span className="global-market-card__code">{({"India":"IN","United Kingdom":"GB","United States":"US","United Arab Emirates":"AE","European Union":"EU"})[market.name]}</span><span className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">Market {String(MARKETS.indexOf(market)+1).padStart(2,"0")}</span></div>
+              <h3 className="mt-5 font-display text-2xl font-semibold text-navy">{market.name}</h3>
               <ul className="mt-4 space-y-2 text-sm text-navy/70">
                 {market.services.map((service) => (
                   <li key={service} className="flex gap-2"><span className="text-gold-dark">✓</span>{service}</li>
                 ))}
               </ul>
-              {market.links?.length > 0 && <div className="mt-5 border-t border-silver/70 pt-4">{market.links.map((item) => <Link key={item.href} href={item.href} className="text-sm font-semibold text-gold-dark underline-offset-4 hover:underline">{item.label} →</Link>)}</div>}
+              <div className="mt-5 border-t border-silver/70 pt-4"><Link href={market.links?.[0]?.href || "/services"} className="text-sm font-semibold text-gold-dark underline-offset-4 hover:underline">{market.links?.[0]?.label || "Explore India tax services"} →</Link></div>
             </article>
           ))}
         </div>
