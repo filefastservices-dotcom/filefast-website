@@ -2,7 +2,7 @@ import Link from "next/link";
 import FAQExplorer from "@/components/FAQExplorer";
 
 export const metadata = {
-  title: "Tax, GST & Business Compliance FAQs | FileFast Global",
+  title: "Tax, GST & Business Compliance FAQs",
   description: "Answers to common questions about GST filing, ITR preparation, business registrations, marketplace reconciliation, accounting and international tax coordination.",
   alternates: { canonical: "/faq" },
   openGraph: {
