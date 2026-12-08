@@ -47,5 +47,13 @@ export default async function sitemap() {
     ...(lastModified(post.updatedAt) ? { lastModified: lastModified(post.updatedAt) } : {})
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...topicRoutes, ...blogRoutes];
+  // Keep sitemap loc entries unique even if a source collection contains duplicate slugs.
+  const uniqueRoutes = new Map();
+  for (const route of [...staticRoutes, ...serviceRoutes, ...topicRoutes, ...blogRoutes]) {
+    const existing = uniqueRoutes.get(route.url);
+    if (!existing || (route.lastModified && (!existing.lastModified || route.lastModified > existing.lastModified))) {
+      uniqueRoutes.set(route.url, route);
+    }
+  }
+  return [...uniqueRoutes.values()];
 }
