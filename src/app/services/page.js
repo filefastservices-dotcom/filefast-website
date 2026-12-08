@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ServiceCard from "@/components/ServiceCard";
 import { getServices } from "@/lib/data";
 
