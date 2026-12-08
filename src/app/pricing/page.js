@@ -2,13 +2,13 @@ import Link from "next/link";
 import { getServices } from "@/lib/data";
 
 export const metadata = {
-  title: "Pricing & Compliance Packages",
-  description: "Explore FileFast Global's published individual service fees and engagement options for recurring India compliance, accounting and international tax coordination.",
+  title: "Pricing & Compliance Packages | FileFast Global",
+  description: "View FileFast Global's published GST, ITR, registration and accounting service fees, compare compliance engagement options, and request a clear scope-based quotation.",
   alternates: { canonical: "/pricing" },
   openGraph: {
     url: "https://www.filefastglobal.com/pricing",
     title: "Pricing & Compliance Packages | FileFast Global",
-    description: "Compare published service fees and discuss the right recurring compliance or international engagement."
+    description: "Compare published FileFast Global service fees and discuss the right recurring India compliance, accounting or international tax engagement."
   }
 };
 
