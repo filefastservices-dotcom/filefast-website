@@ -24,12 +24,13 @@ export default function AppointmentBookingPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const honeypot = new FormData(e.currentTarget).get("website") || "";
     setStatus("sending");
     try {
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form)
+        body: JSON.stringify({ ...form, website: honeypot })
       });
       if (!res.ok) throw new Error("Failed");
       setStatus("success");
@@ -67,6 +68,7 @@ export default function AppointmentBookingPage() {
         </p>
 
         <form onSubmit={handleSubmit} className="appointment-page__form mt-8 space-y-4">
+          <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden"><label htmlFor="appointment-website">Leave this field empty</label><input id="appointment-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
           <div className="grid gap-4 sm:grid-cols-2">
             <input
               required
