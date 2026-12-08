@@ -22,6 +22,32 @@ export default function GlobalTaxEnquiryForm() {
 
   async function submit(event) {
     event.preventDefault();
+    const honeypot = new FormData(event.currentTarget).get("website") || "";
+    const params = new URLSearchParams(window.location.search);
+    const campaign = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
+      .map((key) => [key, params.get(key)])
+      .filter(([, value]) => value)
+      .map(([key, value]) => `${key}=${value}`);
+    let source = campaign.length ? campaign.join(" | ") : "global-tax-quote-calculator";
+    let referrerHost = "";
+
+    if (document.referrer) {
+      try {
+        const referrerUrl = new URL(document.referrer);
+        referrerHost = referrerUrl.hostname.slice(0, 120);
+        if (!campaign.length) source = referrerHost || source;
+      } catch {}
+    }
+
+    const attribution = {
+      utmSource: params.get("utm_source") || "",
+      utmMedium: params.get("utm_medium") || "",
+      utmCampaign: params.get("utm_campaign") || "",
+      utmContent: params.get("utm_content") || "",
+      utmTerm: params.get("utm_term") || "",
+      landingPage: window.location.pathname,
+      referrerHost
+    };
     setError("");
     if (countriesSelected.length === 0 || helpSelected.length === 0) { setError("Select at least one target market and one service requirement."); setStep(1); return; }
     if (channelsSelected.length === 0) { setError("Select at least one sales channel."); setStep(2); return; }
@@ -44,7 +70,7 @@ export default function GlobalTaxEnquiryForm() {
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: details.name, mobile: details.mobile, email: details.email, businessName: details.businessName, businessType: details.entityType, businessCountry: details.businessCountry, preferredContact: details.preferredContact, targetCountry: countriesSelected.join(", "), salesChannel: channelsSelected.join(", "), salesVolume: details.salesVolume, serviceInterested: "Global Tax & VAT Enquiry", message, source: "global-tax-quote-calculator", consent: details.consent })
+        body: JSON.stringify({ name: details.name, mobile: details.mobile, email: details.email, businessName: details.businessName, businessType: details.entityType, businessCountry: details.businessCountry, preferredContact: details.preferredContact, targetCountry: countriesSelected.join(", "), salesChannel: channelsSelected.join(", "), salesVolume: details.salesVolume, serviceInterested: "Global Tax & VAT Enquiry", message, source, ...attribution, website: honeypot, consent: details.consent })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not submit your enquiry.");
@@ -62,6 +88,7 @@ export default function GlobalTaxEnquiryForm() {
 
   const progress = step === 1 ? "Market & business" : step === 2 ? "Sales & service" : "Contact details";
   return <form onSubmit={submit} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+    <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden"><label htmlFor="global-website">Leave this field empty</label><input id="global-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
     <div className="border-b border-slate-200 bg-slate-50 p-5 sm:p-7">
       <div className="flex items-center justify-between gap-3"><p className="text-xs font-bold uppercase tracking-widest text-gold-dark">Step {step} of 3</p><p className="text-xs font-medium text-slate-500">{progress}</p></div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#c99c42] transition-all" style={{ width: `${step * 33.333}%` }} /></div>
