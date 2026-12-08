@@ -896,3 +896,11 @@ body {
 .pricing-service-row { display:flex;min-width:0;align-items:center;justify-content:space-between;gap:14px;border:1px solid #E5E7EB;border-radius:10px;background:white;padding:15px;transition:border-color 150ms ease,box-shadow 150ms ease; }
 .pricing-service-row:hover { border-color:#C9A24B;box-shadow:0 8px 22px rgba(10,31,61,.06); }
 .pricing-category { border-top:1px solid #E5E7EB;padding-top:20px; }
+
+
+/* Searchable, grouped FAQ experience */
+.faq-explorer__item { transition:border-color 150ms ease,box-shadow 150ms ease; }
+.faq-explorer__item[open] { border-color:rgba(201,162,75,.65);box-shadow:0 10px 28px rgba(10,31,61,.045); }
+.faq-explorer__number { display:grid;width:28px;height:28px;flex:0 0 auto;place-items:center;border-radius:8px;background:#F6EDD9;color:#785B21;font-size:10px;font-weight:850; }
+.faq-explorer__plus { color:#9E7C32;font-size:20px;font-weight:400;line-height:1;transition:transform 150ms ease; }
+.faq-explorer__item[open] .faq-explorer__plus { transform:rotate(45deg); }
