@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
   const posts = await getBlogPosts();
   const result = getTopic(posts, topic);
   if (!result) return {};
-  const title = result.category + " Guides & Checklists | FileFast Global";
+  const title = result.category + " Guides & Checklists";
   const description = "Explore practical " + result.category.toLowerCase() + " guides, document checklists and compliance explainers from FileFast Global. Verify current rules and requirements with the relevant official authority.";
   return {
     title,
