@@ -12,6 +12,7 @@ const BUSINESS_LINKS = [
   { href: "/services?category=Digital%20Business%20Services", label: "E-commerce compliance" },
   { href: "/services?category=Licenses", label: "Licences & registrations" },
   { href: "/services?category=Compliance%20Services", label: "Business compliance" },
+  { href: "/pricing", label: "Pricing & engagement options" },
   { href: "/business-compliance-review", label: "Compliance review" }
 ];
 
@@ -35,6 +36,7 @@ export default function Header() {
           </details>
           <Link href="/global" className="site-nav-link">Global Tax</Link>
           <Link href="/services?category=Accounting%20Services" className="site-nav-link">Accounting</Link>
+          <Link href="/pricing" className="site-nav-link">Pricing</Link>
           <details className="site-nav-menu">
             <summary>Business Services <span aria-hidden="true">⌄</span></summary>
             <MenuLinks items={BUSINESS_LINKS} />
@@ -60,6 +62,7 @@ export default function Header() {
             {INDIA_LINKS.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
             <Link href="/global">Global Tax</Link>
             <Link href="/services?category=Accounting%20Services">Accounting</Link>
+            <Link href="/pricing">Pricing & engagement options</Link>
             <p>Business Services</p>
             {BUSINESS_LINKS.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
             <Link href="/blog">Resources & Knowledge Centre</Link>

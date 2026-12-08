@@ -878,3 +878,21 @@ body {
 .blog-explorer__filters input:focus,.blog-explorer__filters select:focus {border-color:#C9A24B;outline:3px solid rgba(201,162,75,.16);}
 @media(max-width:639px){.global-page-hero__visual{min-height:330px}.global-page-hero__globe{width:min(78vw,300px)}.global-page-hero__visual-note{right:0;width:88%}.service-hero__scope{padding:17px}}
 @media(prefers-reduced-motion:reduce){.service-directory-card,.global-market-card{transition:none}.service-directory-card:hover,.global-market-card:hover{transform:none}}
+
+
+/* Pricing and engagement options */
+.pricing-page-hero { position:relative; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 82% 24%,rgba(201,162,75,.18),transparent 30%),linear-gradient(125deg,#08172B,#0A1F3D 65%,#153451); }
+.pricing-page-hero::after { position:absolute;z-index:-1;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;content:"";opacity:.25; }
+.pricing-page-hero__eyebrow { color:#E8C77C;font-size:10px;font-weight:850;letter-spacing:.17em;text-transform:uppercase; }
+.pricing-page-hero__primary,.pricing-page-hero__secondary { display:inline-flex;min-height:48px;align-items:center;justify-content:center;border-radius:7px;padding:0 17px;font-size:12px;font-weight:800; }
+.pricing-page-hero__primary { background:#E8C77C;color:#08172B; }
+.pricing-page-hero__secondary { border:1px solid rgba(255,255,255,.35);color:white; }
+.pricing-package { min-width:0;border:1px solid #E5E7EB;border-radius:13px;padding:24px; }
+.pricing-package--light { background:white;color:#0A1F3D; }
+.pricing-package--dark { border-color:#173451;background:#0A1F3D;color:white; }
+.pricing-package--gold { border-color:#DCC58E;background:#F5EEDC;color:#0A1F3D; }
+.pricing-package__number { color:#9E7C32;font-size:11px;font-weight:850;letter-spacing:.15em; }
+.pricing-package--dark .pricing-package__number { color:#E8C77C; }
+.pricing-service-row { display:flex;min-width:0;align-items:center;justify-content:space-between;gap:14px;border:1px solid #E5E7EB;border-radius:10px;background:white;padding:15px;transition:border-color 150ms ease,box-shadow 150ms ease; }
+.pricing-service-row:hover { border-color:#C9A24B;box-shadow:0 8px 22px rgba(10,31,61,.06); }
+.pricing-category { border-top:1px solid #E5E7EB;padding-top:20px; }
