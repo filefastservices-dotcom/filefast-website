@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 
 function Section({ eyebrow, title, children }) {
   return (
-    <div className="border-t border-silver/60 py-10 first:border-t-0 first:pt-0">
+    <div className="service-content-section border-t border-silver/60 py-10 first:border-t-0 first:pt-0">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       {title && <h2 className="mt-2 font-display text-2xl font-semibold text-navy">{title}</h2>}
       <div className="mt-4">{children}</div>
@@ -154,30 +154,41 @@ export default async function ServiceDetailPage({ params }) {
         <span aria-current="page" className="text-navy/80">{service.name}</span>
       </nav>
       {/* Hero */}
-      <section className="bg-navy py-14 text-white sm:py-20">
-        <div className="container-page">
-          <p className="eyebrow text-gold">{service.category}</p>
-          <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">{service.name}</h1>
-          <p className="mt-4 max-w-2xl text-silver/90">{service.shortDescription}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={`https://wa.me/919444614182?text=${encodeURIComponent(whatsappMsg)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gold"
-            >
-              WhatsApp Now
-            </a>
-            <a href="tel:+919444614182" className="btn-outline">
-              Call Now
-            </a>
-          </div>
-        </div>
-      </section>
+      <section className="service-hero">
+  <div className="container-page grid gap-9 py-14 sm:py-18 lg:grid-cols-[1fr_360px] lg:items-center lg:py-20">
+    <div>
+      <p className="service-hero__eyebrow">{service.category} <span aria-hidden="true">/</span> FileFast Global</p>
+      <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">{service.name}</h1>
+      <p className="mt-5 max-w-2xl text-base leading-8 text-white/75">{service.shortDescription}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href={"https://wa.me/919444614182?text=" + encodeURIComponent(whatsappMsg)} target="_blank" rel="noopener noreferrer" className="service-hero__primary">Discuss this service <span aria-hidden="true">↗</span></a>
+        <Link href="/appointments" className="service-hero__secondary">Book consultation</Link>
+      </div>
+      <p className="mt-6 text-xs leading-6 text-white/50">Scope, documents, professional fees and any third-party requirements are confirmed before engagement.</p>
+    </div>
+    <aside className="service-hero__scope">
+      <p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold-dark">Your service pathway</p>
+      <h2 className="mt-2 font-display text-xl font-semibold text-navy">A clear start to finish</h2>
+      <ol className="mt-5 space-y-3">
+        {[
+          ["01", "Understand", "Clarify the requirement and business context"],
+          ["02", "Assess", "Confirm scope, documents and dependencies"],
+          ["03", "Prepare", "Organise information and coordinate the work"],
+          ["04", "Review", "Confirm agreed deliverables and next steps"]
+        ].map(([number, title, description]) => (
+          <li key={number} className="flex gap-3 border-t border-slate-100 pt-3">
+            <span className="service-hero__scope-number">{number}</span>
+            <span><strong className="block text-sm text-navy">{title}</strong><span className="mt-1 block text-xs leading-5 text-slate-500">{description}</span></span>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+</section>
 
-      <div className="container-page grid gap-12 py-12 lg:grid-cols-3 lg:py-16">
+      <div className="service-detail-layout container-page grid gap-12 py-12 lg:grid-cols-3 lg:py-16">
         {/* Main content */}
-        <div className="lg:col-span-2">
+        <div className="service-detail-main lg:col-span-2">
           {service.fullDescription && (
             <Section eyebrow="Overview" title="Service Overview">
               <p className="whitespace-pre-line text-sm leading-relaxed text-navy/80">
@@ -305,10 +316,10 @@ export default async function ServiceDetailPage({ params }) {
         </div>
 
         {/* Sticky lead form sidebar */}
-        <div className="lg:col-span-1">
-          <div className="sticky top-24 rounded-sm border border-silver/70 bg-white p-6">
+        <div className="service-detail-aside lg:col-span-1">
+          <div className="service-enquiry-card sticky top-24 rounded-xl border border-silver/70 bg-white p-6">
             <p className="font-display text-lg font-semibold text-navy">Request This Service</p>
-            <p className="mt-1 text-sm text-navy/60">We'll respond within one business day.</p>
+            <p className="mt-1 text-sm text-navy/60">Share your requirement. We will review the details and confirm the appropriate scope and next steps.</p>
             <div className="mt-5">
               <LeadForm defaultService={service.name} />
             </div>
