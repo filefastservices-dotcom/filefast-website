@@ -106,6 +106,17 @@ function mergeEditorialBlogContent(databasePosts) {
   return [...merged, ...starterBlogPosts.filter((post) => !existingSlugs.has(post.slug))];
 }
 
+
+function uniqueBlogPosts(posts) {
+  const seenSlugs = new Set();
+  return posts.filter((post) => {
+    const slug = String(post?.slug || "").trim();
+    if (!slug || seenSlugs.has(slug)) return false;
+    seenSlugs.add(slug);
+    return true;
+  });
+}
+
 export async function getBlogPosts({ limit } = {}) {
   try {
     await connectDB();
@@ -118,10 +129,12 @@ export async function getBlogPosts({ limit } = {}) {
     // Do not reintroduce a starter article that an admin has deliberately unpublished.
     const knownSlugs = new Set(knownPosts.map((post) => post.slug));
     const visiblePosts = merged.filter((post) => !knownSlugs.has(post.slug) || result.some((stored) => stored.slug === post.slug));
-    return limit ? visiblePosts.slice(0, limit) : visiblePosts;
+    const uniquePosts = uniqueBlogPosts(visiblePosts);
+    return limit ? uniquePosts.slice(0, limit) : uniquePosts;
   } catch (err) {
     console.error("getBlogPosts failed:", err.message);
-    return limit ? starterBlogPosts.slice(0, limit) : starterBlogPosts;
+    const fallbackPosts = uniqueBlogPosts(starterBlogPosts);
+    return limit ? fallbackPosts.slice(0, limit) : fallbackPosts;
   }
 }
 
