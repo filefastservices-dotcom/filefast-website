@@ -9,7 +9,7 @@ export const metadata = {
     description: "Explore GST returns, GST IMS and ITC reconciliation, exporter refund support, marketplace TCS reconciliation, ITR, TDS/TCS, accounting and global VAT coordination from Chennai, India.",
   },
   alternates: { canonical: "/services" },
-  title: "GST, ITR, GSTR-10, QRMP & Global Business Services | FileFast",
+  title: "GST, ITR, GSTR-10, QRMP & Global Business Services",
   description: "Explore GST filing, GSTR-10, QRMP, IMS and ITC reconciliation, UK company setup readiness, TikTok Shop settlement reconciliation, bookkeeping and global VAT support."
 };
 

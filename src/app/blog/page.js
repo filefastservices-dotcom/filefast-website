@@ -9,7 +9,7 @@ export const metadata = {
     description: "Research-led guides on Indian GST returns, NRI income-tax filing, imported services and reverse charge, SaaS exports, cloud-kitchen compliance, marketplace reconciliation, accounting and international VAT.",
   },
   alternates: { canonical: "/blog" },
-  title: "GST, NRI ITR, SaaS Export & Business Tax Guides | FileFast",
+  title: "GST, NRI ITR, SaaS Export & Business Tax Guides",
   description: "Research-led guides on Indian GST returns, NRI income-tax filing, imported services and reverse charge, SaaS exports, cloud-kitchen compliance, marketplace reconciliation, accounting and international VAT."
 };
 
