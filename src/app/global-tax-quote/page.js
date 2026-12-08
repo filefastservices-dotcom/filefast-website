@@ -1,7 +1,7 @@
 import GlobalTaxEnquiryForm from "@/components/GlobalTaxEnquiryForm";
 
 export const metadata = {
-  title: "Global VAT & Tax Enquiry | UK, EU, UAE & US | FileFast Global",
+  title: "Global VAT & Tax Enquiry for UK, EU, UAE & US",
   description: "Tell FileFast Global where your business sells, where stock is held and which tax services you need. Request an initial UK VAT, EU VAT, OSS/IOSS, UAE VAT or US sales-tax assessment.",
   alternates: { canonical: "/global-tax-quote" },
   openGraph: {
