@@ -4,7 +4,7 @@ const LeadSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     mobile: { type: String, required: true },
-    email: { type: String, default: "" },
+    email: { type: String, default: "" },\n    businessName: { type: String, default: "" },\n    businessType: { type: String, default: "" },\n    businessCountry: { type: String, default: "" },\n    preferredContact: { type: String, enum: ["WhatsApp", "Phone call", "Email"], default: "WhatsApp" },\n    targetCountry: { type: String, default: "" },\n    salesChannel: { type: String, default: "" },\n    salesVolume: { type: String, default: "" },
     serviceInterested: { type: String, default: "" },
     message: { type: String, default: "" },
     source: { type: String, default: "website" },

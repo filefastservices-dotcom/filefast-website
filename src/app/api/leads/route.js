@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/requireAdmin";
 
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254;
-const MAX_SERVICE_LENGTH = 120;
+const MAX_SERVICE_LENGTH = 120;\nconst MAX_BUSINESS_NAME_LENGTH = 120;\nconst MAX_BUSINESS_TYPE_LENGTH = 80;\nconst MAX_COUNTRY_LENGTH = 100;\nconst MAX_CONTACT_METHOD_LENGTH = 30;\nconst MAX_SALES_CHANNEL_LENGTH = 80;\nconst MAX_SALES_VOLUME_LENGTH = 80;
 const MAX_MESSAGE_LENGTH = 2000;
 
 function cleanText(value, maxLength) {
@@ -30,7 +30,7 @@ export async function POST(req) {
   const name = cleanText(body?.name, MAX_NAME_LENGTH);
   const mobile = cleanText(body?.mobile, 30);
   const email = cleanText(body?.email, MAX_EMAIL_LENGTH);
-  const serviceInterested = cleanText(body?.serviceInterested, MAX_SERVICE_LENGTH);
+  const serviceInterested = cleanText(body?.serviceInterested, MAX_SERVICE_LENGTH);\n  const businessName = cleanText(body?.businessName, MAX_BUSINESS_NAME_LENGTH);\n  const businessType = cleanText(body?.businessType, MAX_BUSINESS_TYPE_LENGTH);\n  const businessCountry = cleanText(body?.businessCountry, MAX_COUNTRY_LENGTH);\n  const preferredContact = ["WhatsApp", "Phone call", "Email"].includes(body?.preferredContact) ? body.preferredContact : "WhatsApp";\n  const targetCountry = cleanText(body?.targetCountry, MAX_COUNTRY_LENGTH);\n  const salesChannel = cleanText(body?.salesChannel, MAX_SALES_CHANNEL_LENGTH);\n  const salesVolume = cleanText(body?.salesVolume, MAX_SALES_VOLUME_LENGTH);
   const message = cleanText(body?.message, MAX_MESSAGE_LENGTH);
   const source = cleanText(body?.source, 300) || "website";
   const utmSource = cleanText(body?.utmSource, 120);
@@ -53,14 +53,14 @@ export async function POST(req) {
   if (body?.consent !== true) return NextResponse.json({ error: "Please confirm that FileFast may use your details to respond to this enquiry." }, { status: 400 });
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Please enter a valid email address or leave it blank." }, { status: 400 });
 
-  const intentText = (serviceInterested + " " + message).toLowerCase();
+  const intentText = (serviceInterested + " " + message + " " + businessName + " " + businessType + " " + targetCountry).toLowerCase();
   const highIntent = /urgent|notice|suspended|cancelled|registration|monthly|regular filing|consultation|quotation|quote|deadline|penalty|appeal|refund/.test(intentText);
-  const leadScore = Math.min(100, (serviceInterested ? 35 : 0) + (message.length >= 50 ? 20 : message.length >= 15 ? 10 : 0) + (email ? 10 : 0) + (highIntent ? 35 : 0));
+  const leadScore = Math.min(100, (serviceInterested ? 30 : 0) + (message.length >= 50 ? 20 : message.length >= 15 ? 10 : 0) + (email ? 10 : 0) + (businessName ? 10 : 0) + (targetCountry ? 10 : 0) + (highIntent ? 20 : 0));
   const leadPriority = leadScore >= 65 ? "high" : "standard";
 
   try {
     await connectDB();
-    const lead = await Lead.create({ name, mobile, email, serviceInterested, message, source, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, gclid, gbraid, wbraid, msclkid, adsMeasurementConsent, adsMeasurementConsentAt: adsMeasurementConsent ? new Date() : null, landingPage, referrerHost, leadScore, leadPriority, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
+    const lead = await Lead.create({ name, mobile, email, businessName, businessType, businessCountry, preferredContact, targetCountry, salesChannel, salesVolume, serviceInterested, message, source, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, gclid, gbraid, wbraid, msclkid, adsMeasurementConsent, adsMeasurementConsentAt: adsMeasurementConsent ? new Date() : null, landingPage, referrerHost, leadScore, leadPriority, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
     const reference = `FF-${String(lead._id).slice(-8).toUpperCase()}`;
     return NextResponse.json({ success: true, reference }, { status: 201 });
   } catch (error) {

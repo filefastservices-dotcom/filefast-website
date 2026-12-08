@@ -19,6 +19,13 @@ export default function LeadForm({ defaultService = "" }) {
     name: "",
     mobile: "",
     email: "",
+    businessName: "",
+    businessType: "",
+    businessCountry: "",
+    preferredContact: "WhatsApp",
+    targetCountry: "",
+    salesChannel: "",
+    salesVolume: "",
     serviceInterested: defaultService,
     message: "",
     consent: false,
@@ -31,7 +38,7 @@ export default function LeadForm({ defaultService = "" }) {
     `Hello FileFast, I would like a consultation.\n\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email || "Not provided"}\nService: ${form.serviceInterested || "Not specified"}\nMessage: ${form.message || "Not specified"}`
   );
 
-  function update(field, value) {
+  const isInternational = /global|international/i.test(form.serviceInterested || "");\n\n  function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
@@ -125,6 +132,40 @@ export default function LeadForm({ defaultService = "" }) {
           {SERVICE_OPTIONS.map((service) => <option key={service} value={service}>{service}</option>)}
         </select>
       </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-xs font-semibold text-navy/75">Business or organisation name <span className="font-normal text-navy/50">(optional)</span>
+          <input maxLength={120} placeholder="Business name" value={form.businessName} onChange={(event) => update("businessName", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+        </label>
+        <label className="block text-xs font-semibold text-navy/75">Business type
+          <select value={form.businessType} onChange={(event) => update("businessType", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+            <option value="">Select if applicable</option><option>Individual / salaried professional</option><option>Sole proprietor</option><option>Partnership / LLP</option><option>Private limited company</option><option>Startup</option><option>E-commerce seller</option><option>Overseas business</option><option>Other</option>
+          </select>
+        </label>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-xs font-semibold text-navy/75">Business country or location
+          <input maxLength={100} placeholder="e.g. India" value={form.businessCountry} onChange={(event) => update("businessCountry", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+        </label>
+        <label className="block text-xs font-semibold text-navy/75">Preferred contact method
+          <select value={form.preferredContact} onChange={(event) => update("preferredContact", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none"><option>WhatsApp</option><option>Phone call</option><option>Email</option></select>
+        </label>
+      </div>
+      {isInternational ? (
+        <div className="rounded-lg border border-gold/30 bg-[#FFFCF4] p-4">
+          <p className="text-xs font-bold uppercase tracking-[.14em] text-gold-dark">International enquiry details</p>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <label className="block text-xs font-semibold text-navy/75">Target country or market
+              <select value={form.targetCountry} onChange={(event) => update("targetCountry", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm"><option value="">Select a market</option><option>United Kingdom</option><option>European Union</option><option>United Arab Emirates</option><option>United States</option><option>Multiple markets</option><option>Other</option></select>
+            </label>
+            <label className="block text-xs font-semibold text-navy/75">Sales channel
+              <select value={form.salesChannel} onChange={(event) => update("salesChannel", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm"><option value="">Select a channel</option><option>Amazon / marketplace</option><option>Own website / Shopify</option><option>Wholesale / B2B</option><option>Physical store</option><option>Services / digital products</option><option>Multiple channels</option></select>
+            </label>
+          </div>
+          <label className="mt-3 block text-xs font-semibold text-navy/75">Approximate annual cross-border sales
+            <select value={form.salesVolume} onChange={(event) => update("salesVolume", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm"><option value="">Prefer not to say</option><option>Below ₹10 lakh equivalent</option><option>₹10–50 lakh equivalent</option><option>₹50 lakh–₹2 crore equivalent</option><option>Above ₹2 crore equivalent</option><option>Not sure</option></select>
+          </label>
+        </div>
+      ) : null}
       <label className="block text-xs font-semibold text-navy/75">Your requirement <span className="font-normal text-navy/50">(optional)</span>
         <textarea placeholder="Briefly describe your business and requirement. Do not include passwords or OTPs." aria-label="Your requirement" rows={4} maxLength={2000} value={form.message} onChange={(event) => update("message", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
       </label>

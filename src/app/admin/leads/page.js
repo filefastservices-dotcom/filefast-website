@@ -124,10 +124,10 @@ export default function AdminLeadsPage() {
       {error && <p role="alert" className="mt-6 text-sm text-red-600">{error}</p>}
       {loading ? <p className="mt-6 text-sm text-navy/60">Loading...</p> : (
         <div className="mt-6 overflow-x-auto rounded-sm border border-silver/70 bg-white">
-          <table className="w-full min-w-[1420px] text-left text-sm">
+          <table className="w-full min-w-[1760px] text-left text-sm">
             <thead className="border-b border-silver/70 bg-silver-light text-xs uppercase tracking-wide text-navy/60">
               <tr>
-                <th className="px-4 py-3">Priority / score</th><th className="px-4 py-3">First response</th><th className="px-4 py-3">Name</th><th className="px-4 py-3">Mobile</th><th className="px-4 py-3">Email</th><th className="px-4 py-3">Service</th><th className="px-4 py-3">Source</th><th className="px-4 py-3">Campaign</th><th className="px-4 py-3">Landing page</th><th className="px-4 py-3">Message</th><th className="px-4 py-3">Date</th><th className="px-4 py-3">Ad measurement consent</th><th className="px-4 py-3">Enquiry consent</th><th className="px-4 py-3">Consent recorded</th><th className="px-4 py-3">Pipeline & follow-up</th>
+                <th className="px-4 py-3">Priority / score</th><th className="px-4 py-3">First response</th><th className="px-4 py-3">Name</th><th className="px-4 py-3">Mobile</th><th className="px-4 py-3">Email</th><th className="px-4 py-3">Business</th><th className="px-4 py-3">Business type / country</th><th className="px-4 py-3">Preferred contact</th><th className="px-4 py-3">Target market</th><th className="px-4 py-3">Service</th><th className="px-4 py-3">Source</th><th className="px-4 py-3">Campaign</th><th className="px-4 py-3">Landing page</th><th className="px-4 py-3">Message</th><th className="px-4 py-3">Date</th><th className="px-4 py-3">Ad measurement consent</th><th className="px-4 py-3">Enquiry consent</th><th className="px-4 py-3">Consent recorded</th><th className="px-4 py-3">Pipeline & follow-up</th>
               </tr>
             </thead>
             <tbody>
@@ -150,7 +150,7 @@ export default function AdminLeadsPage() {
                   <td className="px-4 py-3"><LeadPipelineEditor lead={lead} onSaved={updateLead} /></td>
                 </tr>
               ))}
-              {leads.length === 0 && <tr><td colSpan={15} className="px-4 py-6 text-center text-navy/60">No leads found.</td></tr>}
+              {leads.length === 0 && <tr><td colSpan={19} className="px-4 py-6 text-center text-navy/60">No leads found.</td></tr>}
             </tbody>
           </table>
         </div>
