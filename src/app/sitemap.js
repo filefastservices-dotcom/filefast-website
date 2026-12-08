@@ -1,5 +1,7 @@
 import { getServices, getBlogPosts } from "@/lib/data";
 
+export const dynamic = "force-dynamic";
+
 const SITE_URL = "https://www.filefastglobal.com";
 
 function lastModified(value) {
