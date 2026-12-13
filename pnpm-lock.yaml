@@ -18,8 +18,8 @@ importers:
         specifier: ^9.0.2
         version: 9.0.3
       mongoose:
-        specifier: ^9.13.1
-        version: 9.13.1
+        specifier: ^9.13.4
+        version: 9.13.4
       next:
         specifier: 14.2.5
         version: 14.2.5(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -2529,8 +2529,8 @@ packages:
     resolution: {integrity: sha512-mvIBeudAZjSXteYMl66KA/2SJoTPAYqkkFLiZK5mzrquNDbDwmtvnK9azSRXKz0TWcCcc5ATG6WiOU0qsp2xNw==}
     engines: {node: '>=16.20.1'}
 
-  mongoose@9.13.1:
-    resolution: {integrity: sha512-P2rNBaSgGIYDrAQtN/4xmsSMFy00UKhWED5pTuhpSzknopozrtdgRu9KFrZZmxpFX7Z4f2Jl5nFoo8iHVBzE/A==}
+  mongoose@9.13.4:
+    resolution: {integrity: sha512-i7SGOvBc6eFxO/aDwNH8LpxFDXqcYPsmcQYuZ65xvYW2n5HILHGjj9HRICzqa5S7eHN3aPdmY1dDP3feGMHGdw==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.9.0:
@@ -6054,7 +6054,7 @@ snapshots:
       - socks
       - supports-color
 
-  mongoose@9.13.1:
+  mongoose@9.13.4:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
