@@ -28,7 +28,7 @@ const principles = [
   },
   {
     title: "Updates and corrections",
-    text: "When we identify a material change or an error, we aim to review the affected page, update the explanation and reflect a genuine update date where the system records one. Readers can report a possible error, broken official link or outdated instruction by emailing filefast.services@gmail.com with the page URL and supporting source.",
+    text: "When we identify a material change or an error, we aim to review the affected page, update the explanation and reflect a genuine update date where the system records one. Readers can report a possible error, broken official link or outdated instruction by emailing contact@filefastglobal.com with the page URL and supporting source.",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function EditorialPolicyPage() {
         </p>
         <p className="mt-4 text-sm leading-7 text-navy/75">
           FileFast Global · Chennai, Tamil Nadu, India ·{" "}
-          <a className="font-medium underline underline-offset-2" href="mailto:filefast.services@gmail.com">filefast.services@gmail.com</a>
+          <a className="font-medium underline underline-offset-2" href="mailto:contact@filefastglobal.com">contact@filefastglobal.com</a>
         </p>
       </section>
     </article>
