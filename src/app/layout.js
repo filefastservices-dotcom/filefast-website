@@ -23,7 +23,7 @@ const organizationSchema = {
 
   telephone: "+91 9444614182",
 
-  email: "filefast.services@gmail.com",
+  email: "contact@filefastglobal.com",
 
   knowsAbout: [
     "Goods and Services Tax (GST) compliance in India",
@@ -38,7 +38,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+91 9444614182",
-    email: "filefast.services@gmail.com",
+    email: "contact@filefastglobal.com",
     contactType: "customer support",
     areaServed: ["IN", "GB", "EU", "AE", "US"],
     availableLanguage: ["English", "Tamil"]

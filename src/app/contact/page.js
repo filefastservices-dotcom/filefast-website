@@ -27,8 +27,8 @@ export default function ContactPage() {
             </p>
             <p>
               <span className="font-semibold text-navy">Email: </span>
-              <a href="mailto:filefast.services@gmail.com" className="hover:text-gold-dark">
-                filefast.services@gmail.com
+              <a href="mailto:contact@filefastglobal.com" className="hover:text-gold-dark">
+                contact@filefastglobal.com
               </a>
             </p>
             <p>

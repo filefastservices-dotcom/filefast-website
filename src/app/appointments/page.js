@@ -49,7 +49,7 @@ export default function AppointmentBookingPage() {
           </p>
           <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
             <a className="btn-gold" href={`https://wa.me/919444614182?text=${appointmentMessage}`}>Confirm on WhatsApp</a>
-            <a className="btn-outline" href={`mailto:filefast.services@gmail.com?subject=${encodeURIComponent("FileFast appointment request")}&body=${appointmentMessage}`}>Send by email</a>
+            <a className="btn-outline" href={`mailto:contact@filefastglobal.com?subject=${encodeURIComponent("FileFast appointment request")}&body=${appointmentMessage}`}>Send by email</a>
           </div>
         </div>
       </section>

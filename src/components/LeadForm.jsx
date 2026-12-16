@@ -105,7 +105,7 @@ export default function LeadForm({ defaultService = "" }) {
         <p className="mt-1 text-sm text-navy/70">Your enquiry has been received{reference ? ` (reference ${reference})` : ""}. Our team will review the requirement and respond using the contact details you supplied.</p>
         <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
           <a className="btn-gold" href={`https://wa.me/919444614182?text=${contactMessage}`} target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>
-          <a className="btn-outline" href={`mailto:filefast.services@gmail.com?subject=${encodeURIComponent("FileFast consultation request")}&body=${contactMessage}`}>Send by email</a>
+          <a className="btn-outline" href={`mailto:contact@filefastglobal.com?subject=${encodeURIComponent("FileFast consultation request")}&body=${contactMessage}`}>Send by email</a>
         </div>
       </div>
     );
