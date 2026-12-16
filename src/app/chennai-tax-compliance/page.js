@@ -52,7 +52,7 @@ const schema = {
         "name": "FileFast Global",
         "url": "https://www.filefastglobal.com",
         "telephone": "+91 9444614182",
-        "email": "filefast.services@gmail.com"
+        "email": "contact@filefastglobal.com"
       }
     },
     {
