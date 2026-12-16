@@ -14,7 +14,7 @@ const sections = [
   ["Specialist and jurisdiction-specific work", "Some services may require review, advice, representation or filing by a professional licensed or authorised in the relevant jurisdiction. Where such involvement is needed, the proposed scope and the role of the local professional should be clarified before the work proceeds."],
   ["Website content and intellectual property", "Unless stated otherwise, website text, branding, graphics and original materials are owned by or used with permission by FileFast Global. You may not reproduce or commercially exploit them without prior written permission."],
   ["External websites", "Links to government portals, regulators, marketplaces and other external websites are provided for convenience or reference. FileFast does not control those websites, their availability or their content."],
-  ["Changes and contact", "Website information and these terms may be updated. The terms and scope in a signed or otherwise accepted service engagement will govern the specific assignment where they differ from general website information. For questions, contact filefast.services@gmail.com or +91 94446 14182."]
+  ["Changes and contact", "Website information and these terms may be updated. The terms and scope in a signed or otherwise accepted service engagement will govern the specific assignment where they differ from general website information. For questions, contact contact@filefastglobal.com or +91 94446 14182."]
 ];
 
 export default function TermsPage() {
