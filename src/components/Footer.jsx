@@ -53,7 +53,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm text-silver/90">
             <li>122-72, RA Puram, Thideer Nagar, Kotturpuram, Chennai, Tamil Nadu – 600028</li>
             <li><a href="tel:+919444614182" className="hover:text-gold">+91 94446 14182</a></li>
-            <li><a href="mailto:filefast.services@gmail.com" className="hover:text-gold">filefast.services@gmail.com</a></li>
+            <li><a href="mailto:contact@filefastglobal.com" className="hover:text-gold">contact@filefastglobal.com</a></li>
             <li><a href="https://www.filefastglobal.com" className="hover:text-gold">www.filefastglobal.com</a></li>
           </ul>
         </div>
