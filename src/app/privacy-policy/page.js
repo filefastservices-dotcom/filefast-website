@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
       </section>
       <section className="mt-7 space-y-3">
         <h2 className="font-display text-xl font-semibold text-navy">Retention and your requests</h2>
-        <p className="text-sm leading-6 text-navy/75">Enquiry information may be retained for follow-up, service administration and applicable record-keeping requirements. To ask a question about your information or request a correction, contact us at <a className="underline underline-offset-2" href="mailto:filefast.services@gmail.com">filefast.services@gmail.com</a>.</p>
+        <p className="text-sm leading-6 text-navy/75">Enquiry information may be retained for follow-up, service administration and applicable record-keeping requirements. To ask a question about your information or request a correction, contact us at <a className="underline underline-offset-2" href="mailto:contact@filefastglobal.com">contact@filefastglobal.com</a>.</p>
       </section>
       <section className="mt-7 space-y-3">
         <h2 className="font-display text-xl font-semibold text-navy">Contact</h2>
