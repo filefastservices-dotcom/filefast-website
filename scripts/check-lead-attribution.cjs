@@ -62,7 +62,7 @@ for (const token of ["Priority / score", "First response", "leadScore", "leadPri
 const analyticsMetrics = read("src/app/admin/analytics/page.js");
 for (const token of ["Average first response", "High-priority leads", "Lead priority"]) if (!analyticsMetrics.includes(token)) failures.push("Analytics page is missing response/priority metric: " + token);
 const analyticsApi = read("src/app/api/admin/analytics/route.js");
-for (const token of ["priorityStats", "responseStats", "averageMinutes", "byPriority"]) if (!analyticsApi.includes(token)) failures.push("Analytics API is missing response/priority metric: " + token);
+for (const token of ["priorityStats", "responseStats", "averageMinutes", "byPriority", "byEngagementFrequency", "byMonthlyVolume"]) if (!analyticsApi.includes(token)) failures.push("Analytics API is missing response/priority/recurring-demand metric: " + token);
 for (const token of ['Lead pipeline', 'Qualified', 'Converted', 'Private team note', 'Save update', 'followUpAt']) {
   if (!leadAdmin.includes(token)) failures.push("Admin lead pipeline is missing feature: " + token);
 }
