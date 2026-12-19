@@ -5,7 +5,7 @@ import { log } from "./logger.js";
 export interface Lead {
   _id: ObjectId | string;
   name: string;
-  email?: string;
+  email: string;
   service?: string;
   serviceInterested?: string;
   source?: string;
