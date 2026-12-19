@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getBlogPosts } from "@/lib/data";
 import BlogExplorer from "@/components/BlogExplorer";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   openGraph: {
     url: "https://www.filefastglobal.com/blog",
