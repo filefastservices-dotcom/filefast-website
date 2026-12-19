@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import { MongoClient, ObjectId } from "mongodb";
-import { LeadStore } from "../src/mongo.js";
-import { loadConfig } from "../src/config.js";
+import { LeadStore } from "../src/mongo.ts";
+import { loadConfig } from "../src/config.ts";
 
 describe.skipIf(process.env.RUN_INTEGRATION !== "true")("Mongo integration", () => {
   it("atomically claims new leads and persists status", async () => {
