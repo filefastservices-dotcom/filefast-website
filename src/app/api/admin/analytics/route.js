@@ -20,7 +20,7 @@ export async function GET(req) {
     sixMonthsAgo.setMonth(now.getMonth() - 5, 1);
     sixMonthsAgo.setHours(0, 0, 0, 0);
 
-    const [totalLeads, last30Days, last90Days, monthly, byService, bySource, byCampaign, byLandingPage, byStatus, priorityStats, responseStats, paymentStats, paymentByService, paymentMonthly, blogStats] = await Promise.all([
+    const [totalLeads, last30Days, last90Days, monthly, byService, byEngagementFrequency, byMonthlyVolume, bySource, byCampaign, byLandingPage, byStatus, priorityStats, responseStats, paymentStats, paymentByService, paymentMonthly, blogStats] = await Promise.all([
       Lead.countDocuments({}),
       Lead.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
       Lead.countDocuments({ createdAt: { $gte: ninetyDaysAgo } }),
@@ -33,6 +33,14 @@ export async function GET(req) {
         { $group: { _id: { $ifNull: ["$serviceInterested", "Not specified"] }, count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: 10 }
+      ]),
+      Lead.aggregate([
+        { $group: { _id: { $cond: [{ $eq: [{ $ifNull: ["$engagementFrequency", ""] }, ""] }, "Not specified", "$engagementFrequency"] }, count: { $sum: 1 } } },
+        { $sort: { count: -1 } }
+      ]),
+      Lead.aggregate([
+        { $group: { _id: { $cond: [{ $eq: [{ $ifNull: ["$monthlyVolume", ""] }, ""] }, "Not specified", "$monthlyVolume"] }, count: { $sum: 1 } } },
+        { $sort: { count: -1 } }
       ]),
       Lead.aggregate([
         { $group: { _id: { $ifNull: ["$source", "website"] }, count: { $sum: 1 } } },
@@ -89,6 +97,8 @@ export async function GET(req) {
       leads: { total: totalLeads, last30Days, last90Days },
       monthly: monthly.map((item) => ({ month: item._id, count: item.count })),
       byService: byService.map((item) => ({ label: item._id || "Not specified", count: item.count })),
+      byEngagementFrequency: byEngagementFrequency.map((item) => ({ label: item._id, count: item.count })),
+      byMonthlyVolume: byMonthlyVolume.map((item) => ({ label: item._id, count: item.count })),
       bySource: bySource.map((item) => ({ label: item._id || "website", count: item.count })),
       byCampaign: byCampaign.map((item) => ({ label: item._id, count: item.count })),
       byLandingPage: byLandingPage.map((item) => ({ label: item._id, count: item.count })),
