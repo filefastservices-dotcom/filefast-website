@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
-import { loadConfig } from "../src/config.js";
-import { generateUnsubscribeToken, verifyUnsubscribeToken } from "../src/unsubscribe.js";
-import { renderEmail, sendWithRetry, type EmailProvider } from "../src/emailer.js";
-import type { Lead } from "../src/mongo.js";
+import { loadConfig } from "../src/config.ts";
+import { generateUnsubscribeToken, verifyUnsubscribeToken } from "../src/unsubscribe.ts";
+import { renderEmail, sendWithRetry, type EmailProvider } from "../src/emailer.ts";
+import type { Lead } from "../src/mongo.ts";
 
 const env = {
   MONGODB_URI: "mongodb://localhost:27017", MONGODB_DB: "test", MONGODB_COLLECTION: "leads",
