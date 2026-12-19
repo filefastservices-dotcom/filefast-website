@@ -3,9 +3,9 @@ const path = require("node:path");
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const checks = [
-  ["src/components/LeadForm.jsx", ["utm_source", "utm_medium", "utm_campaign", "landingPage: window.location.pathname", "referrerHost", "required checked={form.consent}", "adsMeasurementConsent: form.adsMeasurementConsent", "consent: form.consent"]],
-  ["src/app/api/leads/route.js", ["utmSource", "utmMedium", "utmCampaign", "startsWith(\"//\")", "referrerHost", "body?.consent !== true", "adsMeasurementConsent", "adsMeasurementConsentAt", "consentAt: new Date()", "consentVersion"]],
-  ["src/models/Lead.js", ["utmSource", "utmMedium", "utmCampaign", "utmContent", "utmTerm", "gclid", "gbraid", "wbraid", "msclkid", "adsMeasurementConsent", "adsMeasurementConsentAt", "landingPage", "referrerHost", "consent", "consentAt", "consentVersion"]],
+  ["src/components/LeadForm.jsx", ["utm_source", "utm_medium", "utm_campaign", "landingPage: window.location.pathname", "referrerHost", "required checked={form.consent}", "adsMeasurementConsent: form.adsMeasurementConsent", "consent: form.consent", "engagementFrequency", "monthlyVolume"]],
+  ["src/app/api/leads/route.js", ["utmSource", "utmMedium", "utmCampaign", "startsWith(\"//\")", "referrerHost", "body?.consent !== true", "adsMeasurementConsent", "adsMeasurementConsentAt", "consentAt: new Date()", "consentVersion", "engagementFrequency", "monthlyVolume", "frequencyScore"]],
+  ["src/models/Lead.js", ["utmSource", "utmMedium", "utmCampaign", "utmContent", "utmTerm", "gclid", "gbraid", "wbraid", "msclkid", "adsMeasurementConsent", "adsMeasurementConsentAt", "landingPage", "referrerHost", "consent", "consentAt", "consentVersion", "engagementFrequency", "monthlyVolume", "email_status", "email_unsubscribed"]],
   ["src/app/admin/leads/page.js", ["Campaign", "Landing page", "lead.utmCampaign", "lead.landingPage"]],
   ["src/app/api/admin/analytics/route.js", ["await requireAdmin(req)", "byCampaign", "byLandingPage", "utmCampaign", "landingPage"]],
   ["src/app/admin/analytics/page.js", ["fetch(\"/api/admin/analytics\")", "Enquiries by campaign", "Top landing pages"]],
