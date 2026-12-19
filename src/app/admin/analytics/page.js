@@ -122,6 +122,8 @@ export default function AdminAnalyticsPage() {
               ) : <p className="mt-5 text-sm text-navy/50">No lead history available yet.</p>}
             </section>
             <Breakdown title="Enquiries by service" rows={data.byService} />
+            <Breakdown title="One-time vs recurring enquiries" rows={data.byEngagementFrequency || []} empty="Engagement frequency will appear as visitors complete the new enquiry question." />
+            <Breakdown title="Monthly invoices / transaction volume" rows={data.byMonthlyVolume || []} empty="Monthly workload bands will appear for recurring service enquiries." />
             <Breakdown title="Enquiries by source" rows={data.bySource} />
             <Breakdown title="Enquiries by campaign" rows={data.byCampaign || []} empty="Campaign-tagged enquiries will appear here." />
             <Breakdown title="Top landing pages" rows={data.byLandingPage || []} empty="Landing-page attribution will appear here." />
