@@ -16,7 +16,7 @@ const textSource = fs.readFileSync(path.join(process.cwd(), "src/templates/email
 const renderHtml = Handlebars.compile(htmlSource);
 const renderText = Handlebars.compile(textSource);
 export function renderEmail(lead: Lead, unsubscribeUrl: string): Omit<EmailPayload, "to"> {
-  const context = { name: lead.name || "there", service: lead.service || "your enquiry", lead_id: String(lead._id), unsubscribe_url: unsubscribeUrl };
+  const context = { name: lead.name || "there", service: lead.serviceInterested || lead.service || "your enquiry", lead_id: String(lead._id), unsubscribe_url: unsubscribeUrl };
   return { subject: "We received your enquiry — FileFast Global", html: renderHtml(context), text: renderText(context), leadId: String(lead._id) };
 }
 export function createEmailProvider(config: Config): EmailProvider {
