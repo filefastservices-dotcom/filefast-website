@@ -46,6 +46,10 @@ export async function POST(req) {
   const salesVolume = cleanText(body?.salesVolume, MAX_SALES_VOLUME_LENGTH);
   const allowedTimelines = ["Urgent — notice or statutory deadline", "Within 7 days", "This month", "Planning ahead", "Not sure yet"];
   const timeline = allowedTimelines.includes(body?.timeline) ? body.timeline : "";
+  const allowedFrequencies = ["One-time requirement", "Monthly ongoing support", "Quarterly recurring support", "Annual filing / annual compliance", "Project-based work", "Not sure yet"];
+  const engagementFrequency = allowedFrequencies.includes(body?.engagementFrequency) ? body.engagementFrequency : "";
+  const allowedMonthlyVolumes = ["Up to 25", "26–100", "101–500", "More than 500", "Not sure"];
+  const monthlyVolume = allowedMonthlyVolumes.includes(body?.monthlyVolume) ? body.monthlyVolume : "";
   const message = cleanText(body?.message, MAX_MESSAGE_LENGTH);
   const source = cleanText(body?.source, 300) || "website";
   const utmSource = cleanText(body?.utmSource, 120);
@@ -70,13 +74,15 @@ export async function POST(req) {
 
   const intentText = (serviceInterested + " " + message + " " + businessName + " " + businessType + " " + targetCountry).toLowerCase();
   const highIntent = /urgent|notice|suspended|cancelled|registration|monthly|regular filing|consultation|quotation|quote|deadline|penalty|appeal|refund/.test(intentText);
-  const timelineScore = timeline === "Urgent — notice or statutory deadline" ? 20 : timeline === "Within 7 days" ? 15 : timeline === "This month" ? 5 : 0;
-  const leadScore = Math.min(100, (serviceInterested ? 30 : 0) + (message.length >= 50 ? 20 : message.length >= 15 ? 10 : 0) + (email ? 10 : 0) + (businessName ? 10 : 0) + (targetCountry ? 10 : 0) + (highIntent ? 20 : 0) + timelineScore);
+  const timelineScore = timeline === "Urgent — notice or statutory deadline" ? 20 : timeline === "Within 7 days" ? 15 : timeline === "This month" ? 8 : 0;
+  const frequencyScore = engagementFrequency === "Monthly ongoing support" ? 15 : engagementFrequency === "Quarterly recurring support" ? 10 : engagementFrequency === "Annual filing / annual compliance" ? 5 : engagementFrequency === "Project-based work" ? 5 : 0;
+  const volumeScore = monthlyVolume && monthlyVolume !== "Not sure" ? 10 : 0;
+  const leadScore = Math.min(100, (serviceInterested ? 15 : 0) + (businessName || businessType ? 10 : 0) + (message.length >= 120 ? 20 : message.length >= 40 ? 10 : 0) + (email ? 5 : 0) + (targetCountry ? 5 : 0) + (salesVolume && salesVolume !== "Prefer not to say" ? 5 : 0) + frequencyScore + volumeScore + timelineScore + (highIntent ? 15 : 0));
   const leadPriority = leadScore >= 65 ? "high" : "standard";
 
   try {
     await connectDB();
-    const lead = await Lead.create({ name, mobile, email, businessName, businessType, businessCountry, preferredContact, targetCountry, salesChannel, salesVolume, timeline, serviceInterested, message, source, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, gclid, gbraid, wbraid, msclkid, adsMeasurementConsent, adsMeasurementConsentAt: adsMeasurementConsent ? new Date() : null, landingPage, referrerHost, leadScore, leadPriority, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
+    const lead = await Lead.create({ name, mobile, email, businessName, businessType, businessCountry, preferredContact, targetCountry, salesChannel, salesVolume, timeline, engagementFrequency, monthlyVolume, serviceInterested, message, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, gclid, gbraid, wbraid, msclkid, adsMeasurementConsent, adsMeasurementConsentAt: adsMeasurementConsent ? new Date() : null, landingPage, referrerHost, leadScore, leadPriority, consent: true, consentAt: new Date(), consentVersion: "2026-11-23-v1" });
     const reference = `FF-${String(lead._id).slice(-8).toUpperCase()}`;
     return NextResponse.json({ success: true, reference }, { status: 201 });
   } catch (error) {
