@@ -27,7 +27,7 @@ export default function LeadForm({ defaultService = "" }) {
     salesChannel: "",
     salesVolume: "",
     timeline: "",
-    serviceInterested: defaultService,
+    serviceInterested: defaultService || "Other / not sure",
     message: "",
     consent: false,
     adsMeasurementConsent: false
@@ -130,8 +130,8 @@ export default function LeadForm({ defaultService = "" }) {
         <input type="email" placeholder="you@company.com" aria-label="Email address (optional)" autoComplete="email" value={form.email} onChange={(event) => update("email", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
       </label>
       <label className="block text-xs font-semibold text-navy/75">What do you need help with?
-        <select required aria-label="Service you need" value={form.serviceInterested} onChange={(event) => update("serviceInterested", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
-          <option value="">Choose a service</option>
+        <select aria-label="Service you need" value={form.serviceInterested} onChange={(event) => update("serviceInterested", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+          <option value="">Select a service (optional)</option>
           {defaultService && !SERVICE_OPTIONS.includes(defaultService) ? <option value={defaultService}>{defaultService}</option> : null}
           {SERVICE_OPTIONS.map((service) => <option key={service} value={service}>{service}</option>)}
         </select>
@@ -172,8 +172,7 @@ export default function LeadForm({ defaultService = "" }) {
       ) : null}
       <label className="block text-xs font-semibold text-navy/75">When do you need help? <span className="font-normal text-navy/50">(optional)</span>
         <select aria-label="Response timeline" value={form.timeline} onChange={(event) => update("timeline", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
-          <option value="">Select a timeline (optional)</option>
-          <option>Urgent — notice or statutory deadline</option><option>Within 7 days</option><option>This month</option><option>Planning ahead</option><option>Not sure yet</option>
+          <option value="">Select a timeline (optional)</option><option>Urgent — notice or statutory deadline</option><option>Within 7 days</option><option>This month</option><option>Planning ahead</option><option>Not sure yet</option>
         </select>
       </label>
       <label className="block text-xs font-semibold text-navy/75">Your requirement <span className="font-normal text-navy/50">(optional)</span>
