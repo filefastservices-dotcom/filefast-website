@@ -51,7 +51,7 @@ export default function Header() {
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <a href="https://wa.me/919444614182" target="_blank" rel="noopener noreferrer" className="site-header__whatsapp">WhatsApp</a>
-          <Link href="/appointments" className="site-header__cta">Book Consultation</Link>
+          <Link href="/business-compliance-review#request-review" className="site-header__cta">Get a Compliance Review</Link>
         </div>
 
         <details className="site-mobile-menu">
@@ -68,7 +68,7 @@ export default function Header() {
             <Link href="/blog">Resources & Knowledge Centre</Link>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/appointments" className="site-mobile-menu__cta">Book Consultation</Link>
+            <Link href="/business-compliance-review#request-review" className="site-mobile-menu__cta">Request a Review</Link>
             <a href="https://wa.me/919444614182" target="_blank" rel="noopener noreferrer">WhatsApp FileFast</a>
           </nav>
         </details>
