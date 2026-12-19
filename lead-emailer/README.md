@@ -78,7 +78,7 @@ Cron expression runs in the worker process; keep one instance per queue partitio
 }
 ```
 
-State transitions: `new/retry -> pending -> sent` or `pending -> retry/failed`. Claiming is atomic and records worker_id. Website leads now set the queue state in the Mongoose schema. The worker also recognises older records with no email_status field, but only queues records with a usable non-empty email address. Phone-only enquiries remain in the lead pipeline and are not marked as email failures. The worker supports the website's serviceInterested / createdAt fields and older service / created_at fields. The worker reclaims stale pending claims older than 15 minutes. Delivery is at-least-once: if provider acceptance succeeds and MongoDB acknowledgement fails, duplicates remain possible. Audit provider message IDs.
+State transitions: `new/retry -> pending -> sent` or `pending -> retry/failed`. Claiming is atomic and records worker_id. Website leads now set the queue state in the Mongoose schema. The worker only processes records with an explicit email_status of new or retry (or stale pending claims). Historical records without queue state are deliberately not enqueued, preventing delayed acknowledgement emails to old enquiries. Phone-only enquiries remain in the lead pipeline and use email_status=skipped; they are not treated as email failures. The worker supports the website's serviceInterested / createdAt fields and older service / created_at fields. The worker reclaims stale pending claims older than 15 minutes. Delivery is at-least-once: if provider acceptance succeeds and MongoDB acknowledgement fails, duplicates remain possible. Audit provider message IDs.
 
 Queries:
 
