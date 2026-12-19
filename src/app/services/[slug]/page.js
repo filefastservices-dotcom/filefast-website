@@ -162,7 +162,7 @@ export default async function ServiceDetailPage({ params }) {
       <p className="mt-5 max-w-2xl text-base leading-8 text-white/75">{service.shortDescription}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <a href={"https://wa.me/919444614182?text=" + encodeURIComponent(whatsappMsg)} target="_blank" rel="noopener noreferrer" className="service-hero__primary">Discuss this service <span aria-hidden="true">↗</span></a>
-        <Link href="/appointments" className="service-hero__secondary">Book consultation</Link>
+        <a href="#request-service" className="service-hero__secondary">Request a service quote</a>
       </div>
       <p className="mt-6 text-xs leading-6 text-white/50">Scope, documents, professional fees and any third-party requirements are confirmed before engagement.</p>
     </div>
@@ -317,7 +317,7 @@ export default async function ServiceDetailPage({ params }) {
 
         {/* Sticky lead form sidebar */}
         <div className="service-detail-aside lg:col-span-1">
-          <div className="service-enquiry-card sticky top-24 rounded-xl border border-silver/70 bg-white p-6">
+          <div id="request-service" className="service-enquiry-card scroll-mt-28 sticky top-24 rounded-xl border border-silver/70 bg-white p-6">
             <p className="font-display text-lg font-semibold text-navy">Request This Service</p>
             <p className="mt-1 text-sm text-navy/60">Share your requirement. We will review the details and confirm the appropriate scope and next steps.</p>
             <div className="mt-5">
