@@ -5,11 +5,13 @@ import { log } from "./logger.js";
 export interface Lead {
   _id: ObjectId | string;
   name: string;
-  email: string;
-  service: string;
+  email?: string;
+  service?: string;
+  serviceInterested?: string;
   source?: string;
+  createdAt?: Date;
   created_at?: Date;
-  email_status: "new" | "pending" | "sent" | "failed" | "retry";
+  email_status?: "new" | "pending" | "sent" | "failed" | "retry" | "skipped";
   attempts: number;
   last_attempt_at?: Date | null;
   email_response?: Record<string, unknown> | null;
@@ -29,7 +31,7 @@ export class LeadStore {
   }
   async connect(): Promise<void> {
     await this.client.connect();
-    await this.leads.createIndex({ email_status: 1, created_at: 1 });
+    await this.leads.createIndex({ email_status: 1, createdAt: 1, created_at: 1 });
     await this.leads.createIndex({ email: 1 });
     log("info", "mongo_connected", { db: this.config.MONGODB_DB, collection: this.config.MONGODB_COLLECTION });
   }
@@ -40,14 +42,17 @@ export class LeadStore {
       const filter: Filter<Lead> = {
         $or: [
           { email_status: { $in: ["new", "retry"] } },
+          // Older website leads pre-date queue fields; safely enqueue only those with an email.
+          { email_status: { $exists: false }, email_sent: { $ne: true }, email: { $type: "string", $ne: "" } },
           { email_status: "pending", last_attempt_at: { $lt: staleBefore } }
         ],
-        email_unsubscribed: { $ne: true }
+        email_unsubscribed: { $ne: true },
+        email: { $type: "string", $ne: "" }
       };
       const result = await this.leads.findOneAndUpdate(filter, {
         $set: { email_status: "pending", worker_id: this.workerId, last_attempt_at: new Date() },
         $inc: { attempts: 1 }
-      }, { sort: { created_at: 1, _id: 1 }, returnDocument: "after" });
+      }, { sort: { createdAt: 1, created_at: 1, _id: 1 }, returnDocument: "after" });
       if (!result) break;
       claimed.push(result as WithId<Lead>);
     }
