@@ -138,7 +138,7 @@ export default function AdminLeadsPage() {
                   <td className="px-4 py-3 font-medium text-navy">{lead.name}</td>
                   <td className="px-4 py-3 text-navy/70"><a href={`tel:${lead.mobile}`} className="hover:text-gold-dark">{lead.mobile}</a></td>
                   <td className="px-4 py-3 text-navy/70">{lead.email || "—"}</td>
-                  <td className="px-4 py-3 text-navy/70">{lead.serviceInterested || "—"}</td>
+                  <td className="px-4 py-3 text-navy/70">{lead.serviceInterested || "—"}{lead.timeline ? <p className="mt-1 text-xs font-semibold text-amber-700">Timing: {lead.timeline}</p> : null}</td>
                   <td className="px-4 py-3 text-navy/70">{lead.source || "website"}{lead.referrerHost ? ` · ${lead.referrerHost}` : ""}</td>
                   <td className="px-4 py-3 text-navy/70">{lead.utmCampaign || lead.utmSource || "—"}{lead.utmMedium ? ` / ${lead.utmMedium}` : ""}</td>
                   <td className="px-4 py-3 text-navy/70">{lead.landingPage || "—"}</td>
