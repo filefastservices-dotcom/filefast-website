@@ -12,6 +12,7 @@ const LeadSchema = new mongoose.Schema(
     targetCountry: { type: String, default: "" },
     salesChannel: { type: String, default: "" },
     salesVolume: { type: String, default: "" },
+    timeline: { type: String, default: "" },
     serviceInterested: { type: String, default: "" },
     message: { type: String, default: "" },
     source: { type: String, default: "website" },
