@@ -42,6 +42,7 @@ export default async function ServicesPage({ searchParams }) {
             <p className="mt-2 font-display text-xl font-semibold text-navy">Start with your business requirement.</p>
             <p className="mt-2 text-sm leading-6 text-slate-600">Tell us what you are trying to do. We can help identify the relevant service and document checklist.</p>
             <Link href="/appointments" className="mt-4 inline-flex text-sm font-bold text-navy underline decoration-gold underline-offset-4">Request a consultation ↗</Link>
+            <Link href="/online-seller-compliance" className="mt-3 block text-sm font-bold text-navy underline decoration-gold underline-offset-4">Online seller GST & settlement support ↗</Link>
           </div>
         </div>
       </section>
