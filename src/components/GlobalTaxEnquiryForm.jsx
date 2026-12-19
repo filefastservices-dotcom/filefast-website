@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackLeadGenerated } from "@/components/AnalyticsConsent";
 
 const countries = ["United Kingdom", "European Union", "United Arab Emirates", "United States", "Other country"];
 const channels = ["Amazon / marketplace", "Own website / Shopify", "Wholesale / B2B", "Physical store", "Services / digital products", "Multiple channels"];
@@ -13,7 +14,7 @@ export default function GlobalTaxEnquiryForm() {
   const [countriesSelected, setCountriesSelected] = useState([]);
   const [channelsSelected, setChannelsSelected] = useState([]);
   const [helpSelected, setHelpSelected] = useState([]);
-  const [details, setDetails] = useState({ businessName: "", businessCountry: "", entityType: "Company / LLP", productType: "Physical goods", stockLocations: "", salesVolume: "Not sure", name: "", mobile: "", email: "", preferredContact: "WhatsApp", consent: false });
+  const [details, setDetails] = useState({ businessName: "", businessCountry: "", entityType: "Company / LLP", productType: "Physical goods", stockLocations: "", salesVolume: "Not sure", timeline: "", name: "", mobile: "", email: "", preferredContact: "WhatsApp", consent: false });
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
@@ -45,6 +46,10 @@ export default function GlobalTaxEnquiryForm() {
       utmCampaign: params.get("utm_campaign") || "",
       utmContent: params.get("utm_content") || "",
       utmTerm: params.get("utm_term") || "",
+      gclid: params.get("gclid") || "",
+      gbraid: params.get("gbraid") || "",
+      wbraid: params.get("wbraid") || "",
+      msclkid: params.get("msclkid") || "",
       landingPage: window.location.pathname,
       referrerHost
     };
@@ -62,6 +67,7 @@ export default function GlobalTaxEnquiryForm() {
       "Sales channels: " + channelsSelected.join(", "),
       "Inventory / stock locations: " + (details.stockLocations || "Not specified"),
       "Estimated annual cross-border sales: " + details.salesVolume,
+      "Response timeline: " + (details.timeline || "Not specified"),
       "Required support: " + helpSelected.join(", "),
       "Preferred contact: " + details.preferredContact,
       "Consent: " + (details.consent ? "Given" : "Not given")
@@ -70,10 +76,11 @@ export default function GlobalTaxEnquiryForm() {
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: details.name, mobile: details.mobile, email: details.email, businessName: details.businessName, businessType: details.entityType, businessCountry: details.businessCountry, preferredContact: details.preferredContact, targetCountry: countriesSelected.join(", "), salesChannel: channelsSelected.join(", "), salesVolume: details.salesVolume, serviceInterested: "Global Tax & VAT Enquiry", message, source, ...attribution, website: honeypot, consent: details.consent })
+        body: JSON.stringify({ name: details.name, mobile: details.mobile, email: details.email, businessName: details.businessName, businessType: details.entityType, businessCountry: details.businessCountry, preferredContact: details.preferredContact, targetCountry: countriesSelected.join(", "), salesChannel: channelsSelected.join(", "), salesVolume: details.salesVolume, timeline: details.timeline, serviceInterested: "Global Tax & VAT Enquiry", message, source, ...attribution, website: honeypot, consent: details.consent })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not submit your enquiry.");
+      trackLeadGenerated("Global Tax & VAT Enquiry");
       setStatus("success");
     } catch (err) {
       setError(err.message || "Please try again or contact us on WhatsApp.");
@@ -105,6 +112,7 @@ export default function GlobalTaxEnquiryForm() {
         <fieldset className="mt-6"><legend className={labelClass}>Sales channels <span className="text-red-600">*</span></legend><div className="grid gap-3 sm:grid-cols-2">{channels.map((item) => <label key={item} className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm hover:border-gold"><input type="checkbox" checked={channelsSelected.includes(item)} onChange={() => toggle(channelsSelected, setChannelsSelected, item)} className="h-4 w-4 accent-[#b68a36]" />{item}</label>)}</div></fieldset>
         <div className="mt-6"><label className={labelClass} htmlFor="stockLocations">Where is your inventory / stock stored? (if applicable)</label><input id="stockLocations" className={inputClass} value={details.stockLocations} onChange={(e) => update("stockLocations", e.target.value)} placeholder="e.g. India, Germany, UK fulfilment centre" /></div>
         <div className="mt-5"><label className={labelClass} htmlFor="salesVolume">Estimated annual cross-border sales</label><select id="salesVolume" className={inputClass} value={details.salesVolume} onChange={(e) => update("salesVolume", e.target.value)}><option>Not sure</option><option>Below €10,000 / equivalent</option><option>€10,000–€100,000 / equivalent</option><option>€100,000–€1 million / equivalent</option><option>Above €1 million / equivalent</option></select></div>
+        <div className="mt-5"><label className={labelClass} htmlFor="globalTimeline">When do you need support? (optional)</label><select id="globalTimeline" className={inputClass} value={details.timeline} onChange={(e) => update("timeline", e.target.value)}><option value="">Select a timeline</option><option>Urgent — notice or statutory deadline</option><option>Within 7 days</option><option>This month</option><option>Planning ahead</option><option>Not sure yet</option></select></div>
         <fieldset className="mt-6"><legend className={labelClass}>What support do you need? <span className="text-red-600">*</span></legend><div className="grid gap-3 sm:grid-cols-2">{helpOptions.map((item) => <label key={item} className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm hover:border-gold"><input type="checkbox" checked={helpSelected.includes(item)} onChange={() => toggle(helpSelected, setHelpSelected, item)} className="h-4 w-4 accent-[#b68a36]" />{item}</label>)}</div></fieldset>
       </section>}
       {step === 3 && <section aria-labelledby="global-step-three"><h2 id="global-step-three" className="font-display text-xl font-semibold text-navy">Where should we send your assessment?</h2><p className="mt-2 text-sm text-slate-600">Only your contact details are needed to respond. Do not share tax portal passwords, OTPs or bank credentials.</p>

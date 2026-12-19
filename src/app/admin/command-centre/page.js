@@ -25,6 +25,10 @@ export default function CommandCentrePage() {
 
   useEffect(() => { load(); }, []);
 
+  const recurringEnquiries = (data?.byEngagementFrequency || [])
+    .filter((item) => ["Monthly ongoing support", "Quarterly recurring support"].includes(item.label))
+    .reduce((total, item) => total + item.count, 0);
+
   return <div className="mx-auto max-w-6xl">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div><p className="eyebrow">FileFast Global · Business intelligence</p><h1 className="mt-1 font-display text-2xl font-semibold text-navy">Marketing & sales command centre</h1><p className="mt-1 text-sm text-navy/60">A combined view of enquiries, pipeline health and recorded collections.</p></div>
@@ -39,6 +43,7 @@ export default function CommandCentrePage() {
         <Stat label="Converted leads" value={(data.byStatus || []).find(x => x.label === "converted")?.count || 0} note="Currently marked converted" />
         <Stat label="Recorded collections" value={`₹${Number(data.payments?.revenue || 0).toLocaleString("en-IN")}`} note={`${data.payments?.successful || 0} successful payment records`} />
         <Stat label="Average first response" value={data.response?.averageMinutes == null ? "—" : `${data.response.averageMinutes} min`} note="Only leads with a first-response timestamp" />
+        <Stat label="Recurring support enquiries" value={recurringEnquiries} note="Monthly and quarterly support intent" />
         <Stat label="High-priority leads" value={(data.byPriority || []).find(x => x.label === "high")?.count || 0} note="Rule-based prioritisation" />
       </div>
       <div className="mt-6 grid gap-5 lg:grid-cols-2">

@@ -19,7 +19,7 @@ const organizationSchema = {
   image: "https://www.filefastglobal.com/og-image.png",
 
   description:
-    "Tax, VAT and compliance support for Indian businesses and internationally expanding founders.",
+    "FileFast Global supports businesses with GST, income tax, business registrations, licences, bookkeeping, accounting, TDS and cross-border VAT coordination across India and international markets.",
 
   telephone: "+91 9444614182",
 

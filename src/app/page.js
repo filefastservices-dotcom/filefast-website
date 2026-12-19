@@ -9,7 +9,7 @@ import HomeGrowthSections from "@/components/HomeGrowthSections";
 
 export const metadata = {
   title: "Global Tax, GST & Business Compliance | FileFast Global",
-  description: "India tax compliance, GST, income tax, accounting and international VAT coordination for founders and businesses. Request a consultation with FileFast Global.",
+  description: "GST, income tax, accounting, business registrations and international VAT coordination. Tell FileFast Global what your business needs and request a practical compliance review.",
   openGraph: {
     url: "https://www.filefastglobal.com/",
     title: "Global Tax, GST & Business Compliance | FileFast Global",
@@ -113,8 +113,8 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/appointments" className="home-hero__primary" data-track="cta-book-consultation">
-                Request a Consultation <span aria-hidden="true">↗</span>
+              <Link href="/business-compliance-review#request-review" className="home-hero__primary" data-track="cta-compliance-review">
+                Request a Compliance Review <span aria-hidden="true">↗</span>
               </Link>
               <a href="#service-categories" className="home-hero__secondary" data-track="cta-explore-services">
                 Explore Our Services <span aria-hidden="true">↓</span>
@@ -484,7 +484,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="rounded-sm border border-silver/70 bg-white p-6 sm:p-8">
-            <LeadForm defaultService="GST registration or return filing" />
+            <LeadForm />
           </div>
         </div>
       </section>

@@ -4,13 +4,15 @@ import { useState } from "react";
 import { trackLeadGenerated } from "@/components/AnalyticsConsent";
 
 const SERVICE_OPTIONS = [
-  "GST registration or return filing",
-  "Income tax / ITR filing",
-  "Business registration or licence",
-  "Accounting & compliance",
-  "Online seller / marketplace support",
-  "Global VAT / international tax",
-  "TDS / TCS compliance",
+  "GST registration, returns, reconciliation or notice support",
+  "Income tax / ITR filing or notice support",
+  "TDS / TCS returns and reconciliation",
+  "Company / LLP registration and MCA compliance",
+  "Business licences: FSSAI, MSME, IEC, GeM or trademark",
+  "Bookkeeping, bank reconciliation or monthly MIS",
+  "E-commerce / marketplace GST, TCS and settlement reconciliation",
+  "Payroll, EPF / ESI compliance",
+  "International VAT / sales-tax coordination (UK, EU, UAE, US)",
   "Other / not sure"
 ];
 
@@ -26,7 +28,10 @@ export default function LeadForm({ defaultService = "" }) {
     targetCountry: "",
     salesChannel: "",
     salesVolume: "",
-    serviceInterested: defaultService,
+    timeline: "",
+    engagementFrequency: "",
+    monthlyVolume: "",
+    serviceInterested: defaultService || "Other / not sure",
     message: "",
     consent: false,
     adsMeasurementConsent: false
@@ -35,10 +40,11 @@ export default function LeadForm({ defaultService = "" }) {
   const [submitError, setSubmitError] = useState("");
   const [reference, setReference] = useState("");
   const contactMessage = encodeURIComponent(
-    `Hello FileFast, I would like a consultation.\n\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email || "Not provided"}\nBusiness: ${form.businessName || "Not provided"}\nBusiness type: ${form.businessType || "Not provided"}\nBusiness country: ${form.businessCountry || "Not provided"}\nService: ${form.serviceInterested || "Not specified"}\nPreferred contact: ${form.preferredContact}\nTarget market: ${form.targetCountry || "Not specified"}\nSales channel: ${form.salesChannel || "Not specified"}\nAnnual sales: ${form.salesVolume || "Not specified"}\nMessage: ${form.message || "Not specified"}`
+    `Hello FileFast, I would like a consultation.\n\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email || "Not provided"}\nBusiness: ${form.businessName || "Not provided"}\nBusiness type: ${form.businessType || "Not provided"}\nBusiness country: ${form.businessCountry || "Not provided"}\nService: ${form.serviceInterested || "Not specified"}\nResponse timeline: ${form.timeline || "Not specified"}\nEngagement frequency: ${form.engagementFrequency || "Not specified"}\nMonthly work volume: ${form.monthlyVolume || "Not specified"}\nPreferred contact: ${form.preferredContact}\nTarget market: ${form.targetCountry || "Not specified"}\nSales channel: ${form.salesChannel || "Not specified"}\nAnnual sales: ${form.salesVolume || "Not specified"}\nMessage: ${form.message || "Not specified"}`
   );
 
   const isInternational = /global|international/i.test(form.serviceInterested || "");
+  const isRecurringService = /GST|TDS|TCS|bookkeeping|bank reconciliation|monthly MIS|marketplace|e-commerce|payroll|EPF|ESI/i.test(form.serviceInterested || "");
 
   function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -131,9 +137,24 @@ export default function LeadForm({ defaultService = "" }) {
       <label className="block text-xs font-semibold text-navy/75">What do you need help with?
         <select aria-label="Service you need" value={form.serviceInterested} onChange={(event) => update("serviceInterested", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
           <option value="">Select a service (optional)</option>
+          {defaultService && !SERVICE_OPTIONS.includes(defaultService) ? <option value={defaultService}>{defaultService}</option> : null}
           {SERVICE_OPTIONS.map((service) => <option key={service} value={service}>{service}</option>)}
         </select>
       </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-xs font-semibold text-navy/75">How often do you need this service? <span className="font-normal text-navy/50">(optional)</span>
+          <select aria-label="Engagement frequency" value={form.engagementFrequency} onChange={(event) => update("engagementFrequency", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+            <option value="">Select frequency (optional)</option><option>One-time requirement</option><option>Monthly ongoing support</option><option>Quarterly recurring support</option><option>Annual filing / annual compliance</option><option>Project-based work</option><option>Not sure yet</option>
+          </select>
+        </label>
+        {isRecurringService ? (
+          <label className="block text-xs font-semibold text-navy/75">Approximate monthly invoice / transaction volume <span className="font-normal text-navy/50">(optional)</span>
+            <select aria-label="Monthly work volume" value={form.monthlyVolume} onChange={(event) => update("monthlyVolume", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+              <option value="">Select volume (optional)</option><option>Up to 25</option><option>26–100</option><option>101–500</option><option>More than 500</option><option>Not sure</option>
+            </select>
+          </label>
+        ) : null}
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-xs font-semibold text-navy/75">Business or organisation name <span className="font-normal text-navy/50">(optional)</span>
           <input maxLength={120} placeholder="Business name" value={form.businessName} onChange={(event) => update("businessName", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
@@ -168,6 +189,11 @@ export default function LeadForm({ defaultService = "" }) {
           </label>
         </div>
       ) : null}
+      <label className="block text-xs font-semibold text-navy/75">When do you need help? <span className="font-normal text-navy/50">(optional)</span>
+        <select aria-label="Response timeline" value={form.timeline} onChange={(event) => update("timeline", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+          <option value="">Select a timeline (optional)</option><option>Urgent — notice or statutory deadline</option><option>Within 7 days</option><option>This month</option><option>Planning ahead</option><option>Not sure yet</option>
+        </select>
+      </label>
       <label className="block text-xs font-semibold text-navy/75">Your requirement <span className="font-normal text-navy/50">(optional)</span>
         <textarea placeholder="Briefly describe your business and requirement. Do not include passwords or OTPs." aria-label="Your requirement" rows={4} maxLength={2000} value={form.message} onChange={(event) => update("message", event.target.value)} className="mt-1 w-full rounded-sm border border-silver-dark/40 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
       </label>

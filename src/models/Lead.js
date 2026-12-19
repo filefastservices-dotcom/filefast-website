@@ -12,6 +12,9 @@ const LeadSchema = new mongoose.Schema(
     targetCountry: { type: String, default: "" },
     salesChannel: { type: String, default: "" },
     salesVolume: { type: String, default: "" },
+    timeline: { type: String, default: "" },
+    engagementFrequency: { type: String, default: "" },
+    monthlyVolume: { type: String, default: "" },
     serviceInterested: { type: String, default: "" },
     message: { type: String, default: "" },
     source: { type: String, default: "website" },
@@ -37,7 +40,17 @@ const LeadSchema = new mongoose.Schema(
     statusUpdatedAt: { type: Date, default: null },
     consent: { type: Boolean, default: false },
     consentAt: { type: Date, default: null },
-    consentVersion: { type: String, default: "" }
+    consentVersion: { type: String, default: "" },
+    // The separate acknowledgement worker reads these fields from the same MongoDB collection.
+    email_status: { type: String, enum: ["new", "pending", "sent", "failed", "retry", "skipped"], default: function () { return this.email?.trim() ? "new" : "skipped"; }, index: true },
+    attempts: { type: Number, default: 0 },
+    last_attempt_at: { type: Date, default: null },
+    email_response: { type: mongoose.Schema.Types.Mixed, default: null },
+    email_error: { type: String, default: "" },
+    email_sent_at: { type: Date, default: null },
+    email_sent: { type: Boolean, default: false },
+    worker_id: { type: String, default: "" },
+    email_unsubscribed: { type: Boolean, default: false }
   },
   { timestamps: true }
 );

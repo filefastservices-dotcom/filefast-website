@@ -29,6 +29,7 @@ export default async function sitemap() {
     "/global/uae-vat-for-indian-businesses",
     "/global/us-sales-tax-for-indian-sellers",
     "/business-compliance-review",
+    "/online-seller-compliance",
     "/privacy-policy",
     "/editorial-policy",
     "/faq"
