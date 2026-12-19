@@ -42,8 +42,7 @@ export class LeadStore {
       const filter: Filter<Lead> = {
         $or: [
           { email_status: { $in: ["new", "retry"] } },
-          // Older website leads pre-date queue fields; safely enqueue only those with an email.
-          { email_status: { $exists: false }, email_sent: { $ne: true }, email: { $type: "string", $ne: "" } },
+          // Do not enqueue historical records that pre-date the explicit email acknowledgement queue.
           { email_status: "pending", last_attempt_at: { $lt: staleBefore } }
         ],
         email_unsubscribed: { $ne: true },
