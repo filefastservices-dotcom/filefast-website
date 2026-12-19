@@ -29,12 +29,16 @@ describe("unsubscribe HMAC", () => {
   });
 });
 describe("email templates and retry", () => {
-  it("renders escaped HTML and plain text placeholders", () => {
-    const lead = { _id: "lead-1", name: "<script>x</script>", email: "a@example.com", service: "GST", email_status: "new", attempts: 0 } as unknown as Lead;
+  it("renders escaped HTML and the website service field", () => {
+    const lead = { _id: "lead-1", name: "<script>x</script>", email: "a@example.com", serviceInterested: "Monthly bookkeeping", email_status: "new", attempts: 0 } as unknown as Lead;
     const result = renderEmail(lead, "https://example.com/unsubscribe?token=x");
     expect(result.html).toContain("&lt;script&gt;");
-    expect(result.text).toContain("GST");
+    expect(result.text).toContain("Monthly bookkeeping");
     expect(result.html).toContain("lead-1");
+  });
+  it("keeps compatibility with legacy lead service field", () => {
+    const lead = { _id: "lead-2", name: "Client", email: "a@example.com", service: "GST", email_status: "new", attempts: 0 } as unknown as Lead;
+    expect(renderEmail(lead, "https://example.com/unsubscribe?token=x").text).toContain("GST");
   });
   it("retries mocked transient send then succeeds", async () => {
     const send = vi.fn().mockRejectedValueOnce(Object.assign(new Error("busy"), { statusCode: 503 })).mockResolvedValue({ provider: "mock", messageId: "x" });
