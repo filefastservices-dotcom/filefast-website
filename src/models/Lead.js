@@ -12,7 +12,6 @@ const LeadSchema = new mongoose.Schema(
     targetCountry: { type: String, default: "" },
     salesChannel: { type: String, default: "" },
     salesVolume: { type: String, default: "" },
-    timeline: { type: String, default: "" },
     serviceInterested: { type: String, default: "" },
     message: { type: String, default: "" },
     source: { type: String, default: "website" },
@@ -30,4 +29,17 @@ const LeadSchema = new mongoose.Schema(
     landingPage: { type: String, default: "" },
     referrerHost: { type: String, default: "" },
     leadScore: { type: Number, min: 0, max: 100, default: 0 },
-    leadPri¶»§q«^
+    leadPriority: { type: String, enum: ["high", "standard"], default: "standard", index: true },
+    firstResponseAt: { type: Date, default: null },
+    status: { type: String, enum: ["new", "contacted", "qualified", "converted", "lost"], default: "new", index: true },
+    internalNote: { type: String, default: "" },
+    followUpAt: { type: Date, default: null },
+    statusUpdatedAt: { type: Date, default: null },
+    consent: { type: Boolean, default: false },
+    consentAt: { type: Date, default: null },
+    consentVersion: { type: String, default: "" }
+  },
+  { timestamps: true }
+);
+
+export default mongoose.models.Lead || mongoose.model("Lead", LeadSchema);
