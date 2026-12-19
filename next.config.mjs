@@ -1,10 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingIncludes: {
-    "/api/admin/editorial-studio": [
-      "./content/editorial-backlog/*.json",
-      "./content/seo/keyword-research-targets.json"
-    ]
+  experimental: {
+    outputFileTracingIncludes: {
+      "/api/admin/editorial-studio": [
+        "./content/editorial-backlog/*.json",
+        "./content/seo/keyword-research-targets.json"
+      ]
+    }
   },
   images: {
     remotePatterns: [
