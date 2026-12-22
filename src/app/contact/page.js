@@ -32,6 +32,12 @@ export default function ContactPage() {
               </a>
             </p>
             <p>
+              <span className="font-semibold text-navy">Additional Email: </span>
+              <a href="mailto:filefast.services@gmail.com" className="hover:text-gold-dark">
+                filefast.services@gmail.com
+              </a>
+            </p>
+            <p>
               <span className="font-semibold text-navy">Office: </span>
               122-72, RA Puram, Thideer Nagar, Kotturpuram, Chennai, Tamil Nadu – 600028
             </p>
